@@ -7,11 +7,13 @@ pub struct Player {
 }
 
 impl Player {
-    /// Creates a new player: a 1×1 white `@` at a fixed starting position
-    pub fn new() -> Self {
+    /// Creates a new player at `pos` with the default sprite: a 1x1 white `@`
+    ///
+    /// * `pos` (`Pos`) - The player's starting position
+    pub fn new(pos: Pos) -> Self {
         Player {
             entity: Entity {
-                pos: Pos::new(10, 10),
+                pos,
                 width: 1,
                 height: 1,
                 sprite: Sprite {

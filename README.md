@@ -38,7 +38,10 @@ sudo apt-get install libasound2-dev libx11-dev libxi-dev libgl1-mesa-dev pkg-con
 ## Building and Running
 
 ```bash
-cargo run --release
+cargo run                # play the game
+cargo run -- --seed 42   # play a specific seed; the seed is printed at startup
+cargo run -- --wizard    # wizard mode
+cargo debug              # debug build, started under rust-gdb
 ```
 
 ## Project Layout
@@ -77,5 +80,5 @@ This excludes Claude Code's virtual files from file watching and prevents rust-a
 
 ### Spritesheet navigation tool
 ```bash
-cargo run --bin tile_selector --release
+cargo run --bin tile_selector
 ```

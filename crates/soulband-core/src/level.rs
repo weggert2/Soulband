@@ -1,35 +1,45 @@
 use rand::rngs::StdRng;
-use rand::RngExt;
+use rand::seq::IndexedRandom;
 
+use crate::levelgen::{self, GenerationReport};
 use crate::pos::Pos;
 
 /// type of terrain for a tile
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TileType {
     Wall,
     Floor,
+    /// A doorway with a door in it; passable, with no open/closed state yet
+    Door,
 }
 
-#[derive(Clone, Copy)]
+impl TileType {
+    /// Returns true for tiles the player can walk onto (floor and door)
+    pub fn is_passable(self) -> bool {
+        match self {
+            TileType::Floor | TileType::Door => true,
+            TileType::Wall => false,
+        }
+    }
+}
+
+/// Index into `Level.rooms`; a room's id equals its position in that `Vec`
+pub type RoomId = usize;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Tile {
     pub tile_type: TileType,
 
     // Not all tiles are in rooms, if there is no id, it's a hallway (or other)
-    pub room_id: Option<u32>,
+    pub room_id: Option<RoomId>,
 }
 
-#[derive(Debug)]
-pub struct Rectangle {
-    pub width: i32,
-    pub height: i32,
-}
-
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Circle {
     pub radius: i32,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Cross {
     pub horizontal_width: i32,
     pub horizontal_height: i32,
@@ -37,14 +47,15 @@ pub struct Cross {
     pub vertical_height: i32,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum GeometricShape {
-    Rectangle(Rectangle),
+    /// A rectangle that fills the room's bounding box (so its size is not stored twice)
+    Rectangle,
     Circle(Circle),
     Cross(Cross),
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum RoomShape {
     Geometric(GeometricShape),
     Template(Vec<String>),
@@ -52,7 +63,7 @@ pub enum RoomShape {
 }
 
 // The purpose of the room, e.g. Vault, MonsterPit, Shrine etc.
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum RoomTheme {
     Normal,
     Vault,
@@ -63,18 +74,51 @@ pub enum RoomTheme {
     Chasm,
 }
 
-#[derive(Debug)]
-pub struct BoundingBox {
-    pub origin: Pos,
-    pub rect: Rectangle,
+/// An axis-aligned rectangle of tiles: `x..x + width`, `y..y + height`
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Rect {
+    pub x: i32,
+    pub y: i32,
+    pub width: i32,
+    pub height: i32,
 }
 
-#[derive(Debug)]
+impl Rect {
+    /// Returns true if `pos` is one of the rectangle's tiles
+    ///
+    /// * `pos` (`Pos`) - The position to check
+    pub fn contains(self, pos: Pos) -> bool {
+        pos.x >= self.x && pos.x <= self.right() && pos.y >= self.y && pos.y <= self.bottom()
+    }
+
+    /// Returns the centre tile, rounding towards the top-left when a side has even length
+    pub fn center(self) -> Pos {
+        Pos::new(self.x + self.width / 2, self.y + self.height / 2)
+    }
+
+    /// Iterates over every tile in the rectangle, row by row
+    pub fn positions(self) -> impl Iterator<Item = Pos> {
+        (self.y..=self.bottom())
+            .flat_map(move |y| (self.x..=self.right()).map(move |x| Pos::new(x, y)))
+    }
+
+    /// Returns the x coordinate of the last column
+    pub fn right(self) -> i32 {
+        self.x + self.width - 1
+    }
+
+    /// Returns the y coordinate of the last row
+    pub fn bottom(self) -> i32 {
+        self.y + self.height - 1
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
 pub struct Room {
-    pub id: u32,
+    pub id: RoomId,
     pub shape: RoomShape,
     pub theme: RoomTheme,
-    pub bounding_box: BoundingBox,
+    pub bounding_box: Rect,
 }
 
 pub struct Level {
@@ -86,30 +130,40 @@ pub struct Level {
 
 impl Level {
     // TODO: make these configurable.
-    const DEFAULT_WIDTH: i32 = 80;
-    const DEFAULT_HEIGHT: i32 = 30;
-    const MAX_ROOMS: u32 = 20;
+    /// Width in tiles of a level made by `self.default_size()`
+    pub const DEFAULT_WIDTH: i32 = 80;
+    /// Height in tiles of a level made by `self.default_size()`
+    pub const DEFAULT_HEIGHT: i32 = 30;
 
-    // Max size for height and width of a rectangular room
-    const MIN_RECT_ROOM_SIZE: i32 = 4;
-    const MAX_RECT_ROOM_SIZE: i32 = 12;
-
-    /// Creates an empty level of the given size, with no tiles or rooms until `generate` is called
+    /// Creates a level of the given size filled with walls and with no rooms
     ///
     /// * `width` (`i32`) - Level width in tiles
     /// * `height` (`i32`) - Level height in tiles
     pub fn new(width: i32, height: i32) -> Self {
-        Level {
+        let mut level = Level {
             width,
             height,
             tiles: Vec::<Tile>::new(),
             rooms: Vec::<Room>::new(),
-        }
+        };
+        level.fill_walls();
+        level
     }
 
-    /// Creates an empty level using the default dimensions (`DEFAULT_WIDTH` × `DEFAULT_HEIGHT`)
+    /// Creates a wall-filled level using the default dimensions (`DEFAULT_WIDTH` x `DEFAULT_HEIGHT`)
     pub fn default_size() -> Self {
         Level::new(Self::DEFAULT_WIDTH, Self::DEFAULT_HEIGHT)
+    }
+
+    /// Resets every tile to a wall with no room id and removes all rooms
+    pub fn fill_walls(&mut self) {
+        let wall = Tile {
+            tile_type: TileType::Wall,
+            room_id: None,
+        };
+        self.tiles.clear();
+        self.tiles.resize((self.width * self.height) as usize, wall);
+        self.rooms.clear();
     }
 
     /// Returns true if `pos` is on the map.
@@ -133,76 +187,201 @@ impl Level {
         }
     }
 
-    /// Generates the level's layout: fills the grid with walls, then carves rooms.
+    /// Returns the tile at `pos`, or `None` if `pos` is off the map
     ///
-    /// Existing tiles and rooms are cleared first, so this can be called
-    /// repeatedly to regenerate a level in place.
+    /// * `pos` (`Pos`) - The position to look up
+    pub fn get(&self, pos: Pos) -> Option<Tile> {
+        self.idx(pos).map(|i| self.tiles[i])
+    }
+
+    /// Overwrites the tile at `pos`
     ///
-    /// * `rng` (`&mut StdRng`) - Seeded random number generator; the same seed produces the
-    ///   same layout, which is what makes generation reproducible for testing.
-    pub fn generate(&mut self, rng: &mut StdRng) {
-        // Check invariants: the largest room plus a 1-tile wall border on each side must fit.
-        assert!(Self::MAX_RECT_ROOM_SIZE + 2 <= self.width);
-        assert!(Self::MAX_RECT_ROOM_SIZE + 2 <= self.height);
+    /// * `pos` (`Pos`) - The position to write
+    /// * `tile` (`Tile`) - The new tile
+    ///
+    /// # Panics
+    ///
+    /// Panics if `pos` is off the map. Only generator code writes tiles, so an off-map write is a bug.
+    pub fn set(&mut self, pos: Pos, tile: Tile) {
+        let i = self
+            .idx(pos)
+            .unwrap_or_else(|| panic!("Level::set: {pos:?} is off the map"));
+        self.tiles[i] = tile;
+    }
 
-        // Blow away all the tiles, replace with walls. We'll carve out rooms and hallways.
-        self.tiles = vec![
-            Tile {
-                tile_type: TileType::Wall,
-                room_id: None,
-            };
-            (self.width * self.height) as usize
-        ];
+    /// Returns true if `pos` is on the map and its tile is an open tile (floor or door)
+    ///
+    /// * `pos` (`Pos`) - The position to check
+    pub fn is_passable(&self, pos: Pos) -> bool {
+        self.get(pos).is_some_and(|t| t.tile_type.is_passable())
+    }
 
-        self.rooms.clear();
+    /// Returns true if `pos` is on the outermost ring of tiles
+    ///
+    /// * `pos` (`Pos`) - The position to check
+    pub fn is_border(&self, pos: Pos) -> bool {
+        self.in_bounds(pos)
+            && (pos.x == 0 || pos.y == 0 || pos.x == self.width - 1 || pos.y == self.height - 1)
+    }
 
-        let rooms_placed: u32 = 0;
-        let mut tries: u32 = 0;
-        let max_tries: u32 = 5;
-        let room_id: u32 = 0;
-
-        while rooms_placed < Self::MAX_ROOMS && tries < max_tries {
-            let height: i32 = rng.random_range(Self::MIN_RECT_ROOM_SIZE..=Self::MAX_RECT_ROOM_SIZE);
-            let width: i32 = rng.random_range(Self::MIN_RECT_ROOM_SIZE..=Self::MAX_RECT_ROOM_SIZE);
-
-            let room: Room = Room {
-                id: room_id,
-                shape: RoomShape::Geometric(GeometricShape::Rectangle(Rectangle { height, width })),
-                theme: RoomTheme::Normal,
-                bounding_box: BoundingBox {
-                    origin: Pos {
-                        // Keep a 1-tile wall border around the map edge. The room spans
-                        // origin..origin + size - 1, so the origin must be in 1..=level_size - size - 1
-                        x: rng.random_range(1..self.width - width),
-                        y: rng.random_range(1..self.height - height),
-                    },
-                    rect: Rectangle { height, width },
-                },
-            };
-
-            dbg!(&room);
-
-            // debug: exit immediately
-            tries = 999;
+    /// Iterates over every position on the map, row by row
+    pub fn positions(&self) -> impl Iterator<Item = Pos> {
+        Rect {
+            x: 0,
+            y: 0,
+            width: self.width,
+            height: self.height,
         }
+        .positions()
+    }
+
+    /// Renders the tiles as text: `#` wall, `.` floor, `+` door, one line per row
+    ///
+    /// Every row, including the last, ends with `\n`.
+    pub fn to_ascii(&self) -> String {
+        let mut out = String::with_capacity(((self.width + 1) * self.height) as usize);
+        for pos in self.positions() {
+            let tile = self
+                .get(pos)
+                .expect("positions() only yields on-map positions");
+            out.push(match tile.tile_type {
+                TileType::Wall => '#',
+                TileType::Floor => '.',
+                TileType::Door => '+',
+            });
+            if pos.x == self.width - 1 {
+                out.push('\n');
+            }
+        }
+        out
+    }
+
+    /// Builds a level from text (`#`, `.`, `+`); all rows must be the same length. No rooms are created.
+    ///
+    /// Every tile gets `room_id: None`. An empty slice gives a 0x0 level.
+    ///
+    /// * `rows` (`&[&str]`) - The map, top row first
+    ///
+    /// # Panics
+    ///
+    /// Panics if the rows have different lengths or contain any other character. This is only
+    /// used for hand-written test fixtures, so bad input is a bug in the fixture.
+    pub fn from_ascii(rows: &[&str]) -> Level {
+        let width = rows.first().map_or(0, |row| row.chars().count());
+        let mut level = Level::new(width as i32, rows.len() as i32);
+        for (y, row) in rows.iter().enumerate() {
+            let row_width = row.chars().count();
+            assert!(
+                row_width == width,
+                "Level::from_ascii: row {y} has {row_width} characters, expected {width}"
+            );
+            for (x, c) in row.chars().enumerate() {
+                let tile_type = match c {
+                    '#' => TileType::Wall,
+                    '.' => TileType::Floor,
+                    '+' => TileType::Door,
+                    _ => panic!("Level::from_ascii: unknown character {c:?} at ({x}, {y})"),
+                };
+                level.set(
+                    Pos::new(x as i32, y as i32),
+                    Tile {
+                        tile_type,
+                        room_id: None,
+                    },
+                );
+            }
+        }
+        level
+    }
+
+    /// Generates a new layout in place (delegates to `levelgen::generate`)
+    ///
+    /// Existing tiles and rooms are replaced, so this can be called repeatedly to regenerate a
+    /// level in place. The level's size is kept.
+    ///
+    /// * `rng` (`&mut StdRng`) - Seeded random number generator; the same seed gives the same level
+    pub fn generate(&mut self, rng: &mut StdRng) -> GenerationReport {
+        levelgen::generate(self, rng)
+    }
+
+    /// Picks a uniformly random floor tile (doors excluded), or `None` if there is none
+    ///
+    /// Deterministic for a given RNG state: candidates are collected in row-major order and one
+    /// is drawn with a single RNG call.
+    ///
+    /// * `rng` (`&mut StdRng`) - Random number generator
+    pub fn random_floor_pos(&self, rng: &mut StdRng) -> Option<Pos> {
+        let floors: Vec<Pos> = self
+            .positions()
+            .filter(|&pos| {
+                self.get(pos)
+                    .is_some_and(|t| t.tile_type == TileType::Floor)
+            })
+            .collect();
+        floors.choose(rng).copied()
     }
 }
 
 #[cfg(test)]
-mod test {
+mod tests {
     use super::*;
     use rand::SeedableRng;
 
     const DEFAULT_SEED: u64 = 0;
 
-    /// A default-size level has the default dimensions and no tiles or rooms before generation
+    /// A default-size level is `DEFAULT_WIDTH` x `DEFAULT_HEIGHT`, all walls with no room ids, and has no rooms
     #[test]
     fn test_default_size() {
         let level: Level = Level::default_size();
         assert_eq!(level.width, Level::DEFAULT_WIDTH);
         assert_eq!(level.height, Level::DEFAULT_HEIGHT);
-        assert_eq!(level.tiles.len(), 0);
-        assert_eq!(level.rooms.len(), 0);
+        assert_eq!(
+            level.tiles.len(),
+            (Level::DEFAULT_WIDTH * Level::DEFAULT_HEIGHT) as usize
+        );
+        assert!(level
+            .tiles
+            .iter()
+            .all(|t| t.tile_type == TileType::Wall && t.room_id.is_none()));
+        assert!(level.rooms.is_empty());
+    }
+
+    /// `fill_walls` resets carved tiles and removes rooms, keeping the size
+    #[test]
+    fn test_fill_walls_resets_level() {
+        let mut level = Level::new(10, 5);
+        level.tiles[7] = Tile {
+            tile_type: TileType::Floor,
+            room_id: Some(0),
+        };
+        level.rooms.push(Room {
+            id: 0,
+            shape: RoomShape::Geometric(GeometricShape::Rectangle),
+            theme: RoomTheme::Normal,
+            bounding_box: Rect {
+                x: 7,
+                y: 0,
+                width: 1,
+                height: 1,
+            },
+        });
+
+        level.fill_walls();
+
+        assert_eq!(level.tiles.len(), 50);
+        assert!(level
+            .tiles
+            .iter()
+            .all(|t| t.tile_type == TileType::Wall && t.room_id.is_none()));
+        assert!(level.rooms.is_empty());
+    }
+
+    /// Floor and door tiles are passable; wall tiles are not
+    #[test]
+    fn test_tile_type_is_passable() {
+        assert!(TileType::Floor.is_passable());
+        assert!(TileType::Door.is_passable());
+        assert!(!TileType::Wall.is_passable());
     }
 
     /// Generating a default-size level with a fixed seed doesn't panic
@@ -242,5 +421,212 @@ mod test {
 
         assert_eq!(level.idx(Pos::new(-1, 0)), None);
         assert_eq!(level.idx(Pos::new(10, 0)), None);
+    }
+
+    /// `get` returns what `set` wrote, and `None` off the map
+    #[test]
+    fn test_get_set() {
+        let mut level = Level::new(10, 5);
+        let floor = Tile {
+            tile_type: TileType::Floor,
+            room_id: Some(3),
+        };
+        level.set(Pos::new(3, 2), floor);
+
+        assert_eq!(level.get(Pos::new(3, 2)), Some(floor));
+        assert_eq!(level.tiles[23], floor); // same slot as `idx`
+        assert_eq!(level.get(Pos::new(0, 0)).unwrap().tile_type, TileType::Wall);
+
+        assert_eq!(level.get(Pos::new(-1, 0)), None);
+        assert_eq!(level.get(Pos::new(0, 5)), None);
+    }
+
+    /// `set` panics when given an off-map position
+    #[test]
+    #[should_panic(expected = "off the map")]
+    fn test_set_off_map_panics() {
+        let mut level = Level::new(10, 5);
+        level.set(
+            Pos::new(10, 0),
+            Tile {
+                tile_type: TileType::Floor,
+                room_id: None,
+            },
+        );
+    }
+
+    /// `is_open` is false off-map and on walls, and true on floor and door
+    #[test]
+    fn test_is_open() {
+        let mut level = Level::new(10, 5);
+        level.set(
+            Pos::new(2, 2),
+            Tile {
+                tile_type: TileType::Floor,
+                room_id: None,
+            },
+        );
+        level.set(
+            Pos::new(3, 2),
+            Tile {
+                tile_type: TileType::Door,
+                room_id: None,
+            },
+        );
+
+        assert!(level.is_passable(Pos::new(2, 2)));
+        assert!(level.is_passable(Pos::new(3, 2)));
+        assert!(!level.is_passable(Pos::new(4, 2))); // wall
+        assert!(!level.is_passable(Pos::new(-1, 2)));
+        assert!(!level.is_passable(Pos::new(10, 2)));
+    }
+
+    /// `is_border` is true exactly on the four edges
+    #[test]
+    fn test_is_border() {
+        let level = Level::new(10, 5);
+        for pos in level.positions() {
+            let on_edge = pos.x == 0 || pos.y == 0 || pos.x == 9 || pos.y == 4;
+            assert_eq!(level.is_border(pos), on_edge, "{pos:?}");
+        }
+        assert_eq!(
+            level.positions().filter(|&p| level.is_border(p)).count(),
+            26
+        ); // 2*10 + 2*3
+
+        // Off-map positions are not border tiles.
+        assert!(!level.is_border(Pos::new(-1, 0)));
+        assert!(!level.is_border(Pos::new(10, 4)));
+    }
+
+    /// `positions` visits `width * height` positions in row-major order, matching `idx`
+    #[test]
+    fn test_positions() {
+        let level = Level::new(10, 5);
+        let positions: Vec<Pos> = level.positions().collect();
+
+        assert_eq!(positions.len(), 50);
+        for (i, &pos) in positions.iter().enumerate() {
+            assert_eq!(level.idx(pos), Some(i));
+        }
+    }
+
+    /// A fixture with walls, floors and doors round-trips exactly through `from_ascii`/`to_ascii`
+    #[test]
+    fn test_ascii_round_trip() {
+        let rows = ["#####", "#..+#", "#.#.#", "#####"];
+        let level = Level::from_ascii(&rows);
+
+        assert_eq!(level.width, 5);
+        assert_eq!(level.height, 4);
+        assert_eq!(
+            level.get(Pos::new(1, 1)).unwrap().tile_type,
+            TileType::Floor
+        );
+        assert_eq!(level.get(Pos::new(3, 1)).unwrap().tile_type, TileType::Door);
+        assert_eq!(level.get(Pos::new(2, 2)).unwrap().tile_type, TileType::Wall);
+        assert!(level.tiles.iter().all(|t| t.room_id.is_none()));
+        assert!(level.rooms.is_empty());
+
+        assert_eq!(level.to_ascii(), "#####\n#..+#\n#.#.#\n#####\n");
+    }
+
+    /// `from_ascii` panics when rows have different lengths
+    #[test]
+    #[should_panic(expected = "row 1 has 4 characters, expected 3")]
+    fn test_from_ascii_ragged_panics() {
+        Level::from_ascii(&["###", "#..#"]);
+    }
+
+    /// `from_ascii` panics on a character that isn't `#`, `.` or `+`
+    #[test]
+    #[should_panic(expected = "unknown character 'x' at (1, 0)")]
+    fn test_from_ascii_unknown_char_panics() {
+        Level::from_ascii(&["#x#"]);
+    }
+
+    /// A rect contains its four corners but not the tiles one step outside them
+    #[test]
+    fn test_rect_contains() {
+        let rect = Rect {
+            x: 2,
+            y: 3,
+            width: 4,
+            height: 5,
+        };
+        assert_eq!(rect.right(), 5);
+        assert_eq!(rect.bottom(), 7);
+
+        // Corners are inside.
+        assert!(rect.contains(Pos::new(2, 3)));
+        assert!(rect.contains(Pos::new(5, 3)));
+        assert!(rect.contains(Pos::new(2, 7)));
+        assert!(rect.contains(Pos::new(5, 7)));
+
+        // One step past each edge is outside.
+        assert!(!rect.contains(Pos::new(1, 3)));
+        assert!(!rect.contains(Pos::new(2, 2)));
+        assert!(!rect.contains(Pos::new(6, 7)));
+        assert!(!rect.contains(Pos::new(5, 8)));
+    }
+
+    /// `positions` visits exactly `width * height` tiles, all inside the rect, row by row
+    #[test]
+    fn test_rect_positions() {
+        let rect = Rect {
+            x: 2,
+            y: 3,
+            width: 4,
+            height: 5,
+        };
+        let positions: Vec<Pos> = rect.positions().collect();
+
+        assert_eq!(positions.len(), (rect.width * rect.height) as usize);
+        assert!(positions.iter().all(|&p| rect.contains(p)));
+        assert_eq!(positions[0], Pos::new(2, 3));
+        assert_eq!(positions[1], Pos::new(3, 3)); // row-major: x varies fastest
+        assert_eq!(*positions.last().unwrap(), Pos::new(5, 7));
+    }
+
+    /// The centre of an odd-sized rect is its middle tile
+    #[test]
+    fn test_rect_center() {
+        let rect = Rect {
+            x: 2,
+            y: 3,
+            width: 5,
+            height: 3,
+        };
+        assert_eq!(rect.center(), Pos::new(4, 4));
+    }
+
+    /// An all-wall level has no floor tile to pick
+    #[test]
+    fn test_random_floor_pos_all_walls() {
+        let level = Level::new(10, 5);
+        let mut rng = StdRng::seed_from_u64(DEFAULT_SEED);
+        assert_eq!(level.random_floor_pos(&mut rng), None);
+    }
+
+    /// With one floor tile and one door, the floor tile is always chosen
+    #[test]
+    fn test_random_floor_pos_skips_doors() {
+        let level = Level::from_ascii(&["####", "#.+#", "####"]);
+        for seed in 0..100 {
+            let mut rng = StdRng::seed_from_u64(seed);
+            assert_eq!(level.random_floor_pos(&mut rng), Some(Pos::new(1, 1)));
+        }
+    }
+
+    /// The same RNG state picks the same floor tile
+    #[test]
+    fn test_random_floor_pos_deterministic() {
+        let mut level = Level::default_size();
+        level.generate(&mut StdRng::seed_from_u64(DEFAULT_SEED));
+        let a = level.random_floor_pos(&mut StdRng::seed_from_u64(7));
+        let b = level.random_floor_pos(&mut StdRng::seed_from_u64(7));
+        assert!(a.is_some());
+        assert_eq!(a, b);
+        assert_eq!(level.get(a.unwrap()).unwrap().tile_type, TileType::Floor);
     }
 }

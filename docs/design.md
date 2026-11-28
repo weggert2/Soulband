@@ -200,7 +200,7 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
 
 **Dungeon Persistence & Corpse Runs:**
 - **All visited levels persist** (Brogue-style), not regenerated on each visit like Angband
-  - An 80×30 level is ~2,400 tiles, so keeping every level in memory and in the save file is cheap
+  - An 80x30 level is ~2,400 tiles, so keeping every level in memory and in the save file is cheap
   - Persistence limits grinding: a level's loot and vaults are finite once looted
   - Monsters still respawn when you rest at a bonfire (see Resources)
 - **Reality Warp scroll**: regenerates a level with a fresh layout, monsters, and loot
@@ -241,7 +241,7 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
 - **Primary gold sources**:
   - **Monster gold drops** - the main source; killing things should pay
     - Scales with monster level and depth
-    - Soft limit (Angband XP-style): `gold = base_gold × monster_level / player_level`,
+    - Soft limit (Angband XP-style): `gold = base_gold x monster_level / player_level`,
       so shallow monsters become nearly worthless as you level and farming them fades out
   - **Gems** - drop occasionally, exist purely to sell in town (various sizes/values); dropped at your corpse on death
   - **Vault treasures** - high-value items found in dangerous vaults
@@ -259,9 +259,9 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
 **Combat System:**
 - **Turn-based combat** (traditional roguelike style)
 - **Multi-tile entities** (large monsters):
-  - Entities can occupy multiple grid cells (width × height)
-  - Player is always 1×1
-  - Large creatures (2×1, 2×2, etc.) physically occupy multiple spaces
+  - Entities can occupy multiple grid cells (width x height)
+  - Player is always 1x1
+  - Large creatures (2x1, 2x2, etc.) physically occupy multiple spaces
   - **Movement restrictions**: creatures can only move through spaces large enough to fit them
     - Large monsters blocked by narrow hallways (tactical advantage for player)
     - Creates defensive positioning opportunities
@@ -393,7 +393,7 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
   - Alternative to consider: deepest boss killed
 - **Readiness tracking** (post-MVP, maybe):
   - Hidden tracking of how long/how much you've actually played at a depth (turns spent, monsters killed)
-  - Prevents dive → find bonfire → unlock caps; you should actually be ready for the level
+  - Prevents dive -> find bonfire -> unlock caps; you should actually be ready for the level
   - Concern: might feel too anti-player, especially if hidden. Revisit after playtesting the basic version
 - **Level conquest** (future consideration, possibly replaces hidden readiness tracking):
   - Lighting a bonfire and conquering a level are separate
@@ -708,7 +708,9 @@ Inspired by Brogue's emergent environmental gameplay:
 
 **Purpose**: Enable rapid testing and iteration without playing through the full game.
 
-**Activation**: Toggle via command-line flag, config setting, or in-game key combo (e.g., Ctrl+Shift+D)
+**Activation**: The `--wizard` / `-W` command-line flag (independent of the build profile). Wizard
+mode currently shows the tile grid overlay and enables F5 (regenerate level). A config setting or
+in-game toggle may come later.
 
 **Core Debug Commands**:
 
@@ -903,10 +905,10 @@ Inspired by Brogue's emergent environmental gameplay:
 - **Visibility**: Gases should be clearly visible (animated sprites, particles)
 
 **Terrain Transformation**:
-- Lava → solid ground (via ice/water cooling)
-- Water → ice bridges (via frost spells)
-- Ice → water (via fire/heat)
-- Walls → rubble (via monster frenzy or destruction spells)
+- Lava -> solid ground (via ice/water cooling)
+- Water -> ice bridges (via frost spells)
+- Ice -> water (via fire/heat)
+- Walls -> rubble (via monster frenzy or destruction spells)
 - **Temporary effects**: Bridges/platforms may expire after time or turns
 
 **Chasms & Vertical Traversal**:
@@ -931,6 +933,56 @@ Inspired by Brogue's emergent environmental gameplay:
 - **Reference implementations**: 
   - Brogue's `Architect.c` for organic generation and flooding
   - Brogue's fire/gas spreading mechanics
+
+### Lighting & Living Colour (Future/Non-MVP - Brogue-inspired)
+
+**Goal**: The dungeon should look like Brogue's: torches and glowing fungus cast coloured light
+that falls off with distance, dark corners are actually dark, every wall and floor cell has a
+slightly different shade so stone looks like stone, and water shimmers.
+
+**How Brogue does it** (reference for when we build this):
+- **Every cell has a background colour and a foreground glyph colour.** The SDL renderer paints
+  all backgrounds first, then the glyphs on top (`BrogueCE/src/platform/tiles.c`,
+  `updateScreen`). A wall is a near-black `#` on a lit stone background (`tileCatalog` in
+  `BrogueCE/src/brogue/Globals.c`).
+- **Colours are recipes, not fixed values.** A Brogue `color` (`Rogue.h`) is a base RGB plus a
+  random range per channel, a shared random range, and a `colorDances` flag. Each cell keeps its
+  own stored random values, so its shade is stable from frame to frame
+  (`bakeTerrainColors`, `IO.c`).
+- **Shimmer**: cells whose colours "dance" (water, lava, some fungus) have a share of their stored
+  random values re-rolled every so often (`shuffleTerrainColors`, `IO.c`), and are redrawn. That
+  small, constant colour noise is the shimmer.
+- **Lighting**: every turn, `updateLighting` (`Light.c`) clears a per-cell RGB light buffer, then
+  adds light from glowing terrain, from creatures that carry light, and from the player's own
+  light (`paintLight`, limited to what the source can see, fading with distance). When a cell is
+  drawn, its colours are multiplied by the light there (`colorMultiplierFromDungeonLight`).
+- **Depth tint**: some base colours (walls, floors, water) blend from a "shallow" to a "deep"
+  version as the player descends (`dynamicColorsBounds` in `Globals.c`, applied in
+  `RogueMain.c`).
+- **Cosmetic randomness doesn't touch the game RNG** (`assureCosmeticRNG`), so shimmer and colour
+  variation never change what happens in the game.
+
+**Groundwork to lay early** (so lighting and shimmer slot in later without a rewrite):
+1. **Cell backgrounds now.** Give each tile a background colour as well as a glyph colour, and
+   draw in two passes: all backgrounds, then all glyphs. This alone also fixes the gaps between
+   ASCII `#` walls. In tile mode the tile image covers the cell, and light becomes a tint on the
+   tile (macroquad's `draw_texture_ex` colour parameter multiplies, like Brogue's
+   `SDL_SetTextureColorMod`).
+2. **Describe appearance as data**, not as hard-coded colours in the renderer: per terrain type a
+   glyph, a foreground and background colour, the colour variation, and whether it shimmers. It
+   belongs in the core crate, next to the terrain definitions, so it can later move into data
+   files with the rest of the content.
+3. **One function decides how a cell looks.** Something like `cell_appearance(level, pos)` in the
+   core returns the glyph and final colours after variation and lighting. The renderer only
+   paints what it's told. That keeps the colour maths testable without a window, and means
+   lighting is added in one place.
+4. **Colour maths with headroom.** Lighting multiplies and adds colours, and bright lights push
+   past 100% (Brogue's iron door colour is 500 on a 0-100 scale). Do the maths in `f32` (or a wide
+   integer) and convert to 8-bit RGB only when drawing.
+5. **A separate cosmetic RNG.** Per-cell shades and shimmer must use their own RNG, never the game
+   RNG, so `--seed` runs stay reproducible no matter how long the player watches the water.
+6. **Store per-cell cosmetic values on the level**, generated once with the level (Brogue's
+   per-cell random values), so a wall's shade doesn't flicker unless it's meant to.
 
 ---
 

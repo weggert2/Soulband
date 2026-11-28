@@ -31,7 +31,7 @@ Start with:
 - [ ] Implement `try_place_room()` - random position search
 - [ ] Implement `room_fits()` - collision check with 1-tile buffer
 - [ ] Implement `place_room()` - place floor tiles on grid
-- [ ] Test: Generate 80×30 level with 10-20 rooms (target `max_rooms`, stop early after 10 consecutive placement failures)
+- [ ] Test: Generate 80x30 level with 10-20 rooms (target `max_rooms`, stop early after 10 consecutive placement failures)
 - [ ] Render rooms to screen
 - [ ] Basic wizard mode (regen level, reveal map)
 
@@ -49,6 +49,10 @@ Start with:
 - [ ] Render dungeon tiles to screen
 - [ ] Position player within the dungeon level
 - [ ] Add basic field-of-view/visibility system
+- [ ] Cell backgrounds: each tile type gets a background colour, drawn before the glyphs (fixes
+      the gaps between `#` walls; first step towards lighting)
+- [ ] Later: Brogue-style lighting, per-cell colour variation, and shimmering water (see
+      "Lighting & Living Colour" in `docs/design.md` for the plan and groundwork)
 
 ---
 
@@ -112,7 +116,8 @@ Start with:
 - Add Save/Load option implementations (see Save System above)
 - Add Help menu with Controls documentation
   - Display all keybindings (movement, actions, commands)
-  - Show controls for both keyboard schemes (QWEZASD and numpad)
+  - Show movement controls (numpad for 8 directions, arrows for 4; no letter-key movement, letters
+    are for commands)
   - Consider allowing players to rebind keys (save preferences to config file)
 - Add menu keybindings (ESC to close menus, etc.)
 
@@ -125,6 +130,8 @@ Start with:
 ---
 
 ## Learning & Exploration
+
+- Read the level generator properly before building more on it: see `docs/learning.md`.
 
 ### Animated Loading Screen with Threading
 - Implement proper threaded asset loading with animated progress

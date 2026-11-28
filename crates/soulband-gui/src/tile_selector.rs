@@ -1,9 +1,12 @@
 use macroquad::{color, input, text, texture, window};
 
+// Shared with the game so tile ids picked here match what the game draws.
+mod tileset;
+use tileset::{TILESET_PATH, TILES_PER_ROW, TILE_ROWS, TILE_SIZE_PX};
+
 /// Entry point for the tile selector tool: browse the tileset and click a tile to see its tile_id
 #[macroquad::main("Tile Selector")]
 async fn main() {
-    let tileset_tile_size: f32 = 64.0;
     let mut selected_tile_id: u32 = 0;
     let mut zoom: f32 = 1.0;
     let mut last_move_time: f64 = 0.0;
@@ -11,13 +14,13 @@ async fn main() {
     let mut last_mouse_pos: Option<(f32, f32)> = None;
 
     // Load tileset.
-    let tileset = texture::load_texture("assets/tiles.png")
+    let tileset = texture::load_texture(TILESET_PATH)
         .await
         .expect("Failed to load tileset");
 
-    // Tileset dimensions in tiles, derived from the texture rather than hardcoded.
-    let tiles_per_row = (tileset.width() / tileset_tile_size) as u32;
-    let tile_rows = (tileset.height() / tileset_tile_size) as u32;
+    // Tileset dimensions in tiles (a test in tileset.rs checks they match the image).
+    let tiles_per_row = TILES_PER_ROW;
+    let tile_rows = TILE_ROWS;
     let max_tile_id = tiles_per_row * tile_rows - 1;
 
     // Center tileset vertically on screen
@@ -87,8 +90,8 @@ async fn main() {
             let scale = base_scale * zoom;
 
             // Convert mouse position to tile coordinates
-            let tile_x = ((mouse_pos.0 - pan_x) / (tileset_tile_size * scale)).floor() as i32;
-            let tile_y = ((mouse_pos.1 - pan_y) / (tileset_tile_size * scale)).floor() as i32;
+            let tile_x = ((mouse_pos.0 - pan_x) / (TILE_SIZE_PX * scale)).floor() as i32;
+            let tile_y = ((mouse_pos.1 - pan_y) / (TILE_SIZE_PX * scale)).floor() as i32;
 
             // Check if click is within tileset bounds
             if tile_x >= 0
@@ -167,9 +170,9 @@ async fn main() {
 
             let tile_x = (selected_tile_id % tiles_per_row) as f32;
             let tile_y = (selected_tile_id / tiles_per_row) as f32;
-            let tile_screen_x = pan_x + tile_x * tileset_tile_size * scale;
-            let tile_screen_y = pan_y + tile_y * tileset_tile_size * scale;
-            let tile_size_scaled = tileset_tile_size * scale;
+            let tile_screen_x = pan_x + tile_x * TILE_SIZE_PX * scale;
+            let tile_screen_y = pan_y + tile_y * TILE_SIZE_PX * scale;
+            let tile_size_scaled = TILE_SIZE_PX * scale;
 
             // Check if tile is off-screen and adjust pan
             let margin = 50.0; // Keep tile at least 50px from edge
@@ -210,9 +213,9 @@ async fn main() {
         // Draw rectangle around selected tile
         let tile_x = (selected_tile_id % tiles_per_row) as f32;
         let tile_y = (selected_tile_id / tiles_per_row) as f32;
-        let rect_x = pan_x + tile_x * tileset_tile_size * scale;
-        let rect_y = pan_y + tile_y * tileset_tile_size * scale;
-        let rect_size = tileset_tile_size * scale;
+        let rect_x = pan_x + tile_x * TILE_SIZE_PX * scale;
+        let rect_y = pan_y + tile_y * TILE_SIZE_PX * scale;
+        let rect_size = TILE_SIZE_PX * scale;
 
         macroquad::shapes::draw_rectangle_lines(
             rect_x,

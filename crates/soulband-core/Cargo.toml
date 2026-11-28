@@ -8,3 +8,6 @@ edition.workspace = true
 # lets the compiler enforce the separation: `use macroquad::...` in this crate won't compile.
 [dependencies]
 rand = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

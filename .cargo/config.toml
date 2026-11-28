@@ -1,0 +1,14 @@
+[alias]
+# `cargo debug -- [options]`: build the game unoptimised (profile `gdb` in Cargo.toml, binary in
+# target/gdb/soulband) and start it under rust-gdb (gdb plus Rust pretty-printers, installed with
+# rustup). Type `run` at the gdb prompt to start the game; the `-- [options]` are passed to it.
+#
+# An alias can only expand to Cargo arguments, so it can't call gdb itself. Instead it sets
+# Cargo's `runner` for this one command: `cargo run` then launches `rust-gdb --args <binary>
+# <options>`. Setting the runner here rather than in a [target] table keeps plain `cargo run`
+# and `cargo test` running normally. `cfg(all())` is always true, so it applies on every target.
+debug = [
+    "run",
+    "--profile", "gdb",
+    "--config", "target.'cfg(all())'.runner = ['rust-gdb', '--args']",
+]

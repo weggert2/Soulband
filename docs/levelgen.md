@@ -11,18 +11,54 @@
 ## Dungeon Dimensions
 
 **Reference sizes:**
-- **Brogue**: 79 wide (DCOLS) × 29 tall (DROWS) - compact, tight
-- **Crawl**: 80 wide (GXM) × 70 tall (GYM) - medium
-- **Angband**: Variable, typically 66 wide × 198 tall using block system - large, sprawling
+- **Brogue**: 79 wide (DCOLS) x 29 tall (DROWS) - compact, tight
+- **Crawl**: 80 wide (GXM) x 70 tall (GYM) - medium
+- **Angband**: Variable, typically 66 wide x 198 tall using block system - large, sprawling
 
-**Soulband decision**: **Compact like Brogue (79×29 or similar)**
+**Soulband decision**: **Compact like Brogue (79x29 or similar)**
 - Smaller levels = more deadly, more pressure
 - Forces confrontation rather than endless kiting
 - Fits "tactical, deliberate" design philosophy
 - Can't just run away from every fight
 - Makes each room and feature more impactful
 - Purely rectangular map
-- Can adjust exact dimensions during implementation (maybe 80×30 for round numbers)
+- Can adjust exact dimensions during implementation (maybe 80x30 for round numbers)
+
+---
+
+## Target Generator: Brogue-Style Accretion (the final product)
+
+**Decision**: The finished Soulband generator works the way Brogue's does (`coderef/BrogueCE/src/brogue/Architect.c`, `digDungeon`). Every phase below builds toward this pipeline. Where this section and an older phase disagree, this section wins. In particular, it **supersedes** Phase 1's "scatter rooms with 1-tile gaps" placement and Phase 5's "connect rooms with corridors afterwards".
+
+**Core idea**: Rooms aren't scattered and then joined up. The level is *grown* one room at a time, and each new room is bolted onto the existing dungeon through a doorway. So every room is connected at the moment it's placed, and no separate corridor pass is needed.
+
+### The pipeline (Brogue `digDungeon` order)
+
+1. **Start from solid rock.** The whole map is wall.
+2. **First room** (`carveDungeon`): design one room from a "first room" profile that favours big shapes (large caverns, cross rooms, the depth-1 entrance hall) and carve it near the middle of the map.
+3. **Accretion** (`attachRooms`, 35 attempts / 35 rooms max in Brogue):
+   - **Design a candidate room in hyperspace**, on its own scratch grid the size of the map (`designRandomRoom`). The room type is picked from weighted frequencies: cross, small symmetrical cross, small rectangle, circle (sometimes a donut), chunky blob, cave, level-filling cavern. The weights shift with depth (more caves deeper).
+   - **Choose door sites** (`chooseRandomDoorSites`): at most one per direction (up/down/left/right). A door site is a wall cell touching the room on exactly one side, and a ray traced 10 cells outward from it must not hit the room again.
+   - **Maybe add a hallway** (`attachHallwayTo`): with a "corridor chance" (high on shallow levels, lower deeper), a straight hallway (horizontal 5-15, vertical 2-9 long) is bolted onto one door site. The room's door sites then move to the hallway's far end, so the room can only be reached through the hallway. The last few attempts never get hallways, so they can fill small gaps.
+   - **Slide the candidate across the real map** in a random but fixed order. At each wall cell with exactly one open neighbour, check whether the candidate's door site facing the opposite way lines up, and whether the candidate fits (`roomFitsAt`): every open cell of the candidate, plus all 8 neighbours of each, must be in the map and solid rock. That keeps a 1-cell wall between rooms and a solid map border.
+   - **First fit wins**: carve the room in, mark the touching cell as a doorway, move on to the next candidate. If nothing fits, throw the candidate away.
+4. **Loops** (`addLoops`, minimum distance 20): visit every wall cell in random order. If a cell has floor on both opposite sides (left/right or up/down), and walking from one side to the other currently takes more than 20 steps, knock it through as a new doorway. The tree of rooms becomes a graph with circuits, and connectivity is kept.
+5. **Doors**: each doorway becomes a door 60% of the time, otherwise plain floor (an open archway).
+6. **Lakes and chasms** (`designLakes`/`fillLakes`): blob lakes of decreasing size (canvas 30x15 shrinking to 20x10, minimum 4x4), each placed only where a flood fill confirms the level stays connected (10 tries per lake). They're filled with water, lava, chasm, or brimstone, and wreathed with shallows.
+7. **Autogenerators**: decorative and terrain features sprinkled by depth (grass, rubble, crystals, and so on).
+8. **Remove diagonal openings** so movement can't squeeze between two diagonal walls.
+9. **Machines** (`addMachines`): vaults, puzzle rooms, and other "blueprint" set pieces, followed by machine-specific autogenerators.
+10. **Clean up lake boundaries** between similar liquids, then **build bridges** over chasms and water where they create useful shortcuts.
+11. **Finish doors** (`finishDoors`): remove orphaned doors (ones with open floor on both axes, or walls on 3+ sides) and turn some doors into secret doors, more often deeper.
+12. **Finish walls**: exposed rock becomes visible wall; unexposed wall reverts to rock.
+
+### How the Soulband phases map onto it
+
+- **Phase 1 (done)**: steps 1-5 with rectangle rooms only, plus rendering, collision, and player placement.
+- **Phase 2**: more room designs in step 3 (circle, cross, chunky, cave, cavern) and depth-weighted frequencies, plus Angband-style shapes.
+- **Phases 3-4**: steps 6-8 and 10 (organic features, lakes, chasms, bridges, diagonal-opening removal).
+- **Phase 5**: mostly covered by accretion (hallways) and loops. What's left is corridor flavour such as wobble and width variation, if we still want it.
+- **Phase 6**: step 9 (vaults, monster pits, set pieces) and the secret-door part of step 11.
 
 ---
 
@@ -39,11 +75,11 @@ Retaining room information gives semantic understanding of the level, not just g
 - "This room is cleared, spawn a reward"
 - Monsters could patrol their "home room"
 - Alert monsters in adjacent rooms (room-to-room sound propagation)
-- Boss enters room → "lock the doors until boss is dead"
+- Boss enters room -> "lock the doors until boss is dead"
 
 **Gameplay Events:**
-- "Player enters throne room" → spawn boss encounter
-- "Player cleared this room" → XP bonus, unlock secret door
+- "Player enters throne room" -> spawn boss encounter
+- "Player cleared this room" -> XP bonus, unlock secret door
 - "Room cleared" status for progression tracking
 - Treasure rooms only spawn loot once (track looted state)
 
@@ -71,8 +107,8 @@ Retaining room information gives semantic understanding of the level, not just g
   - Wall decorations (torches, banners, carvings)
   - Debris/rubble in ruined rooms
   - Pillars in large rooms
-- "This is a library" → add bookshelves
-- "This is a barracks" → add beds and weapon racks
+- "This is a library" -> add bookshelves
+- "This is a barracks" -> add beds and weapon racks
 
 **Connectivity & Pathfinding:**
 - Build room connectivity graph for AI
@@ -270,7 +306,7 @@ The `tile.room_id` tracking and `placed_tiles` cache enable advanced room-based 
 - Just place rectangular rooms directly on the dungeon grid
 - No `room_id` tracking needed yet
 - No need to store `Room` objects after placement
-- Keep it simple: generate → check collision → place floors → done
+- Keep it simple: generate -> check collision -> place floors -> done
 
 **Add room tracking later when you need:**
 - Room-based monster spawning
@@ -492,18 +528,20 @@ fn glyph_to_tile_type(c: char) -> Option<TileType> {
 
 ### Benefits of This Design
 
-- ✅ **Memory efficient**: Rectangles/circles store ~8 bytes, not full grid
-- ✅ **Fast**: Geometric shapes compute in O(1)
-- ✅ **Clear separation**: Each generation method is distinct
-- ✅ **Extensible**: Add new shapes without changing other types
-- ✅ **Template loading**: Direct ASCII → Vec<String> conversion
-- ✅ **Unified interface**: `room.is_floor()` works for all types
+- **Memory efficient**: Rectangles/circles store ~8 bytes, not full grid
+- **Fast**: Geometric shapes compute in O(1)
+- **Clear separation**: Each generation method is distinct
+- **Extensible**: Add new shapes without changing other types
+- **Template loading**: Direct ASCII -> Vec<String> conversion
+- **Unified interface**: `room.is_floor()` works for all types
 
 ---
 
 ## Phase 1: Rectangular Rooms Only (MVP)
 
 **Goal**: Get basic room placement working before adding complexity.
+
+> **Superseded**: the room sizes, `room_fits()`, and greedy random-scatter placement below are replaced by the accretion pipeline in "Target Generator: Brogue-Style Accretion" (steps 1-5, rectangles only). Phase 1 is implemented in `crates/soulband-core/src/levelgen/`. The text below is kept for history.
 
 ### Implementation Steps
 
@@ -565,7 +603,7 @@ fn glyph_to_tile_type(c: char) -> Option<TileType> {
 - [ ] Basic wizard mode commands
   - `wizard_regen_level` - Regenerate with new layout
   - `wizard_reveal_map` - Show entire map (no fog of war)
-  - Press key to iterate: generate → view → regenerate
+  - Press key to iterate: generate -> view -> regenerate
 
 **Success criteria**: 10-20 rectangular rooms scattered across map with 1-tile spacing. The generator targets up to `max_rooms` but stops early after 10 consecutive placement failures, so the final count self-limits by how much space is left.
 
@@ -577,7 +615,7 @@ fn glyph_to_tile_type(c: char) -> Option<TileType> {
 
 ### All Angband Room Types
 
-**Simple rectangular rooms** ✅ (Done in Phase 1)
+**Simple rectangular rooms** (done in Phase 1)
 - Width: 2-22, Height: 2-7
 - Most common room type (60-80% of rooms depending on depth)
 
@@ -594,12 +632,12 @@ fn glyph_to_tile_type(c: char) -> Option<TileType> {
 - Random dimensions: 4-11 wide, 3-4 tall for each rectangle
 
 **Cross-shaped rooms** (plus/+ shape)
-- 3×3 center with 4 arms extending out
+- 3x3 center with 4 arms extending out
 - Arm dimensions: 3-11 tiles long, 3-4 tiles wide
 - Can be symmetrical or asymmetrical
 - Creates interesting multi-directional connectivity
 
-**Large rooms** (fixed 23×9)
+**Large rooms** (fixed 23x9)
 - Structured rooms with internal features:
   - Option 1: Inner room within outer room (room-in-room)
   - Option 2: Pillars (single center pillar or pillar grid)
@@ -610,7 +648,7 @@ fn glyph_to_tile_type(c: char) -> Option<TileType> {
 **Moria rooms** (variable large rooms)
 - Base size: 10-15 wide, 8-13 tall
 - Variations:
-  - Sometimes stretched 2-3× in one dimension (long halls)
+  - Sometimes stretched 2-3x in one dimension (long halls)
   - Rarely massive (15-30 wide, 10-20 tall) - only as first room
 - Named after Mines of Moria - grand hall feeling
 
@@ -641,6 +679,16 @@ fn glyph_to_tile_type(c: char) -> Option<TileType> {
   - Early levels: 80% rectangles, 20% other
   - Deep levels: 40% rectangles, 60% other
   - Huge rooms: 5% chance, first room only
+- [ ] Make the first room the most varied room on the level (Brogue's first-room weighting)
+  - Phase 1 always starts with a rectangular large hall near the map centre, which gets
+    repetitive. Keep the centred start (accretion then grows evenly toward every edge), but vary
+    the first room's shape.
+  - Brogue's first-room odds (`DP_BASIC_FIRST_ROOM` in `Globals.c`): cross 10, chunky 7,
+    cave 10, cavern 10, circle 3. The cavern (a cave filling most of the level) gets more likely
+    with depth (`adjustDungeonFirstRoomProfileForDepth` in `Architect.c`).
+  - Brogue's depth 1 always starts with a fixed "upside-down T" entrance room at the bottom of
+    the map; consider a fixed entrance room for Soulband's first dungeon level too.
+  - Phase 3 lakes and chasms over the middle add more variety on top of this.
 - [ ] Update `room_fits()` to handle non-rectangular shapes
 - [ ] Update `place_room()` to carve each shape type
 
@@ -740,8 +788,8 @@ Notice how random noise becomes natural-looking blob shapes!
 **Different Rules for Different Effects:**
 
 - **4-5 Rule** (most common): Medium-sized caverns
-  - Alive stays alive if ≥4 neighbors
-  - Dead becomes alive if ≥5 neighbors
+  - Alive stays alive if >=4 neighbors
+  - Dead becomes alive if >=5 neighbors
   
 - **5-6 Rule**: Larger, more open caves
   - Creates bigger open spaces
@@ -751,12 +799,12 @@ Notice how random noise becomes natural-looking blob shapes!
 
 **Why Cellular Automata is Great:**
 
-✅ Creates natural, organic shapes (not boxy/geometric)  
-✅ No two runs look the same (procedural variety)  
-✅ Simple algorithm (just neighbor counting)  
-✅ Fast (only a few iterations needed)  
-✅ Controllable (tweak rules for different looks)  
-✅ Used by Brogue for caves, lakes, and irregular rooms
+- Creates natural, organic shapes (not boxy/geometric)
+- No two runs look the same (procedural variety)
+- Simple algorithm (just neighbor counting)
+- Fast (only a few iterations needed)
+- Controllable (tweak rules for different looks)
+- Used by Brogue for caves, lakes, and irregular rooms
 
 **Reference**: Brogue uses this in `Architect.c:designCavern()` for organic cave generation.
 
@@ -770,7 +818,7 @@ Notice how random noise becomes natural-looking blob shapes!
 - Sizes: Small pools (5-10 tiles) to large lakes (20-50 tiles)
 
 **Gameplay**:
-- Blocks paths → forces routing around or flying over
+- Blocks paths -> forces routing around or flying over
 - Can contain islands with treasure
 - Thematic (water levels, flooded dungeons)
 
@@ -857,7 +905,7 @@ Notice how random noise becomes natural-looking blob shapes!
 - Start with random noise or blob
 - Apply cellular automata rules (4-5-rule or similar)
 - Smooth edges, ensure connectivity
-- Sizes: compact (10×10) to sprawling (40×30)
+- Sizes: compact (10x10) to sprawling (40x30)
 
 **Placement**:
 - Between room clusters (organic "connective tissue")
@@ -921,6 +969,8 @@ Notice how random noise becomes natural-looking blob shapes!
 ## Phase 5: Corridors & Connectivity
 
 **Goal**: Connect rooms with interesting, organic-feeling corridors.
+
+> **Mostly superseded**: accretion connects every room as it's placed (hallways included), and loops add circuits, so a separate connect-the-rooms pass isn't needed. Only the corridor-flavour ideas below (wobble, width variation, alcoves) may still apply.
 
 ### Brogue-inspired Organic Corridors
 
