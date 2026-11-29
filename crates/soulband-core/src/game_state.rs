@@ -6,37 +6,49 @@
 //!
 //! # Rules
 //!
-//! - The same seed always gives the same level and the same player start.
-//!   (test: `same_seed_same_game`)
-//! - After `new_game` and after `regenerate`, the player stands on a floor tile (never a door).
-//!   (test: `player_starts_on_floor`)
-//! - A move succeeds exactly when the target tile is on the map, open (floor or door) and not
-//!   covered by a monster; otherwise the player stays where they are.
-//!   (tests: `movement_respects_walls_and_edge`, `test_apply_move_blocked_by_monster`)
-//! - The world always holds exactly one player entity, and it is the one `player` names.
-//!   (test: `exactly_one_player`)
-//! - `entity_at` finds whatever covers a tile, on every tile of a large monster's footprint.
-//!   (test: `entity_at_covers_footprints`)
-//! - A monster can be placed only where every tile of its footprint is on the map, open, and not
-//!   covered by another entity (the player included).
-//!   (test: `place_rejects_walls_occupied_and_player`)
-//! - Apart from room, wizard placement has no limits: any species, including several copies of
-//!   a unique, or a unique that has died. (Level population is stricter; see `populate.rs`.)
-//!   (test: `wizard_places_any_unique`)
-//! - Killing a monster removes it and every item it wields, wears or carries, and records the
-//!   kill at the current depth. (test: `killing_removes_carried_items`)
-//! - New games and regenerated levels are filled with monsters (`populate.rs`), after the player
-//!   is placed, so the player's start doesn't depend on the monsters.
-//!   (test: `new_levels_have_monsters`)
+//! - `same_seed_same_game`                      The same seed always gives the same level and the
+//!                                              same player start.
+//! - `player_starts_on_floor`                   After `new_game` and after `regenerate`, the player
+//!                                              stands on a floor tile (never a door).
+//! - `movement_respects_walls_and_edge`         A move succeeds exactly when the target tile is on
+//!                                              the map, open (floor or door) and not covered by a
+//!                                              monster; otherwise the player stays where they are.
+//! - `test_apply_move_blocked_by_monster`       A large monster blocks moves onto every tile of its
+//!                                              footprint, not just its top-left one.
+//! - `exactly_one_player`                       The world always holds exactly one player entity,
+//!                                              and it is the one `player` names.
+//! - `entity_at_covers_footprints`              `entity_at` finds whatever covers a tile, on every
+//!                                              tile of a large monster's footprint.
+//! - `place_rejects_walls_occupied_and_player`  The wizard can place a monster only where every
+//!                                              tile of its footprint is on the map, open (floor or
+//!                                              door), and not covered by another entity (the
+//!                                              player included).
+//! - `wizard_places_any_unique`                 Apart from room, wizard placement has no limits:
+//!                                              any species, including several copies of a unique,
+//!                                              or a unique that has died. (Level population is
+//!                                              stricter; see `populate.rs`.)
+//! - `killing_removes_carried_items`            Killing a monster removes it and every item it
+//!                                              wields, wears or carries, and records the kill at
+//!                                              the current depth.
+//! - `new_levels_have_monsters`                 New games and regenerated levels are filled with
+//!                                              monsters (`populate.rs`). The player is placed
+//!                                              first, so where they start doesn't depend on the
+//!                                              monsters.
+//! - `repopulate_clamps_depth`                  Repopulating clamps the depth to 1 to `MAX_DEPTH`.
+//! - `report_matches_level`                     `report` describes the current level: the player
+//!                                              started at `report.player_start`, and every monster
+//!                                              in the population report is in the world, at its
+//!                                              position, with its species.
 
 use crate::action::Action;
-use crate::components::{Footprint, Monster, Player, Position};
+use crate::components::{Footprint, Monster, Position};
 use crate::data::{Bestiary, SpeciesId};
 use crate::depth::MAX_DEPTH;
 use crate::kills::{KillLog, Killer};
 use crate::level;
+use crate::levelgen::GenerationReport;
 use crate::player;
-use crate::populate;
+use crate::populate::{self, PopulationReport};
 use crate::pos::Pos;
 use crate::rng::GameRng;
 use crate::spawn;
@@ -76,6 +88,24 @@ pub struct GameState {
     pub kills: KillLog,
     /// Monster species and item kinds (the built-in data, or test fixtures)
     pub bestiary: &'static Bestiary,
+    /// What building the current level did (terrain, player start, monsters)
+    pub report: LevelReport,
+}
+
+/// What building the current level did, for tests and debugging. Each step that builds a level
+/// returns a report of its own, and this keeps the latest of each; items will add theirs.
+///
+/// Tests check the finished state (the tiles, the entities in the world) directly, and use the
+/// reports for what that state can't show: doorways and hallways, how many monsters were asked
+/// for, the order they were placed in, and what didn't fit.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct LevelReport {
+    /// The level generator's report (`levelgen`)
+    pub terrain: GenerationReport,
+    /// Where the player was placed when the level was made
+    pub player_start: Pos,
+    /// The latest population report (`populate`); repopulating replaces it
+    pub population: PopulationReport,
 }
 
 impl GameState {
@@ -94,11 +124,11 @@ impl GameState {
     pub fn new_game_with(seed: u64, bestiary: &'static Bestiary) -> Self {
         let mut rng = GameRng::seed_from_u64(seed);
         let mut level = level::Level::default_size();
-        level.generate(&mut rng);
         let mut world = hecs::World::new();
         // Placeholder position; place_player moves the player onto a floor tile right away.
         let player = player::spawn_player(&mut world, Pos::new(0, 0));
         let kills = KillLog::default();
+        let terrain = level.generate(&mut rng);
         let mut game = GameState {
             world,
             player,
@@ -108,9 +138,13 @@ impl GameState {
             depth: 1,
             kills,
             bestiary,
+            report: LevelReport {
+                terrain,
+                ..LevelReport::default()
+            },
         };
         game.place_player();
-        populate::populate(&mut game);
+        game.report.population = populate::populate(&mut game);
         game
     }
 
@@ -121,21 +155,20 @@ impl GameState {
     pub fn regenerate(&mut self, seed: u64) {
         self.seed = seed;
         self.rng = GameRng::seed_from_u64(seed);
-        self.level.generate(&mut self.rng);
-        // The old level's monsters are gone before the player is placed, so placement only
-        // depends on the new layout.
-        self.clear_monsters();
+        self.report.terrain = self.level.generate(&mut self.rng);
         self.place_player();
-        populate::populate(self);
+        // `populate` clears the old level's monsters before placing new ones.
+        self.report.population = populate::populate(self);
     }
 
     /// Sets the depth (clamped to 1 to `MAX_DEPTH`) and refills the level with monsters, like a
-    /// bonfire rest: regulars respawn, dead uniques don't
+    /// bonfire rest: regulars respawn, dead uniques don't. Only the population part of `report`
+    /// changes.
     ///
     /// * `depth` (`i32`) - The depth to fill for
     pub fn repopulate(&mut self, depth: i32) {
         self.depth = depth.clamp(1, MAX_DEPTH);
-        populate::populate(self);
+        self.report.population = populate::populate(self);
     }
 
     /// Returns the player's position
@@ -154,7 +187,7 @@ impl GameState {
     /// Moves the player to `pos` without any checks (callers decide whether the move is allowed)
     ///
     /// * `pos` (`Pos`) - The new position
-    pub fn set_player_pos(&mut self, pos: Pos) {
+    fn set_player_pos(&mut self, pos: Pos) {
         let mut position = self
             .world
             .get::<&mut Position>(self.player)
@@ -195,12 +228,12 @@ impl GameState {
         monsters
     }
 
-    /// Checks that a footprint anchored at `pos` would be on the map, on open tiles, and not on
-    /// top of any entity
+    /// Checks that a footprint anchored at `pos` would be on the map, on open tiles (floor or
+    /// door), and not on top of any entity
     ///
     /// * `footprint` (`Footprint`) - The tiles to check
     /// * `pos` (`Pos`) - Top-left tile
-    pub fn check_space(&self, footprint: Footprint, pos: Pos) -> Result<(), PlaceError> {
+    fn check_space(&self, footprint: Footprint, pos: Pos) -> Result<(), PlaceError> {
         for tile in footprint.tiles(pos) {
             if !self.level.in_bounds(tile) {
                 return Err(PlaceError::OffMap);
@@ -223,7 +256,7 @@ impl GameState {
     ///
     /// * `species` (`SpeciesId`) - What to spawn
     /// * `pos` (`Pos`) - Top-left tile of its footprint
-    pub fn place_monster(
+    pub fn wizard_place_monster(
         &mut self,
         species: SpeciesId,
         pos: Pos,
@@ -280,24 +313,22 @@ impl GameState {
         }
     }
 
-    /// Moves the player onto a random floor tile of the current level, drawn from the game RNG
+    /// Moves the player onto a random floor tile of the current level, drawn from the game RNG,
+    /// and records it as the level's start in `report`
     fn place_player(&mut self) {
         let pos = self
             .level
             .random_floor_pos(&mut self.rng)
             .expect("generated level has a floor tile");
         self.set_player_pos(pos);
-    }
-
-    /// Returns how many entities have the `Player` marker (always 1; used by tests)
-    pub fn player_count(&self) -> usize {
-        self.world.query::<&Player>().iter().count()
+        self.report.player_start = pos;
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::components::Player;
     use crate::direction::Direction;
     use crate::level::TileType;
     use proptest::prelude::{any, prop_assert, prop_assert_eq, proptest, ProptestConfig};
@@ -331,6 +362,7 @@ mod tests {
             depth: 1,
             kills: KillLog::default(),
             bestiary: Bestiary::builtin(),
+            report: LevelReport::default(),
         }
     }
 
@@ -550,14 +582,14 @@ effect = "heal"
         let mut game = game_on(&["......", "......"], Pos::new(0, 0));
         game.bestiary = footprint_fixture();
         let boss = game.bestiary.id("boss").unwrap();
-        let first = game.place_monster(boss, Pos::new(1, 0)).unwrap();
+        let first = game.wizard_place_monster(boss, Pos::new(1, 0)).unwrap();
         for x in 2..6 {
-            assert!(game.place_monster(boss, Pos::new(x, 0)).is_ok());
+            assert!(game.wizard_place_monster(boss, Pos::new(x, 0)).is_ok());
         }
         assert_eq!(game.monsters().len(), 5);
         assert!(game.kill_monster(first, Killer::Player));
         assert!(game.kills.is_dead(boss));
-        assert!(game.place_monster(boss, Pos::new(1, 1)).is_ok());
+        assert!(game.wizard_place_monster(boss, Pos::new(1, 1)).is_ok());
     }
 
     /// Killing the boss removes it, its sword and its potion, and the kill log records it
@@ -567,7 +599,7 @@ effect = "heal"
         game.bestiary = footprint_fixture();
         game.depth = 7;
         let boss = game.bestiary.id("boss").unwrap();
-        let monster = game.place_monster(boss, Pos::new(2, 0)).unwrap();
+        let monster = game.wizard_place_monster(boss, Pos::new(2, 0)).unwrap();
         assert_eq!(game.world.len(), 4, "player, boss, sword, potion");
         assert!(game.kill_monster(monster, Killer::Player));
         assert_eq!(game.world.len(), 1, "only the player is left");
@@ -580,13 +612,19 @@ effect = "heal"
         );
     }
 
-    /// New games and regenerated levels start with monsters, and repopulating keeps depth in range
+    /// New games and regenerated levels start with monsters
     #[test]
     fn new_levels_have_monsters() {
         let mut game = GameState::new_game(11);
         assert!(!game.monsters().is_empty());
         game.regenerate(12);
         assert!(!game.monsters().is_empty());
+    }
+
+    /// Repopulating clamps the depth into the dungeon
+    #[test]
+    fn repopulate_clamps_depth() {
+        let mut game = GameState::new_game(11);
         game.repopulate(99);
         assert_eq!(game.depth, MAX_DEPTH);
         game.repopulate(-3);
@@ -599,7 +637,7 @@ effect = "heal"
         let mut game = game_on(&["......", "......", "......", "......"], Pos::new(0, 0));
         game.bestiary = footprint_fixture();
         let big = game.bestiary.id("big").unwrap();
-        let monster = game.place_monster(big, Pos::new(2, 1)).unwrap();
+        let monster = game.wizard_place_monster(big, Pos::new(2, 1)).unwrap();
         for pos in game.level.positions().collect::<Vec<_>>() {
             let expected = if (2..4).contains(&pos.x) && (1..3).contains(&pos.y) {
                 Some(monster)
@@ -615,45 +653,46 @@ effect = "heal"
     }
 
     /// Placing fails off the map, on walls, over the player and over another monster, checking
-    /// every footprint tile
+    /// every footprint tile; a door counts as open
     #[test]
     fn place_rejects_walls_occupied_and_player() {
-        let rows = ["......", "...#..", "......", "......"];
+        let rows = ["......", "...#..", "......", "....+."];
         let mut game = game_on(&rows, Pos::new(0, 0));
         game.bestiary = footprint_fixture();
         let small = game.bestiary.id("small").unwrap();
         let big = game.bestiary.id("big").unwrap();
 
         assert_eq!(
-            game.place_monster(big, Pos::new(5, 0)),
+            game.wizard_place_monster(big, Pos::new(5, 0)),
             Err(PlaceError::OffMap)
         );
         assert_eq!(
-            game.place_monster(big, Pos::new(-1, 0)),
+            game.wizard_place_monster(big, Pos::new(-1, 0)),
             Err(PlaceError::OffMap)
         );
         // The wall at (3, 1) is under the footprint's top-right tile.
         assert_eq!(
-            game.place_monster(big, Pos::new(2, 1)),
+            game.wizard_place_monster(big, Pos::new(2, 1)),
             Err(PlaceError::Blocked)
         );
         assert_eq!(
-            game.place_monster(small, Pos::new(3, 1)),
+            game.wizard_place_monster(small, Pos::new(3, 1)),
             Err(PlaceError::Blocked)
         );
         // The player at (0, 0) is under the footprint's top-left tile.
         assert_eq!(
-            game.place_monster(big, Pos::new(0, 0)),
+            game.wizard_place_monster(big, Pos::new(0, 0)),
             Err(PlaceError::Occupied)
         );
 
-        game.place_monster(small, Pos::new(1, 3)).unwrap();
+        game.wizard_place_monster(small, Pos::new(1, 3)).unwrap();
         // The small monster is under the big one's bottom-right tile.
         assert_eq!(
-            game.place_monster(big, Pos::new(0, 2)),
+            game.wizard_place_monster(big, Pos::new(0, 2)),
             Err(PlaceError::Occupied)
         );
-        assert!(game.place_monster(big, Pos::new(4, 2)).is_ok());
+        // The big monster at (4, 2) stands on the door at (4, 3) with its bottom-left tile.
+        assert!(game.wizard_place_monster(big, Pos::new(4, 2)).is_ok());
         assert_eq!(game.monsters().len(), 2);
     }
 
@@ -663,21 +702,65 @@ effect = "heal"
         let mut game = game_on(&["....", "....", "...."], Pos::new(0, 1));
         game.bestiary = footprint_fixture();
         let big = game.bestiary.id("big").unwrap();
-        game.place_monster(big, Pos::new(1, 0)).unwrap();
+        game.wizard_place_monster(big, Pos::new(1, 0)).unwrap();
         assert!(!game.apply_action(Action::Move(Direction::Right)));
         assert!(!game.apply_action(Action::Move(Direction::UpRight)));
         assert_eq!(game.player_pos(), Pos::new(0, 1));
         assert!(game.apply_action(Action::Move(Direction::Down)));
     }
 
+    /// After a new game, a regenerated level and a repopulated one, the report's player start and
+    /// monsters match what is actually on the level
+    #[test]
+    fn report_matches_level() {
+        let check = |game: &GameState, label: &str| {
+            let report = &game.report;
+            assert_eq!(
+                game.player_pos(),
+                report.player_start,
+                "{label}: player start"
+            );
+            let listed: Vec<hecs::Entity> = report
+                .population
+                .placements()
+                .map(|placement| {
+                    let monster = game.world.get::<&Monster>(placement.entity).unwrap();
+                    let pos = game.world.get::<&Position>(placement.entity).unwrap().0;
+                    assert_eq!(monster.species, placement.species, "{label}: species");
+                    assert_eq!(pos, placement.pos, "{label}: position");
+                    placement.entity
+                })
+                .collect();
+            let mut listed_sorted = listed.clone();
+            listed_sorted.sort();
+            assert_eq!(
+                listed_sorted,
+                game.monsters(),
+                "{label}: every monster is listed once"
+            );
+        };
+        let mut game = GameState::new_game(3);
+        check(&game, "new game");
+        let start = game.report.player_start;
+        game.repopulate(20);
+        check(&game, "repopulated");
+        assert_eq!(
+            game.report.player_start, start,
+            "repopulating keeps the start"
+        );
+        game.regenerate(4);
+        check(&game, "regenerated");
+    }
+
     /// A new game, and the same game after regenerating, hold exactly one player entity
     #[test]
     fn exactly_one_player() {
+        let player_count = |game: &GameState| game.world.query::<&Player>().iter().count();
         let mut game = GameState::new_game(7);
-        assert_eq!(game.player_count(), 1);
+        assert_eq!(player_count(&game), 1);
         assert!(game.world.get::<&Player>(game.player).is_ok());
         game.regenerate(8);
-        assert_eq!(game.player_count(), 1);
+        assert_eq!(player_count(&game), 1);
         assert!(game.world.get::<&Player>(game.player).is_ok());
     }
 

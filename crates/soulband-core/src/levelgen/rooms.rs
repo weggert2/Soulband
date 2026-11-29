@@ -1,6 +1,40 @@
 //! Designing candidate rooms on a scratch grid (Brogue's "hyperspace") before they are placed.
+//!
+//! A `Candidate` is a room (and optional hallway) drawn on its own level-sized grid, away from the
+//! real map. Working on a blank grid first means the shape, its door sites, and any hallway can be
+//! chosen without worrying about what is already carved; accretion then slides the finished
+//! candidate around the real level looking for a fit. `design_candidate` centres a room, picks at
+//! most one door site per cardinal (a wall cell with a single open neighbour and a clear outward
+//! ray), and may bolt on a straight hallway, mirroring Brogue's room-design step. Door sites and
+//! attachment points share one predicate, `single_open_side_facing`, so both ends agree on what a
+//! doorway looks like.
+//!
+//! # Rules
+//!
+//! - `one_open_side_faces_away_from_it`        A wall with exactly one open cardinal neighbour
+//!                                             faces away from it, in every cardinal direction.
+//! - `two_open_sides_is_none`                  A wall with two open sides, whether opposite or
+//!                                             adjacent, has no single facing.
+//! - `open_cell_is_none`                       An open cell is never a door site.
+//! - `facing_off_the_grid_is_none`             A wall whose outward cell is off the grid has no
+//!                                             facing; one wall further in it does.
+//! - `new_candidate_has_no_open_cells`         A fresh candidate has no open cells, no hallway, and
+//!                                             no door sites.
+//! - `is_open_is_false_off_grid`               `is_open` is false for any off-grid position even
+//!                                             when every on-grid cell is open.
+//! - `open_cells_and_door_site_lookup`         `open_cells` lists open cells row by row and
+//!                                             `door_site` finds a site by its facing.
+//! - `design_candidate_centres_one_open_room`  Without a hallway the room is centred within one
+//!                                             cell, is the only open area, carries a door site on
+//!                                             each side, and is small/medium or large-hall sized,
+//!                                             with large halls a minority.
+//! - `wants_hallway_switches_the_hallway`      On a default-size grid `wants_hallway = false` never
+//!                                             adds a hallway and `true` always does.
+//! - `door_site_ray_must_clear_the_candidate`  A door site whose outward ray re-enters the
+//!                                             candidate within `DOOR_SITE_RAY_LENGTH` cells is
+//!                                             skipped.
 
-use rand::rngs::StdRng;
+use crate::rng::GameRng;
 use rand::seq::SliceRandom;
 use rand::RngExt;
 
@@ -121,7 +155,7 @@ impl Candidate {
 /// * `height` (`i32`) - Scratch grid height (the level height)
 /// * `wants_hallway` (`bool`) - If true, try to attach a hallway (the caller rolls
 ///   `HALLWAY_CHANCE_PERCENT`)
-/// * `rng` (`&mut StdRng`) - Random number generator
+/// * `rng` (`&mut GameRng`) - Random number generator
 ///
 /// # Panics
 ///
@@ -131,7 +165,7 @@ pub fn design_candidate(
     width: i32,
     height: i32,
     wants_hallway: bool,
-    rng: &mut StdRng,
+    rng: &mut GameRng,
 ) -> Candidate {
     let (width_range, height_range) = if rng.random_ratio(LARGE_HALL_CHANCE_PERCENT, 100) {
         (LARGE_HALL_WIDTH, LARGE_HALL_HEIGHT)
@@ -167,8 +201,8 @@ pub fn design_candidate(
 /// touches the room directly. Brogue's chance of extra side exits at the far end is left out.
 ///
 /// * `candidate` (`&mut Candidate`) - The candidate to extend
-/// * `rng` (`&mut StdRng`) - Random number generator (direction and length)
-fn attach_hallway(candidate: &mut Candidate, rng: &mut StdRng) {
+/// * `rng` (`&mut GameRng`) - Random number generator (direction and length)
+fn attach_hallway(candidate: &mut Candidate, rng: &mut GameRng) {
     let mut dirs = Direction::CARDINALS;
     dirs.shuffle(rng);
     let chosen = dirs.into_iter().find_map(|dir| {
@@ -206,8 +240,8 @@ fn attach_hallway(candidate: &mut Candidate, rng: &mut StdRng) {
 /// `chooseRandomDoorSites`.
 ///
 /// * `candidate` (`&Candidate`) - The candidate whose open cells are already drawn
-/// * `rng` (`&mut StdRng`) - Random number generator (chooses among valid sites per direction)
-fn choose_door_sites(candidate: &Candidate, rng: &mut StdRng) -> Vec<DoorSite> {
+/// * `rng` (`&mut GameRng`) - Random number generator (chooses among valid sites per direction)
+fn choose_door_sites(candidate: &Candidate, rng: &mut GameRng) -> Vec<DoorSite> {
     let grid = Rect {
         x: 0,
         y: 0,
@@ -412,7 +446,7 @@ mod tests {
         let (mut halls, mut small) = (0, 0);
         for seed in 0..100 {
             let candidate =
-                design_candidate(width, height, false, &mut StdRng::seed_from_u64(seed));
+                design_candidate(width, height, false, &mut GameRng::seed_from_u64(seed));
             let room = candidate.room;
             assert_eq!((candidate.width, candidate.height), (width, height));
 
@@ -469,7 +503,7 @@ mod tests {
                 level.width,
                 level.height,
                 false,
-                &mut StdRng::seed_from_u64(seed),
+                &mut GameRng::seed_from_u64(seed),
             );
             assert!(
                 without.hallway.is_empty() && without.open_cells().eq(without.room.positions()),
@@ -481,7 +515,7 @@ mod tests {
                 level.width,
                 level.height,
                 true,
-                &mut StdRng::seed_from_u64(seed),
+                &mut GameRng::seed_from_u64(seed),
             );
             assert!(
                 !with.hallway.is_empty(),
@@ -502,7 +536,7 @@ mod tests {
         candidate.set_open(Pos::new(3, 2));
         candidate.set_open(Pos::new(3, 8));
         for seed in 0..20 {
-            let sites = choose_door_sites(&candidate, &mut StdRng::seed_from_u64(seed));
+            let sites = choose_door_sites(&candidate, &mut GameRng::seed_from_u64(seed));
             let up = DoorSite {
                 pos: Pos::new(3, 1),
                 facing: Direction::Up,

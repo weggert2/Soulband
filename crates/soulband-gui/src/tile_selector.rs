@@ -1,3 +1,11 @@
+//! A tool for choosing tile ids: shows the whole tileset and the `tile_id` of the selected tile,
+//! the number a `Sprite` uses to pick its tile
+//!
+//! Run it from the workspace root with `cargo run --bin tile_selector`; like the game, it reads
+//! the image from `TILESET_PATH`, relative to the working directory. A click or the arrow keys
+//! (held to repeat) select a tile; WASD or a right-button drag pans; the mouse wheel or
+//! Shift+Up/Down zooms.
+
 use macroquad::{color, input, text, texture, window};
 
 // Shared with the game so tile ids picked here match what the game draws.

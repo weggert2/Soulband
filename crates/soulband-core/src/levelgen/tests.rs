@@ -5,11 +5,11 @@
 
 use std::collections::HashSet;
 
+use crate::rng::GameRng;
 use proptest::prelude::{any, prop_assert, prop_assert_eq, proptest, ProptestConfig};
-use rand::rngs::StdRng;
 use rand::SeedableRng;
 
-use super::accretion::fits_at;
+use super::accretion::cells_fit_at;
 use super::rooms::{design_candidate, Candidate, DoorSite};
 use super::*;
 use crate::direction::Direction;
@@ -17,10 +17,10 @@ use crate::level::{GeometricShape, RoomShape, RoomTheme, TileType};
 
 /// Generates a default-size level from `seed` and returns it with the generation report
 ///
-/// * `seed` (`u64`) - Seed for the `StdRng` passed to `generate`
+/// * `seed` (`u64`) - Seed for the `GameRng` passed to `generate`
 fn generate_level(seed: u64) -> (Level, GenerationReport) {
     let mut level = Level::default_size();
-    let mut rng = StdRng::seed_from_u64(seed);
+    let mut rng = GameRng::seed_from_u64(seed);
     let report = generate(&mut level, &mut rng);
     (level, report)
 }
@@ -126,7 +126,7 @@ fn smallest_level_generates() {
     let width = *LARGE_HALL_WIDTH.end() + 2;
     let height = *LARGE_HALL_HEIGHT.end() + 2;
     let mut level = Level::new(width, height);
-    generate(&mut level, &mut StdRng::seed_from_u64(0));
+    generate(&mut level, &mut GameRng::seed_from_u64(0));
     assert_eq!(level.tiles.len(), (width * height) as usize);
 }
 
@@ -140,7 +140,7 @@ fn smallest_level_uses_every_attempt() {
     let mut only_first_room = 0;
     for seed in 0..20 {
         let mut level = Level::new(width, height);
-        let report = generate(&mut level, &mut StdRng::seed_from_u64(seed));
+        let report = generate(&mut level, &mut GameRng::seed_from_u64(seed));
 
         // `MAX_ROOMS` is not below `MAX_PLACEMENT_ATTEMPTS`, so only the attempt limit can stop
         // the loop here; on a seed with no attached rooms, every counted attempt was discarded
@@ -154,7 +154,7 @@ fn smallest_level_uses_every_attempt() {
         // openings are doorways too, so replay just the accretion steps from the same seed (as
         // `generate` runs them first) and count the doorways they record
         let mut accreted = Level::new(width, height);
-        let mut rng = StdRng::seed_from_u64(seed);
+        let mut rng = GameRng::seed_from_u64(seed);
         let mut accretion_report = GenerationReport::default();
         accretion::carve_first_room(&mut accreted, &mut rng);
         accretion::attach_rooms(&mut accreted, &mut accretion_report, &mut rng);
@@ -180,7 +180,7 @@ fn smallest_level_uses_every_attempt() {
 #[should_panic(expected = "level width")]
 fn too_narrow_level_panics() {
     let mut level = Level::new(*LARGE_HALL_WIDTH.end() + 1, Level::DEFAULT_HEIGHT);
-    generate(&mut level, &mut StdRng::seed_from_u64(0));
+    generate(&mut level, &mut GameRng::seed_from_u64(0));
 }
 
 /// A level one tile too short for the largest large hall plus margin panics
@@ -188,7 +188,7 @@ fn too_narrow_level_panics() {
 #[should_panic(expected = "level height")]
 fn too_short_level_panics() {
     let mut level = Level::new(Level::DEFAULT_WIDTH, *LARGE_HALL_HEIGHT.end() + 1);
-    generate(&mut level, &mut StdRng::seed_from_u64(0));
+    generate(&mut level, &mut GameRng::seed_from_u64(0));
 }
 
 /// Room counts by kind over a set of generated levels
@@ -286,7 +286,7 @@ fn finish_doorways_only_changes_doorways() {
     let (mut doors, mut floors) = (0, 0);
     for seed in 0..20 {
         let mut level = Level::from_ascii(&rows);
-        finish_doorways(&mut level, &doorways, &mut StdRng::seed_from_u64(seed));
+        finish_doorways(&mut level, &doorways, &mut GameRng::seed_from_u64(seed));
         for pos in level.positions() {
             let tile = level.get(pos).expect("position is on the map");
             if doorways.contains(&pos) {
@@ -432,7 +432,7 @@ proptest! {
             level.width,
             level.height,
             wants_hallway,
-            &mut StdRng::seed_from_u64(seed),
+            &mut GameRng::seed_from_u64(seed),
         );
         let sites = &candidate.door_sites;
 
@@ -494,7 +494,7 @@ proptest! {
             level.width,
             level.height,
             true,
-            &mut StdRng::seed_from_u64(seed),
+            &mut GameRng::seed_from_u64(seed),
         );
         let (room, hallway) = (candidate.room, &candidate.hallway);
         let (Some(&first), Some(&last)) = (hallway.first(), hallway.last()) else {
@@ -575,7 +575,7 @@ proptest! {
         );
     }
 
-    /// `fits_at` agrees with a naive 3x3-neighbourhood check for any level, candidate and offset
+    /// `cells_fit_at` agrees with a naive 3x3 check for any level, candidate and offset
     #[test]
     fn fit_check_matches_the_rule(
         level_seed in any::<u64>(),
@@ -591,7 +591,7 @@ proptest! {
             level.width,
             level.height,
             wants_hallway,
-            &mut StdRng::seed_from_u64(candidate_seed),
+            &mut GameRng::seed_from_u64(candidate_seed),
         );
         let offset = Pos::new(dx, dy);
 
@@ -619,7 +619,7 @@ proptest! {
         }
 
         prop_assert_eq!(
-            fits_at(&level, &candidate, offset),
+            cells_fit_at(&level, candidate.open_cells(), offset),
             expected,
             "offset {:?}\n{}\n{}",
             offset,
@@ -843,7 +843,7 @@ proptest! {
     #[test]
     fn regeneration_replaces_everything(seed_a in any::<u64>(), seed_b in any::<u64>()) {
         let (mut reused, _report_a) = generate_level(seed_a);
-        let report_reused = generate(&mut reused, &mut StdRng::seed_from_u64(seed_b));
+        let report_reused = generate(&mut reused, &mut GameRng::seed_from_u64(seed_b));
         let (fresh, report_fresh) = generate_level(seed_b);
 
         prop_assert!(
@@ -869,4 +869,51 @@ proptest! {
             describe(seed_b, &fresh)
         );
     }
+}
+
+/// Seed 42's level, as generated when this test was written (`#` wall, `.` floor, `+` door)
+const SEED_42_LEVEL: &str = "\
+    ################################################################################\n\
+    ###########################........#####################.....................###\n\
+    ###################......##........#############.......#.....................###\n\
+    ##...##############......##........##..................+.....................###\n\
+    ##...#........#####......##........##..........#.......#.....................###\n\
+    ##...#........#####......##........##..........#.......#.....................###\n\
+    ##............#####......###+########..........#.......#######+#################\n\
+    ##...#........########+###..........#..........###########.......###############\n\
+    ######...................+..........+..........###########...........###########\n\
+    ######........#####+######..........######################.......#...###########\n\
+    ######........####....####..........#######################+######...###########\n\
+    ######.###########....######.##+#################.....#.....######...###########\n\
+    ####......########....##.....#................###.....#.....########.#.........#\n\
+    ####......########....##.....#................###...........##....##.#.........#\n\
+    ####.............+....##.....#................###.....#.....##....##.#.........#\n\
+    #########+########....########................###.....#.....##....##.#.........#\n\
+    ####..........#####.##########................###.....#.....##....##.+.........#\n\
+    ####.........................+................###.....########....##.####+######\n\
+    ####..........##########+###########.#+###########.###########....##.####.######\n\
+    ####..........#######..........#####.#....########.###########....##.####.######\n\
+    ####+#####.##########..........#####.#....########.###########.#####.####.######\n\
+    #.......##...#.....##..........#####.#....#..........#....#..........####.######\n\
+    #.......##.........##..........#####.#....................#..........####.######\n\
+    #.......##...#.....##..........#.....#....#..........#....#..........###.....###\n\
+    #.......######.....##................#....#..........#....#..........###.....###\n\
+    #.......######.....####+########.....######..........#....#..........###.....###\n\
+    ##############...........#######.....######..........#....+..........###.....###\n\
+    ####################.....#######.....######..........#....######################\n\
+    ####################.....#######################################################\n\
+    ################################################################################\n\
+";
+
+/// Seed 42 always gives the same level. This fails if the generator changes how it uses the RNG,
+/// since every seed then gives a different level. Update the map only when that is intended.
+#[test]
+fn seed_42_level_is_pinned() {
+    let (level, _report) = generate_level(42);
+    assert_eq!(
+        level.to_ascii(),
+        SEED_42_LEVEL,
+        "now:\n{}",
+        level.to_ascii()
+    );
 }

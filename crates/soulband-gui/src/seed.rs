@@ -1,3 +1,17 @@
+//! Seeds for level generation: one from the clock, and a nudge so a regenerate always changes seed
+//!
+//! The game prints every seed it uses (at startup and on each wizard regenerate), so any level
+//! can be generated again with `--seed`.
+//!
+//! # Rules
+//!
+//! - `clock_seed_is_nonzero_after_epoch`        On a clock set after 1970 the clock seed is the
+//!                                              non-zero count of nanoseconds since then.
+//! - `distinct_seed_changes_equal_candidate`    A candidate equal to the current seed is changed
+//!                                              (wrapping at `u64::MAX`), so a regenerate never
+//!                                              rebuilds the same level.
+//! - `distinct_seed_keeps_different_candidate`  A candidate that already differs is used as is.
+
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Returns a seed taken from the system clock: nanoseconds since the Unix epoch

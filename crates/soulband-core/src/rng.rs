@@ -12,10 +12,10 @@
 //!
 //! # Rules
 //!
-//! - A seed always produces the same numbers, on every machine and after dependency upgrades.
-//!   The first numbers for seed 42 are pinned. (test: `output_is_pinned`)
-//! - It gives the same numbers `StdRng` did for the same seed, so seeds from before the switch
-//!   still give the same levels. (test: `matches_old_std_rng`)
+//! - `output_is_pinned`     A seed always produces the same numbers, on every machine. The first
+//!                          numbers for seed 42 are pinned.
+//! - `matches_old_std_rng`  It gives the same numbers `StdRng` did for the same seed, so seeds from
+//!                          before the switch still give the same levels.
 
 /// The random number generator every part of the game draws from
 pub type GameRng = chacha20::ChaCha12Rng;
@@ -40,6 +40,8 @@ mod tests {
         11740708795755607249,
     ];
 
+    /// Only the switch from `StdRng` needed this. If a rand upgrade gives `StdRng` a new
+    /// algorithm, this fails while `output_is_pinned` still passes; the test can then go.
     #[test]
     fn matches_old_std_rng() {
         for seed in [0, 1, 42, u64::MAX] {

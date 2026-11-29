@@ -1,4 +1,42 @@
 //! Placing rooms on the real level: the first room, and accretion of candidates.
+//!
+//! `carve_first_room` drops a large hall near the level centre to start. `attach_rooms` then
+//! repeatedly designs a candidate (see `rooms`) and tries to graft it on at an attachment point:
+//! a wall with exactly one open neighbour. The candidate's matching door site is lined up with
+//! that point and, if `cells_fit_at` says the whole room plus a one-tile solid margin lands on
+//! bare wall, it is carved and the attachment point becomes a doorway. This follows Brogue's
+//! accretion (`attachRooms`/`roomFitsAt`): one shuffled scan of the map is reused for every
+//! attempt, so placement depends only on the RNG. Doorways stay plain floor here; `generate`
+//! decides later which become doors.
+//!
+//! # Rules
+//!
+//! - `carve_room_floors_rect_and_records_room`          `carve_room` floors exactly the rect with a
+//!                                                      new id and records a matching room, and the
+//!                                                      next room gets the next id.
+//! - `first_room_fits_smallest_level`                   On the smallest allowed level the first
+//!                                                      room is a large hall inside the one-tile
+//!                                                      wall margin and near the centre.
+//! - `attachment_facing_one_open_side`                  A wall with one open neighbour is an
+//!                                                      attachment point facing away from it.
+//! - `attachment_facing_two_open_sides_is_none`         A wall between two open tiles is not an
+//!                                                      attachment point.
+//! - `attachment_facing_off_map_is_none`                A border wall whose outward tile is off the
+//!                                                      map is not an attachment point.
+//! - `candidate_fits_on_empty_wall`                     A candidate fits anywhere in solid wall
+//!                                                      that keeps every cell's 3x3 surroundings on
+//!                                                      the map.
+//! - `candidate_fails_when_touching_open_space`         A candidate that overlaps or touches an
+//!                                                      open tile, even diagonally, does not fit.
+//! - `candidate_fails_off_map`                          A candidate with a cell on the border, or
+//!                                                      whose neighbours leave the map, does not
+//!                                                      fit.
+//! - `carve_candidate_carves_room_hallway_and_doorway`  `carve_candidate` shifts the room and
+//!                                                      hallway, opens the doorway as id-less
+//!                                                      floor, and records both.
+//! - `attach_rooms_attaches_rooms_through_doorways`     On a default-size level accretion uses
+//!                                                      every attempt and adds one id-less floor
+//!                                                      doorway per attached room.
 
 use crate::rng::GameRng;
 use rand::seq::SliceRandom;
@@ -167,30 +205,23 @@ pub fn attachment_facing(level: &Level, pos: Pos) -> Option<Direction> {
     single_open_side_facing(pos, |p| level.in_bounds(p), |p| level.is_passable(p))
 }
 
-/// Returns true if every open cell of `candidate`, shifted by `offset`, and all 8 neighbours of
-/// each such cell, are on the map and not open
+/// Returns true if every cell in `cells`, shifted by `offset`, and all 8 neighbours of each such
+/// cell, are on the map and not open
 ///
 /// Like Brogue's `roomFitsAt`: the 3x3 block around each shifted cell must be on the map and
 /// solid, so a placed candidate never overlaps or touches existing open tiles (even diagonally)
-/// and always keeps a wall between itself and the border.
-///
-/// * `level` (`&Level`) - The level being generated
-/// * `candidate` (`&Candidate`) - The candidate room
-/// * `offset` (`Pos`) - Scratch-to-level translation
-pub fn fits_at(level: &Level, candidate: &Candidate, offset: Pos) -> bool {
-    cells_fit_at(level, candidate.open_cells(), offset)
-}
-
-/// Returns true if every cell in `cells`, shifted by `offset`, and all 8 neighbours of each such
-/// cell, are on the map and not open (the rule behind `fits_at`)
-///
-/// `attach_rooms` collects a candidate's open cells once and calls this directly, so it doesn't
-/// rescan the whole scratch grid for every attachment point it tries.
+/// and always keeps a wall between itself and the border. `attach_rooms` collects a candidate's
+/// open cells once (`Candidate::open_cells`) and passes them in, so it doesn't rescan the whole
+/// scratch grid for every attachment point it tries.
 ///
 /// * `level` (`&Level`) - The level being generated
 /// * `cells` (`impl IntoIterator<Item = Pos>`) - Open cells in scratch coordinates
 /// * `offset` (`Pos`) - Scratch-to-level translation
-fn cells_fit_at(level: &Level, cells: impl IntoIterator<Item = Pos>, offset: Pos) -> bool {
+pub(super) fn cells_fit_at(
+    level: &Level,
+    cells: impl IntoIterator<Item = Pos>,
+    offset: Pos,
+) -> bool {
     cells.into_iter().all(|cell| {
         let shifted = Pos::new(cell.x + offset.x, cell.y + offset.y);
         std::iter::once(shifted)
@@ -330,9 +361,18 @@ mod tests {
         candidate
     }
 
+    /// Returns true if `candidate`'s open cells fit at `offset`
+    ///
+    /// * `level` (`&Level`) - The level
+    /// * `candidate` (`&Candidate`) - The candidate room
+    /// * `offset` (`Pos`) - Scratch-to-level translation
+    fn fits_at(level: &Level, candidate: &Candidate, offset: Pos) -> bool {
+        cells_fit_at(level, candidate.open_cells(), offset)
+    }
+
     /// A candidate fits anywhere in solid wall that keeps its 3x3 surroundings on the map
     #[test]
-    fn fits_at_on_empty_wall() {
+    fn candidate_fits_on_empty_wall() {
         let level = Level::new(7, 5);
         let candidate = two_cell_candidate();
         for offset in [Pos::new(0, 0), Pos::new(3, 2), Pos::new(1, 1)] {
@@ -342,7 +382,7 @@ mod tests {
 
     /// Overlapping or touching an open tile, even diagonally, is rejected
     #[test]
-    fn fits_at_fails_when_touching_open_space() {
+    fn candidate_fails_when_touching_open_space() {
         let level = Level::from_ascii(&[
             "#######", "#######", "#######", "#######", "#####.#", "#######",
         ]);
@@ -359,7 +399,7 @@ mod tests {
 
     /// A cell on the border, or one whose neighbours would leave the map, is rejected
     #[test]
-    fn fits_at_fails_off_map() {
+    fn candidate_fails_off_map() {
         let level = Level::new(7, 5);
         let candidate = two_cell_candidate();
         for offset in [

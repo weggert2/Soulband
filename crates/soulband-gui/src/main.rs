@@ -1,3 +1,8 @@
+//! The game binary: parses the command line, opens the window and runs the main loop
+//!
+//! Each loop turn runs one `App::frame` and then presents it. The game logic lives in
+//! `soulband-core`; this crate only turns it into pixels and turns input into game actions.
+
 use clap::Parser;
 use macroquad::{input, text, window};
 
@@ -17,8 +22,8 @@ const DEFAULT_WINDOW_WIDTH: i32 = 1600;
 /// Default (starting) window height in pixels; the window is resizable
 const DEFAULT_WINDOW_HEIGHT: i32 = 900;
 
-/// Builds the window configuration: titled "Soulband", `DEFAULT_WINDOW_WIDTH` x `DEFAULT_WINDOW_HEIGHT`, and
-/// resizable
+/// Builds the window configuration: titled "Soulband", `DEFAULT_WINDOW_WIDTH` x
+/// `DEFAULT_WINDOW_HEIGHT`, and resizable
 fn window_conf() -> window::Conf {
     window::Conf {
         window_title: "Soulband".to_owned(),
@@ -37,8 +42,8 @@ fn main() {
         input::show_mouse(true);
         input::set_cursor_grab(false);
 
-        // The loading screen needs the font, and must be presented (one `next_frame`) before the
-        // tileset load in `App::new` so it's on screen while that runs.
+        // The loading screen needs the font, and must be presented (one `next_frame`) before
+        // `App::new` generates the first level, so it's on screen while that runs.
         let font: text::Font = load_font();
         ui::draw_loading_screen(&font);
         window::next_frame().await;

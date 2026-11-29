@@ -4,12 +4,16 @@
 //! `Layout::sprite_square` in `layout.rs`) so tests can check it without a window; the
 //! `Renderer` methods only hand the results to macroquad.
 //!
+//! The tileset image is read the first time graphics are used, not at startup: ASCII glyphs are
+//! the default, and a run that never turns graphics on never needs the image.
+//!
 //! # Rules
 //!
-//! - Wall, floor and door tiles draw as `#`, `.` and `+`. (test: `test_tile_sprite_glyphs`)
-//! - Every entity with a position, footprint and sprite is drawn once; monsters come first, in
-//!   row-major order, and the player last, so the player is always on top and the order is the
-//!   same every frame whatever order the world stores entities in. (test: `player_drawn_last`)
+//! - `test_tile_sprite_glyphs`  Wall, floor and door tiles draw as `#`, `.` and `+`.
+//! - `player_drawn_last`        Every entity with a position, footprint and sprite is drawn once;
+//!                              monsters come first, in row-major order, and the player last, so
+//!                              the player is always on top and the order is the same every frame
+//!                              whatever order the world stores entities in.
 
 use macroquad::shapes;
 use macroquad::text::Font;
@@ -21,7 +25,7 @@ use soulband_core::pos::Pos;
 use soulband_core::sprite::{Rgb, Sprite};
 
 use crate::layout::Layout;
-use crate::tileset::{TILES_PER_ROW, TILE_SIZE_PX};
+use crate::tileset::{TILESET_PATH, TILES_PER_ROW, TILE_SIZE_PX};
 
 /// Converts a frontend-independent colour into a macroquad colour.
 ///
@@ -79,21 +83,45 @@ pub fn draw_order(world: &hecs::World) -> Vec<(Pos, Footprint, Sprite)> {
         .collect()
 }
 
+/// What sprites are drawn with this frame
+#[derive(Clone, Copy)]
+enum Look<'a> {
+    /// ASCII glyphs in this font
+    Glyphs(&'a Font),
+    /// Tiles from this tileset image
+    Tiles(&'a Texture2D),
+}
+
 /// Handles rendering of entities, tiles, and debug overlays
 pub struct Renderer {
     /// Font used for ASCII glyph rendering
-    pub font: Font,
-    /// Texture containing the tile graphics (laid out as described in `tileset.rs`)
-    pub tileset: Texture2D,
+    font: Font,
+    /// Texture containing the tile graphics (laid out as described in `tileset.rs`); `None` until
+    /// graphics are first turned on
+    tileset: Option<Texture2D>,
 }
 
 impl Renderer {
-    /// Creates a new Renderer
+    /// Creates a renderer with no tileset loaded yet (it's read the first time graphics are used)
     ///
-    /// * `font` (`Font`) - Font to use for text rendering
-    /// * `tileset` (`Texture2D`) - Texture containing the tile graphics
-    pub fn new(font: Font, tileset: Texture2D) -> Self {
-        Renderer { font, tileset }
+    /// * `font` (`Font`) - Font to use for ASCII glyphs
+    pub fn new(font: Font) -> Self {
+        Renderer {
+            font,
+            tileset: None,
+        }
+    }
+
+    /// Returns what to draw sprites with this frame, reading the tileset the first time graphics
+    /// are used
+    ///
+    /// * `use_graphics` (`bool`) - If true, use the tileset; if false, use ASCII glyphs
+    fn look(&mut self, use_graphics: bool) -> Look<'_> {
+        if use_graphics {
+            Look::Tiles(self.tileset.get_or_insert_with(load_tileset))
+        } else {
+            Look::Glyphs(&self.font)
+        }
     }
 
     /// Draws every entity that has a position, a footprint and a sprite, in `draw_order`
@@ -101,76 +129,12 @@ impl Renderer {
     /// * `world` (`&hecs::World`) - The entities to draw
     /// * `layout` (`&Layout`) - This frame's tile size and map origin
     /// * `use_graphics` (`bool`) - If true, use tileset; if false, use ASCII glyphs
-    pub fn draw_entities(&self, world: &hecs::World, layout: &Layout, use_graphics: bool) {
+    pub fn draw_entities(&mut self, world: &hecs::World, layout: &Layout, use_graphics: bool) {
+        let look = self.look(use_graphics);
         for (pos, footprint, sprite) in draw_order(world) {
             let (x, y, size_px) = layout.sprite_square(pos, footprint);
-            if use_graphics {
-                self.draw_tile(&sprite, x, y, size_px);
-            } else {
-                self.draw_glyph(&sprite, x, y, size_px);
-            }
+            draw_sprite(look, &sprite, x, y, size_px);
         }
-    }
-
-    /// Draws a sprite's ASCII glyph centered within a square on screen
-    ///
-    /// * `sprite` (`&Sprite`) - The sprite to draw (glyph and colour)
-    /// * `screen_x` (`f32`) - X position of the square's left edge in pixels
-    /// * `screen_y` (`f32`) - Y position of the square's top edge in pixels
-    /// * `size_px` (`f32`) - Side length of the square in pixels (also the font size)
-    pub fn draw_glyph(&self, sprite: &Sprite, screen_x: f32, screen_y: f32, size_px: f32) {
-        let font_size: f32 = size_px;
-        let glyph_str: String = sprite.glyph.to_string();
-
-        let text_dimensions: macroquad::text::TextDimensions =
-            macroquad::text::measure_text(&glyph_str, Some(&self.font), font_size as u16, 1.0);
-
-        // Center horizontally and vertically
-        let x_offset: f32 = 0.5 * (size_px - text_dimensions.width);
-        let y_offset: f32 = 0.5 * (size_px - text_dimensions.height) + text_dimensions.offset_y;
-
-        macroquad::text::draw_text_ex(
-            &glyph_str,
-            screen_x + x_offset,
-            screen_y + y_offset,
-            macroquad::text::TextParams {
-                font: Some(&self.font),
-                font_size: font_size as u16,
-                color: to_color(sprite.color),
-                ..Default::default()
-            },
-        );
-    }
-
-    /// Draws a sprite's tile from the tileset, scaled to a square on screen
-    ///
-    /// * `sprite` (`&Sprite`) - The sprite to draw (for its tile_id)
-    /// * `screen_x` (`f32`) - X position of the square's left edge in pixels
-    /// * `screen_y` (`f32`) - Y position of the square's top edge in pixels
-    /// * `size_px` (`f32`) - Side length of the square in pixels
-    pub fn draw_tile(&self, sprite: &Sprite, screen_x: f32, screen_y: f32, size_px: f32) {
-        let tile_x: f32 = (sprite.tile_id % TILES_PER_ROW) as f32; // column in tileset
-        let tile_y: f32 = (sprite.tile_id / TILES_PER_ROW) as f32; // row in tileset
-
-        // Source rectangle in the tileset image
-        let src_rect = macroquad::math::Rect {
-            x: tile_x * TILE_SIZE_PX,
-            y: tile_y * TILE_SIZE_PX,
-            w: TILE_SIZE_PX,
-            h: TILE_SIZE_PX,
-        };
-
-        macroquad::texture::draw_texture_ex(
-            &self.tileset,
-            screen_x,
-            screen_y,
-            macroquad::color::WHITE, // WHITE = no tint, draw with original colors
-            macroquad::texture::DrawTextureParams {
-                source: Some(src_rect),
-                dest_size: Some(macroquad::math::Vec2::new(size_px, size_px)),
-                ..Default::default()
-            },
-        );
     }
 
     /// Draws every tile of the level, one tile per grid cell, at this frame's tile size and offset
@@ -178,19 +142,15 @@ impl Renderer {
     /// * `level` (`&Level`) - The level to draw
     /// * `layout` (`&Layout`) - This frame's tile size and map origin
     /// * `use_graphics` (`bool`) - If true, use tileset; if false, use ASCII glyphs
-    pub fn draw_level(&self, level: &Level, layout: &Layout, use_graphics: bool) {
+    pub fn draw_level(&mut self, level: &Level, layout: &Layout, use_graphics: bool) {
+        let look = self.look(use_graphics);
         for y in 0..level.height {
             for x in 0..level.width {
                 let pos: Pos = Pos::new(x, y);
                 let tile_idx: usize = level.idx(pos).expect("loop stays within level bounds");
                 let sprite: Sprite = tile_sprite(level.tiles[tile_idx].tile_type);
                 let (screen_x, screen_y): (f32, f32) = layout.tile_to_screen(pos);
-
-                if use_graphics {
-                    self.draw_tile(&sprite, screen_x, screen_y, layout.tile_size);
-                } else {
-                    self.draw_glyph(&sprite, screen_x, screen_y, layout.tile_size);
-                }
+                draw_sprite(look, &sprite, screen_x, screen_y, layout.tile_size);
             }
         }
     }
@@ -218,6 +178,95 @@ impl Renderer {
             shapes::draw_line(left, y, right, y, 1.0, macroquad::color::GRAY);
         }
     }
+}
+
+/// Draws one sprite in a square on screen, as a glyph or a tile depending on `look`
+///
+/// * `look` (`Look`) - What sprites are drawn with this frame
+/// * `sprite` (`&Sprite`) - The sprite to draw
+/// * `screen_x` (`f32`) - X position of the square's left edge in pixels
+/// * `screen_y` (`f32`) - Y position of the square's top edge in pixels
+/// * `size_px` (`f32`) - Side length of the square in pixels
+fn draw_sprite(look: Look, sprite: &Sprite, screen_x: f32, screen_y: f32, size_px: f32) {
+    match look {
+        Look::Glyphs(font) => draw_glyph(font, sprite, screen_x, screen_y, size_px),
+        Look::Tiles(tileset) => draw_tile(tileset, sprite, screen_x, screen_y, size_px),
+    }
+}
+
+/// Draws a sprite's ASCII glyph centered within a square on screen
+///
+/// * `font` (`&Font`) - The font to draw the glyph in
+/// * `sprite` (`&Sprite`) - The sprite to draw (glyph and colour)
+/// * `screen_x` (`f32`) - X position of the square's left edge in pixels
+/// * `screen_y` (`f32`) - Y position of the square's top edge in pixels
+/// * `size_px` (`f32`) - Side length of the square in pixels (also the font size)
+fn draw_glyph(font: &Font, sprite: &Sprite, screen_x: f32, screen_y: f32, size_px: f32) {
+    let font_size: f32 = size_px;
+    let glyph_str: String = sprite.glyph.to_string();
+
+    let text_dimensions: macroquad::text::TextDimensions =
+        macroquad::text::measure_text(&glyph_str, Some(font), font_size as u16, 1.0);
+
+    // Center horizontally and vertically
+    let x_offset: f32 = 0.5 * (size_px - text_dimensions.width);
+    let y_offset: f32 = 0.5 * (size_px - text_dimensions.height) + text_dimensions.offset_y;
+
+    macroquad::text::draw_text_ex(
+        &glyph_str,
+        screen_x + x_offset,
+        screen_y + y_offset,
+        macroquad::text::TextParams {
+            font: Some(font),
+            font_size: font_size as u16,
+            color: to_color(sprite.color),
+            ..Default::default()
+        },
+    );
+}
+
+/// Draws a sprite's tile from the tileset, scaled to a square on screen
+///
+/// * `tileset` (`&Texture2D`) - The tileset image
+/// * `sprite` (`&Sprite`) - The sprite to draw (for its tile_id)
+/// * `screen_x` (`f32`) - X position of the square's left edge in pixels
+/// * `screen_y` (`f32`) - Y position of the square's top edge in pixels
+/// * `size_px` (`f32`) - Side length of the square in pixels
+fn draw_tile(tileset: &Texture2D, sprite: &Sprite, screen_x: f32, screen_y: f32, size_px: f32) {
+    let tile_x: f32 = (sprite.tile_id % TILES_PER_ROW) as f32; // column in tileset
+    let tile_y: f32 = (sprite.tile_id / TILES_PER_ROW) as f32; // row in tileset
+
+    // Source rectangle in the tileset image
+    let src_rect = macroquad::math::Rect {
+        x: tile_x * TILE_SIZE_PX,
+        y: tile_y * TILE_SIZE_PX,
+        w: TILE_SIZE_PX,
+        h: TILE_SIZE_PX,
+    };
+
+    macroquad::texture::draw_texture_ex(
+        tileset,
+        screen_x,
+        screen_y,
+        macroquad::color::WHITE, // WHITE = no tint, draw with original colors
+        macroquad::texture::DrawTextureParams {
+            source: Some(src_rect),
+            dest_size: Some(macroquad::math::Vec2::new(size_px, size_px)),
+            ..Default::default()
+        },
+    );
+}
+
+/// Reads and decodes the tileset image at `TILESET_PATH`
+///
+/// # Panics
+///
+/// Panics if the image can't be read or decoded. It ships with the game, so that means a broken
+/// install, and graphics can't be drawn without it.
+fn load_tileset() -> Texture2D {
+    let bytes: Vec<u8> = std::fs::read(TILESET_PATH)
+        .unwrap_or_else(|e| panic!("failed to read tileset {TILESET_PATH}: {e}"));
+    Texture2D::from_file_with_format(&bytes, None)
 }
 
 #[cfg(test)]

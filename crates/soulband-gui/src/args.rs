@@ -1,4 +1,23 @@
-//! Command-line options for the game binary Run with `cargo run -- [options]`
+//! Command-line options for the game binary; run with `cargo run -- [options]`
+//!
+//! Display settings such as ASCII or graphics are not options: they are toggled in the game
+//! (Options menu) and live on the App.
+//!
+//! # Rules
+//!
+//! - `no_args_gives_defaults`      With no arguments wizard mode is off and there is no seed (the
+//!                                 game then seeds from the clock).
+//! - `wizard_flag_long_and_short`  `--wizard` and `-W` both turn wizard mode on.
+//! - `seed_flag_long_and_short`    `--seed N`, `--seed=N`, `-s N` and `-sN` all set the seed, for
+//!                                 any N from 0 to `u64::MAX`, before or after `--wizard`.
+//! - `bad_seed_is_error`           A missing, negative, fractional, non-numeric or too large seed
+//!                                 is an error, never silently replaced by a default.
+//! - `help_and_version_flags`      `--help` / `-h` show help and `--version` / `-V` the version,
+//!                                 even after other flags.
+//! - `unknown_arg_is_error`        Unknown flags (including lowercase `-w`) and stray arguments are
+//!                                 errors.
+//! - `clap_definition_is_valid`    The option definitions pass clap's own checks (e.g. no two
+//!                                 options share a short flag).
 
 use clap::Parser;
 
@@ -12,11 +31,6 @@ pub struct Options {
     /// Start from seed N (a whole number from 0 to U64_MAX)
     #[arg(short, long, value_name = "N")]
     pub seed: Option<u64>,
-
-    /// use graphics
-    /// TODO: implement. skip for now.
-    #[arg(skip)]
-    pub use_graphics: bool,
 }
 
 #[cfg(test)]
@@ -51,7 +65,6 @@ mod tests {
         let expected = Options {
             wizard: false,
             seed: None,
-            use_graphics: false,
         };
         assert_eq!(Options::default(), expected);
         assert_eq!(parse_strs(&[]).unwrap(), expected);
@@ -72,7 +85,6 @@ mod tests {
         let seeded = |wizard, seed| Options {
             wizard,
             seed: Some(seed),
-            ..Options::default()
         };
         assert_eq!(parse_strs(&["--seed", "42"]).unwrap(), seeded(false, 42));
         assert_eq!(parse_strs(&["--seed=42"]).unwrap(), seeded(false, 42));
