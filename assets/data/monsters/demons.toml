@@ -1,0 +1,195 @@
+# Demons and devils: the D&D ranks (depths from challenge ratings, see "Depth from challenge
+# rating" in docs/monsters.md) and the demon lords. Chaotic: killing them pleases lawful gods
+# (docs/quests.md). The family has wings; the demons that don't (the hezrou, the glabrezu, the
+# marilith, Asmodeus) give their own body.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "demon"
+name = "Demons"
+mythology = "abrahamic"
+glyph = "U"
+color = "#c03020"
+tile = 0
+body = "winged_humanoid"
+size = "large"
+uses_items = true
+intelligence = "genius"
+alignment = -16
+tags = ["demon"]
+
+[[tier]]
+id = "vrock"
+name = "vrock"
+depth = [12, 18]
+frequency = 3
+hp = 45
+armour = 2
+color = "#80a040"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "pecks", damage = "2d6" },
+]
+description = "A demon like a man-sized vulture with long clawed arms, stinking of carrion. It screeches to stun its prey."
+
+[[tier]]
+id = "hezrou"
+name = "hezrou"
+depth = [15, 21]
+frequency = 3
+hp = 63
+armour = 3
+color = "#607040"
+body = { wings = 0 }
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d10" },
+    { part = "left_arm", verb = "claws", damage = "1d10" },
+    { part = "head", verb = "bites", damage = "2d6" },
+]
+description = "A hulking, toad-like demon covered in warts. Its stench is so foul that standing near it makes you retch."
+
+# Pincers for its first pair of arms (they can't hold) and a smaller pair of hands below. Four
+# arms are numbered: arm_1 and arm_2 are the pincers.
+[[tier]]
+id = "glabrezu"
+name = "glabrezu"
+depth = [17, 24]
+frequency = 3
+hp = 69
+armour = 4
+color = "#a04040"
+body = { template = "humanoid", arms = 4 }
+parts.arm_1.can_hold = false
+parts.arm_2.can_hold = false
+attacks = [
+    { part = "arm_1", verb = "pinches", damage = "2d8" },
+    { part = "arm_2", verb = "pinches", damage = "2d8" },
+]
+description = "A dog-headed demon with great crab pincers for arms and a second, smaller pair of hands. It tempts mortals with wishes, and lies."
+
+[[tier]]
+id = "nalfeshnee"
+name = "nalfeshnee"
+depth = [24, 31]
+frequency = 3
+hp = 90
+armour = 4
+color = "#806050"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "head", verb = "gores", damage = "3d6" },
+]
+description = "A boar-headed, ape-bodied demon on tiny feathered wings that shouldn't hold it up. It judges the damned and enjoys it."
+
+# Six arms on a serpent's coils, a blade in every hand. The blades are natural attacks for now.
+[[tier]]
+id = "marilith"
+name = "marilith"
+depth = [30, 37]
+frequency = 3
+hp = 108
+armour = 5
+color = "#c06080"
+body = { template = "naga", arms = 6 }
+attacks = [
+    { part = "arm_1", verb = "slashes", damage = "2d8" },
+    { part = "arm_2", verb = "slashes", damage = "2d8" },
+    { part = "arm_3", verb = "slashes", damage = "1d6" },
+    { part = "arm_4", verb = "slashes", damage = "1d6" },
+    { part = "arm_5", verb = "slashes", damage = "1d6" },
+    { part = "arm_6", verb = "slashes", damage = "1d6" },
+    { part = "coils", verb = "crushes", damage = "2d4" },
+]
+description = "A demon general with a woman's body on a serpent's tail, six arms and a sword in every hand. Her blades never stop moving."
+
+# D&D's balor, not Tolkien's Balrogs (Durin's Bane is below).
+[[tier]]
+id = "balor"
+name = "balor"
+depth = [36, 44]
+frequency = 2
+hp = 129
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#e04010"
+attacks = [
+    { part = "right_arm", verb = "lashes", damage = "3d10" },
+    { part = "left_arm", verb = "slashes", damage = "4d8" },
+]
+description = "A towering demon wreathed in flame, with bat wings, a lightning sword and a whip of many tails. When it dies, it explodes."
+
+# A devil of the Nine Hells, the lords' generals.
+[[tier]]
+id = "pit_fiend"
+name = "pit fiend"
+depth = [39, 50]
+frequency = 2
+hp = 141
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#a00010"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "4d8" },
+    { part = "left_arm", verb = "claws", damage = "4d8" },
+    { part = "head", verb = "bites", damage = "4d6" },
+]
+description = "A scaled red devil with vast wings and a crown of horns, who commands legions in the Nine Hells. Its bite carries a poison that stops wounds from closing."
+
+# The Balrog of Moria (Tolkien), a fallen Maia. Later: breaks the bridge under you.
+[[unique]]
+id = "durins_bane"
+name = "Durin's Bane, the Balrog of Moria"
+mythology = "tolkien"
+depth = [23, 27]
+hp = 300
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#ff4000"
+attacks = [{ part = "right_arm", verb = "strikes", damage = "2d6" }]
+gear = [
+    { slot = "weapon", one_of = ["flame_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["fire_whip"], chance = 100 },
+]
+description = "A shadow wrapped in flame, horned and vast, with a sword of fire in one hand and a many-thonged whip in the other. The dwarves woke it, and fled."
+
+# Beelzebub, Lord of the Flies (the same figure as D&D's and NetHack's Baalzebub). Later: swarms
+# of flies and poison.
+[[unique]]
+id = "beelzebub"
+name = "Beelzebub, Lord of the Flies"
+depth = [41, 45]
+hp = 500
+speed = 12
+armour = 8
+color = "#506030"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "right_arm", verb = "claws", damage = "2d6" },
+    { part = "left_arm", verb = "claws", damage = "2d6" },
+]
+description = "A bloated, fly-headed prince of hell in a buzzing cloud of flies. Everything near him smells of rot."
+
+# Asmodeus (D&D's lord of the Nine Hells; NetHack's demon prince). Later: contracts that grant a
+# wish and take a stat.
+[[unique]]
+id = "asmodeus"
+name = "Asmodeus, Lord of the Ninth"
+mythology = "dnd"
+depth = [47, 49]
+hp = 680
+speed = 13
+armour = 12
+color = "#e02040"
+body = "humanoid"
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "2d6" },
+    { part = "left_arm", verb = "claws", damage = "3d6" },
+]
+gear = [{ slot = "weapon", one_of = ["ruby_rod"], chance = 100 }]
+description = "A tall, handsome devil in red, horned and calm, holding a rod topped with a great ruby. He would rather make a deal than fight."

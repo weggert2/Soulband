@@ -1,0 +1,42 @@
+# Goblins (Tolkien, and Brogue's war bands). Later: goblin warrens and towns (docs/biomes.md),
+# conjurers and mystics.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "goblin"
+name = "Goblins"
+mythology = "tolkien"
+glyph = "g"
+color = "#709040"
+tile = 0
+body = "humanoid"
+size = "small"
+uses_items = true
+intelligence = "human"
+alignment = -4
+tags = ["goblin", "humanoid"]
+biomes = ["cave"]
+
+[[tier]]
+id = "goblin"
+name = "goblin"
+depth = [2, 6]
+frequency = 7
+hp = 10
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d2" }]
+gear = [{ slot = "weapon", one_of = ["spear", "dagger", "club"], chance = 90 }]
+description = "A small, wiry goblin with yellow eyes and a stolen weapon. It is braver in a crowd."
+
+[[tier]]
+id = "goblin_chieftain"
+name = "goblin chieftain"
+depth = [4, 9]
+frequency = 2
+hp = 26
+armour = 2
+color = "#a0c050"
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
+gear = [{ slot = "weapon", one_of = ["mace"], chance = 100 }]
+carry = [{ one_of = ["potion_of_healing"], chance = 30 }]
+description = "A broad, scarred goblin in a necklace of teeth. The others do what it says, mostly."

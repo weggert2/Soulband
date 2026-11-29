@@ -12,3 +12,6 @@ debug = [
     "--profile", "gdb",
     "--config", "target.'cfg(all())'.runner = ['rust-gdb', '--args']",
 ]
+# `cargo bestiary [--sample <id> [n]]`: the species list and balance report
+# (crates/soulband-core/src/bin/bestiary.rs).
+bestiary = ["run", "-q", "-p", "soulband-core", "--bin", "bestiary", "--"]

@@ -1,0 +1,69 @@
+# Demolishers (Factorio: Space Age, Vulcanus): giant segmented lava worms, each with a territory.
+# They use the serpent body for now; later they become segmented monsters (docs/todo.md), roam a
+# territory, attack anything built in it, and leave fire pillars where they pass.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "demolisher"
+name = "Demolishers"
+mythology = "factorio"
+glyph = "w"
+color = "#c05020"
+tile = 0
+body = "serpent"
+size = "huge"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["cave"]
+footprint = [2, 2]
+
+[[tier]]
+id = "small_demolisher"
+name = "small demolisher"
+depth = [26, 34]
+frequency = 1
+hp = 132
+armour = 8
+speed = 8
+attacks = [
+    { part = "head", verb = "bites", damage = "3d10" },
+    { part = "coils", verb = "crushes", damage = "2d10" },
+]
+description = "A segmented worm of black rock and glowing seams, longer than a ship, rising out of the lava. Fire pillars burst from the ground behind it."
+
+[[tier]]
+id = "medium_demolisher"
+name = "medium demolisher"
+color = "#d06020"
+depth = [36, 44]
+frequency = 1
+hp = 172
+armour = 9
+speed = 8
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "4d10" },
+    { part = "coils", verb = "crushes", damage = "3d10" },
+]
+description = "A demolisher grown vast on the heat of the planet's core, its armour plates thick as castle walls. It patrols its territory and destroys anything built there."
+
+[[tier]]
+id = "big_demolisher"
+name = "big demolisher"
+color = "#e07020"
+depth = [44, 50]
+frequency = 1
+hp = 200
+armour = 10
+speed = 8
+size = "giant"
+footprint = [4, 4]
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "coils", verb = "crushes", damage = "4d10" },
+]
+description = "The greatest of the lava worms, a moving mountain range of molten stone. Smaller demolishers keep out of its way."

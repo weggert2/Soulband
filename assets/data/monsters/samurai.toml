@@ -1,0 +1,33 @@
+# Samurai and swordmasters (history and legend, Japan). For now only hand-made uniques.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "samurai"
+name = "Samurai"
+mythology = "asian"
+glyph = "p"
+color = "#c8c8ff"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 0
+tags = ["human", "humanoid"]
+
+# Miyamoto Musashi fought with two swords at once. Both are items, so both can be disarmed
+# (a later spec), unlike Azog's blade arm; disarmed, he punches.
+[[unique]]
+id = "musashi"
+name = "Miyamoto Musashi"
+depth = [13, 17]
+hp = 90
+speed = 12
+armour = 2
+attacks = [{ part = "right_arm", verb = "strikes", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["katana"], chance = 100 },
+    { slot = "offhand", one_of = ["wakizashi"], chance = 100 },
+]
+description = "A wandering swordsman in a plain, travel-worn robe, a long sword in one hand and a short one in the other. He has never lost a duel."

@@ -1,0 +1,152 @@
+# Dragons (D&D): three colours at three ages. Depths from D&D challenge ratings (see "Depth from
+# challenge rating" in docs/monsters.md); they grow with age, 1x1 young, 2x2 adult, 3x3 ancient.
+# Four legs, wings and a tail; breath comes with the monster spells spec.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "dragon"
+name = "Dragons"
+mythology = "dnd"
+glyph = "d"
+color = "#c04040"
+tile = 0
+body = "dragon"
+size = "large"
+uses_items = false
+intelligence = "genius"
+alignment = -8
+tags = ["dragon"]
+biomes = ["cave"]
+
+[[tier]]
+id = "young_white_dragon"
+name = "young white dragon"
+color = "#e8f0ff"
+depth = [11, 17]
+frequency = 2
+hp = 51
+armour = 4
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "A white dragon the size of a horse, with a crest of frost-blue spines. It is the dullest of dragons, and the most savage."
+
+[[tier]]
+id = "young_green_dragon"
+name = "young green dragon"
+color = "#40a040"
+depth = [14, 21]
+frequency = 2
+hp = 60
+armour = 4
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "forelegs", verb = "claws", damage = "1d8" },
+]
+description = "A lean green dragon that smells of chlorine and rot. It enjoys lying to its prey before it eats them."
+
+[[tier]]
+id = "young_red_dragon"
+name = "young red dragon"
+color = "#e04030"
+depth = [18, 25]
+frequency = 2
+hp = 72
+armour = 5
+attacks = [
+    { part = "head", verb = "bites", damage = "2d10" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+]
+description = "A young red dragon, already proud and greedy, its scales hot to the touch. Smoke curls from its nostrils."
+
+[[tier]]
+id = "adult_white_dragon"
+name = "adult white dragon"
+glyph = "D"
+color = "#e8f0ff"
+depth = [24, 30]
+frequency = 2
+hp = 105
+armour = 6
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "head", verb = "bites", damage = "2d10" },
+    { part = "forelegs", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A great white dragon, its wings hung with icicles. It hoards frozen trophies: adventurers in ice."
+
+[[tier]]
+id = "adult_green_dragon"
+name = "adult green dragon"
+glyph = "D"
+color = "#40a040"
+depth = [30, 36]
+frequency = 2
+hp = 126
+armour = 6
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "forelegs", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "2d8" },
+]
+description = "A vast green dragon wreathed in poison mist. It rules the creatures around it through fear and clever lies."
+
+[[tier]]
+id = "adult_red_dragon"
+name = "adult red dragon"
+glyph = "D"
+color = "#e04030"
+depth = [32, 39]
+frequency = 2
+hp = 133
+armour = 7
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "head", verb = "bites", damage = "3d10" },
+    { part = "forelegs", verb = "claws", damage = "2d10" },
+    { part = "tail", verb = "lashes", damage = "2d8" },
+]
+description = "A huge red dragon on a bed of coins, its eyes like molten gold. It knows the worth of every piece of its hoard, and that you want it."
+
+[[tier]]
+id = "ancient_green_dragon"
+name = "ancient green dragon"
+glyph = "D"
+color = "#208020"
+depth = [41, 48]
+frequency = 2
+hp = 192
+armour = 8
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "4d10" },
+    { part = "forelegs", verb = "claws", damage = "3d8" },
+    { part = "tail", verb = "lashes", damage = "3d8" },
+]
+description = "A dragon older than kingdoms, coiled in a forest of its own poisoned making. Its plots have outlived the people it plotted against."
+
+[[tier]]
+id = "ancient_red_dragon"
+name = "ancient red dragon"
+glyph = "D"
+color = "#c02010"
+depth = [45, 50]
+frequency = 2
+hp = 200
+armour = 9
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "4d12" },
+    { part = "forelegs", verb = "claws", damage = "4d8" },
+    { part = "tail", verb = "lashes", damage = "3d10" },
+]
+description = "The most terrible of dragons, a mountain of red scale and greed. The heat of its body cracks the stone it lies on."

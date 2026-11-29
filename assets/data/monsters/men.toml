@@ -1,0 +1,58 @@
+# Men who served the Enemy (Tolkien): Easterlings, corsairs and traitors. For now only hand-made
+# uniques; Easterling and corsair tiers can join them later. Ulfang's sons, Ulfast and Ulwarth,
+# should come with him once uniques can bring an escort (see "Later: escorts" in
+# docs/monsters.md).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "men"
+name = "Men of Darkness"
+mythology = "tolkien"
+glyph = "p"
+color = "#806040"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -6
+tags = ["human", "humanoid"]
+biomes = ["dungeon"]
+
+# Ulfang the Black: the Easterling chief who swore to the Elves and betrayed them at the Battle of
+# Unnumbered Tears.
+[[unique]]
+id = "ulfang"
+name = "Ulfang the Black"
+depth = [16, 19]
+hp = 150
+armour = 2
+color = "#404040"
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
+description = "A short, swarthy chieftain dressed all in black, with a curved sword and a friendly smile. He once swore loyalty to the Elves, and was paid by their enemy the whole time."
+
+# Castamir the Usurper: he seized the crown of Gondor in the Kin-strife, and his sons fled to
+# Umbar and became the Corsairs. Later: he casts bolts and escapes by water.
+[[unique]]
+id = "castamir"
+name = "Castamir the Usurper"
+depth = [18, 21]
+hp = 150
+armour = 2
+color = "#3060a0"
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
+description = "A tall, cold-eyed lord in the salt-stained finery of a sea captain, wearing a crown he took by force. He trusts no one and keeps a ship waiting."

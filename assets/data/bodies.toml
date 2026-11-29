@@ -1,0 +1,76 @@
+# Body templates: named tables of part counts that monster files use for `body`.
+#
+# Each table counts parts by kind: heads, horns, eyes, torso, arms, tentacles, wings, legs,
+# forelegs, hind_legs, fins, tails, coils, mass. A template can build on another with
+# `template = "..."`; its own counts then replace that template's (wings = 2 adds wings to a
+# humanoid, legs = 0 takes the legs away). Monster files can do the same in their `body` table.
+# Format and rules: docs/monsters.md ("Bodies") and crates/soulband-core/src/data/mod.rs.
+
+[humanoid]
+heads = 1
+torso = 1
+arms = 2
+legs = 2
+
+# Angels and most demons
+[winged_humanoid]
+template = "humanoid"
+wings = 2
+
+# Cats, dogs, bears, horses
+[quadruped]
+heads = 1
+torso = 1
+forelegs = 2
+hind_legs = 2
+tails = 1
+
+# Dragons, griffons, wyverns' bigger cousins
+[dragon]
+template = "quadruped"
+wings = 2
+
+# A torso and arms on four legs: centaurs, and anything else that is a humanoid from the waist up
+[centaur]
+template = "quadruped"
+arms = 2
+
+# Snakes
+[serpent]
+heads = 1
+coils = 1
+
+# Nagas, lamias and mariliths: a torso and arms on a serpent's coils
+[naga]
+template = "serpent"
+torso = 1
+arms = 2
+
+# Birds and bats
+[avian]
+heads = 1
+torso = 1
+wings = 2
+legs = 2
+
+# Insects and other many-legged things
+[arthropod]
+heads = 1
+torso = 1
+legs = 6
+
+# Spiders
+[spider]
+template = "arthropod"
+legs = 8
+
+# Sharks, eels and other swimmers
+[fish]
+heads = 1
+torso = 1
+fins = 2
+tails = 1
+
+# Oozes, jellies and elementals for now
+[ooze]
+mass = 1

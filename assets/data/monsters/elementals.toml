@@ -1,0 +1,65 @@
+# Elementals (D&D): living air, earth, fire and water. All four are challenge rating 5 in D&D;
+# here they are spread over the middle levels (see "Depth from challenge rating" in
+# docs/monsters.md). They use the ooze body (one mass, no limbs) for now. Later: each has
+# its element's tricks (whirlwinds, passing through walls, burning, drowning).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "elemental"
+name = "Elementals"
+mythology = "common"
+glyph = "E"
+color = "#c0c0c0"
+tile = 0
+body = "ooze"
+size = "large"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+biomes = ["cave"]
+
+[[tier]]
+id = "air_elemental"
+name = "air elemental"
+color = "#c0e0ff"
+depth = [11, 18]
+frequency = 2
+hp = 42
+speed = 15
+attacks = [{ part = "mass", verb = "buffets", damage = "2d8" }]
+description = "A howling column of wind with dust and leaves spinning in it. It moves faster than you can run."
+
+[[tier]]
+id = "earth_elemental"
+name = "earth elemental"
+color = "#a08050"
+depth = [12, 19]
+frequency = 2
+hp = 63
+armour = 6
+speed = 8
+attacks = [{ part = "mass", verb = "pounds", damage = "2d10" }]
+description = "A shambling hulk of rock and soil with fists like boulders. It rises out of the floor and sinks back into the walls."
+
+[[tier]]
+id = "fire_elemental"
+name = "fire elemental"
+color = "#ff6020"
+depth = [13, 20]
+frequency = 2
+hp = 47
+speed = 12
+attacks = [{ part = "mass", verb = "burns", damage = "2d10" }]
+description = "A roaring shape of flame in a vaguely human outline. Everything it passes catches fire."
+
+[[tier]]
+id = "water_elemental"
+name = "water elemental"
+color = "#3070e0"
+depth = [14, 21]
+frequency = 2
+hp = 60
+armour = 2
+attacks = [{ part = "mass", verb = "engulfs", damage = "2d10" }]
+description = "A rearing wave that never breaks, cold and green. It tries to swallow you and hold you under."

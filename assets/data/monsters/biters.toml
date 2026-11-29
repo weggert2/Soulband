@@ -1,0 +1,113 @@
+# Biters and spitters (Factorio): the alien bugs of Nauvis, in four sizes each. Biters bite;
+# spitters spit acid (a melee attack for now; it becomes ranged with the monster spells spec).
+# Depths are by feel: small ones in the forest levels, behemoths in the deep. Later: they are
+# drawn by pollution (fire, smoke and noise), they "evolve" (bigger ones appear the longer a run
+# lasts), and they come from nests guarded by worms.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "biter"
+name = "Biters and Spitters"
+mythology = "factorio"
+glyph = "x"
+color = "#c0a060"
+tile = 0
+body = "arthropod"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "insect"]
+biomes = ["forest", "cave"]
+
+[[tier]]
+id = "small_biter"
+name = "small biter"
+depth = [2, 6]
+frequency = 5
+hp = 12
+speed = 12
+attacks = [{ part = "head", verb = "bites", damage = "1d6" }]
+description = "A dog-sized, armour-plated alien bug with mandibles, scuttling out of the trees. Where there is one, the nest is close."
+
+[[tier]]
+id = "small_spitter"
+name = "small spitter"
+color = "#a0c060"
+depth = [3, 7]
+frequency = 4
+hp = 14
+attacks = [{ part = "head", verb = "spits acid at", damage = "1d6" }]
+description = "A small, swollen alien bug with a dripping snout. It keeps its distance and spits acid that hisses on your armour."
+
+[[tier]]
+id = "medium_biter"
+name = "medium biter"
+color = "#c07050"
+depth = [8, 14]
+frequency = 4
+hp = 35
+speed = 12
+size = "medium"
+attacks = [{ part = "head", verb = "bites", damage = "2d8" }]
+description = "A reddish alien bug the size of a wolf, its plates thick enough to turn a bullet. It attacks anything that smokes, hums or burns."
+
+[[tier]]
+id = "medium_spitter"
+name = "medium spitter"
+color = "#80b060"
+depth = [10, 16]
+frequency = 3
+hp = 36
+size = "medium"
+attacks = [{ part = "head", verb = "spits acid at", damage = "2d6" }]
+description = "A pale green spitter with a bloated acid sac. Its spit eats through iron in seconds."
+
+[[tier]]
+id = "big_biter"
+name = "big biter"
+color = "#6060c0"
+depth = [18, 26]
+frequency = 3
+hp = 62
+speed = 12
+size = "large"
+attacks = [{ part = "head", verb = "bites", damage = "3d8" }]
+description = "A blue-plated alien bug as big as a horse. Its mandibles can shear through a wall."
+
+[[tier]]
+id = "big_spitter"
+name = "big spitter"
+color = "#5090a0"
+depth = [20, 28]
+frequency = 3
+hp = 62
+size = "large"
+attacks = [{ part = "head", verb = "spits acid at", damage = "3d8" }]
+description = "A huge spitter with a teal shell, rocking back before every spit. The ground where its acid lands smokes for a long time."
+
+[[tier]]
+id = "behemoth_biter"
+name = "behemoth biter"
+color = "#60c040"
+depth = [32, 42]
+frequency = 2
+hp = 120
+speed = 12
+size = "huge"
+footprint = [2, 2]
+attacks = [{ part = "head", verb = "bites", damage = "5d10" }]
+description = "A green-armoured alien the size of a house, the last word in evolution. Walls, turrets and engineers are all the same to it."
+
+[[tier]]
+id = "behemoth_spitter"
+name = "behemoth spitter"
+color = "#a0e040"
+depth = [34, 44]
+frequency = 2
+hp = 110
+size = "huge"
+footprint = [2, 2]
+attacks = [{ part = "head", verb = "spits acid at", damage = "4d10" }]
+description = "A towering spitter with a sac of acid as big as a cart. Each spit leaves a burning pool."

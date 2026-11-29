@@ -10,8 +10,21 @@ version = "0.1.0"
 edition = "2021"
 
 [workspace.dependencies]
-rand = "0.10.4"
+rand = "=0.10.4"
 proptest = "=1.12.0"
+# The game's random number generator, pinned
+chacha20 = { version = "=0.10.2", default-features = false, features = ["rng"] }
+
+# Entity-component-system, monster data
+hecs = "=0.11.2"
+serde = { version = "=1.0.229", features = ["derive"] }
+toml = { version = "=1.2.3", default-features = false, features = [
+    "std",
+    "serde",
+    "parse",
+] }
+# Enum helpers: iterate over every variant, and variant names as strings
+strum = { version = "=0.28.0", features = ["derive"] }
 
 [profile.dev]
 opt-level = 1

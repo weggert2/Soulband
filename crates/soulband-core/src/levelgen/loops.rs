@@ -2,7 +2,7 @@
 
 use std::collections::VecDeque;
 
-use rand::rngs::StdRng;
+use crate::rng::GameRng;
 use rand::seq::SliceRandom;
 
 use super::LOOP_MIN_DISTANCE;
@@ -30,8 +30,8 @@ use crate::pos::Pos;
 ///
 /// * `level` (`&mut Level`) - The level being generated (updated as openings are made)
 /// * `doorways` (`&mut Vec<Pos>`) - Receives each new loop opening
-/// * `rng` (`&mut StdRng`) - Random number generator (visit order)
-pub fn add_loops(level: &mut Level, doorways: &mut Vec<Pos>, rng: &mut StdRng) {
+/// * `rng` (`&mut GameRng`) - Random number generator (visit order)
+pub fn add_loops(level: &mut Level, doorways: &mut Vec<Pos>, rng: &mut GameRng) {
     let mut order: Vec<Pos> = level
         .positions()
         .filter(|&pos| is_inner_wall(level, pos))
@@ -215,7 +215,7 @@ mod tests {
         for seed in SEEDS {
             let mut level = Level::from_ascii(rows);
             let mut doorways = Vec::new();
-            add_loops(&mut level, &mut doorways, &mut StdRng::seed_from_u64(seed));
+            add_loops(&mut level, &mut doorways, &mut GameRng::seed_from_u64(seed));
 
             assert_eq!(doorways.len(), 1, "seed {seed}:\n{}", level.to_ascii());
             let opened = doorways[0];
@@ -258,7 +258,7 @@ mod tests {
         for seed in SEEDS {
             let mut level = Level::from_ascii(&SHORT_U);
             let mut doorways = Vec::new();
-            add_loops(&mut level, &mut doorways, &mut StdRng::seed_from_u64(seed));
+            add_loops(&mut level, &mut doorways, &mut GameRng::seed_from_u64(seed));
             assert!(doorways.is_empty(), "seed {seed}: opened {doorways:?}");
             assert_eq!(
                 level.tiles,
@@ -327,7 +327,7 @@ mod tests {
         for seed in SEEDS {
             let mut level = Level::from_ascii(&CHAIN);
             let mut doorways = Vec::new();
-            add_loops(&mut level, &mut doorways, &mut StdRng::seed_from_u64(seed));
+            add_loops(&mut level, &mut doorways, &mut GameRng::seed_from_u64(seed));
             assert_eq!(
                 doorways,
                 [CHAIN_FIRST, CHAIN_SECOND],

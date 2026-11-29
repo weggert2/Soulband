@@ -1,0 +1,154 @@
+# Orcs (Tolkien). One family, several tiers, and uniques built on the tiers.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "orc"
+name = "Orcs"
+mythology = "tolkien"
+glyph = "o"
+color = "#8a9a5b"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -5
+tags = ["orc", "humanoid"]
+biomes = ["cave", "dungeon"]
+
+[[tier]]
+id = "orc_grunt"
+name = "orc grunt"
+depth = [2, 7]
+frequency = 10
+hp = 11
+armour = 1
+# Only used while the right hand is empty (a disarmed grunt punches).
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["scimitar", "club"], chance = 90 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 10 }]
+description = "A squat, snarling foot soldier of the Dark Lord, armed with whatever it could steal."
+
+[[tier]]
+id = "orc_veteran"
+name = "orc veteran"
+color = "#6b7b3a"
+depth = [5, 11]
+frequency = 6
+hp = 22
+armour = 3
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["scimitar", "mace"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail", "leather_armour"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 50 },
+]
+# Always carries a healing potion: steal it before it drinks it (a later spec).
+carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
+description = "A scarred orc that has survived a dozen raids. It keeps a stolen potion tucked in its belt for when the fighting goes badly."
+
+[[tier]]
+id = "orc_warlord"
+name = "orc warlord"
+color = "#a04030"
+depth = [9, 16]
+frequency = 3
+hp = 40
+armour = 5
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["scimitar", "mace"], chance = 100 },
+    { slot = "offhand", one_of = ["orcish_shield"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 30 }]
+description = "A hulking orc in black mail behind a battered shield. Lesser orcs keep out of its reach."
+
+# Saruman's fighting Uruk-hai: bigger than other orcs, and not afraid of the sun.
+[[tier]]
+id = "uruk"
+name = "uruk"
+color = "#404030"
+depth = [10, 18]
+frequency = 5
+hp = 42
+armour = 4
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d6" }]
+gear = [
+    { slot = "weapon", one_of = ["orcish_greataxe"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 80 },
+]
+description = "A black, broad, man-high orc with a white hand painted on its helm. It marches all day and does not mind the sun."
+
+# Later: rallies fleeing orcs around it.
+[[tier]]
+id = "orc_captain"
+name = "orc captain"
+color = "#702020"
+depth = [14, 22]
+frequency = 3
+hp = 52
+armour = 5
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d6" }]
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 50 }]
+description = "A scarred orc officer with a blade in each fist and a whip-voice that keeps the others fighting."
+
+# Grishnakh (Tolkien): the sneaking Mordor orc who tried to steal the Ring from the hobbits.
+# Later: he steals from you, then runs.
+[[unique]]
+id = "grishnakh"
+name = "Grishnakh"
+tier = "orc_grunt"
+depth = [3, 6]
+hp = 35
+speed = 12
+color = "#5a6a40"
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
+description = "A long-armed, crook-backed orc of Mordor who walks with his face close to the ground. His eyes keep going to your pack."
+
+# Azog the Defiler, the pale orc: his right arm ends in a blade. The arm can't hold anything, and
+# the blade is a natural attack on it (a long sword's 2d5), so his mace goes in his left hand.
+# Disarming (a later spec) takes held items: it can knock the mace loose, but only severing the arm
+# takes the blade away.
+[[unique]]
+id = "azog"
+name = "Azog the Defiler"
+tier = "orc_warlord"
+depth = [10, 14]
+hp = 90
+color = "#e8e4d8"
+parts.right_arm.can_hold = false
+attacks = [{ part = "right_arm", verb = "slashes", damage = "2d5" }]
+gear = [
+    { slot = "weapon", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
+description = "A towering, scar-white orc chieftain. Where his right hand should be, a long iron blade is driven through the bone of his forearm."
+
+# Ugluk (Tolkien): captain of Saruman's Uruk-hai, who drove the orc band carrying Merry and
+# Pippin across Rohan. Later: he picks up weapons dropped near him.
+[[unique]]
+id = "ugluk"
+name = "Ugluk, the Uruk"
+tier = "orc_warlord"
+depth = [10, 13]
+hp = 85
+color = "#303030"
+description = "A big, black-skinned orc, broad as a door, with a white hand painted on his shield. He drives his troop at a run and kills the ones who fall behind."

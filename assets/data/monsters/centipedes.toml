@@ -1,0 +1,27 @@
+# Centipedes. Later: Brogue's centipede bite causes weakness.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "centipede"
+name = "Centipedes"
+mythology = "common"
+glyph = "c"
+color = "#c0a040"
+tile = 0
+body = "arthropod"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "insect"]
+biomes = ["cave"]
+
+[[tier]]
+id = "giant_centipede"
+name = "giant centipede"
+depth = [2, 6]
+frequency = 5
+hp = 12
+attacks = [{ part = "head", verb = "bites", damage = "1d4" }]
+description = "A yellow centipede as long as a man, rippling over the stones on a hundred legs."

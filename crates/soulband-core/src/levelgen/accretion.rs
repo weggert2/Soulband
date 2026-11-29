@@ -1,6 +1,6 @@
 //! Placing rooms on the real level: the first room, and accretion of candidates.
 
-use rand::rngs::StdRng;
+use crate::rng::GameRng;
 use rand::seq::SliceRandom;
 use rand::RngExt;
 
@@ -22,8 +22,8 @@ use crate::pos::Pos;
 /// side; `generate` checks this before calling.
 ///
 /// * `level` (`&mut Level`) - The level being generated
-/// * `rng` (`&mut StdRng`) - Random number generator
-pub fn carve_first_room(level: &mut Level, rng: &mut StdRng) {
+/// * `rng` (`&mut GameRng`) - Random number generator
+pub fn carve_first_room(level: &mut Level, rng: &mut GameRng) {
     let width = rng.random_range(LARGE_HALL_WIDTH);
     let height = rng.random_range(LARGE_HALL_HEIGHT);
 
@@ -86,8 +86,8 @@ fn carve_room(level: &mut Level, rect: Rect) -> RoomId {
 ///
 /// * `level` (`&mut Level`) - The level being generated
 /// * `report` (`&mut GenerationReport`) - Collects doorways, hallway tiles, and the attempt count
-/// * `rng` (`&mut StdRng`) - Random number generator
-pub fn attach_rooms(level: &mut Level, report: &mut GenerationReport, rng: &mut StdRng) {
+/// * `rng` (`&mut GameRng`) - Random number generator
+pub fn attach_rooms(level: &mut Level, report: &mut GenerationReport, rng: &mut GameRng) {
     let mut order: Vec<Pos> = level.positions().collect();
     order.shuffle(rng);
 
@@ -259,7 +259,7 @@ mod tests {
         let height = *LARGE_HALL_HEIGHT.end() + 2;
         for seed in 0..50 {
             let mut level = Level::new(width, height);
-            carve_first_room(&mut level, &mut StdRng::seed_from_u64(seed));
+            carve_first_room(&mut level, &mut GameRng::seed_from_u64(seed));
 
             assert_eq!(level.rooms.len(), 1, "seed {seed}");
             let rect = level.rooms[0].bounding_box;
@@ -428,7 +428,7 @@ mod tests {
     fn attach_rooms_attaches_rooms_through_doorways() {
         for seed in 0..5 {
             let mut level = Level::default_size();
-            let mut rng = StdRng::seed_from_u64(seed);
+            let mut rng = GameRng::seed_from_u64(seed);
             carve_first_room(&mut level, &mut rng);
             let mut report = GenerationReport::default();
             attach_rooms(&mut level, &mut report, &mut rng);

@@ -1,0 +1,137 @@
+# Armour, including shields (worn in the offhand). Armour fits one size of creature.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster and item tiles are chosen.
+
+[[armour]]
+id = "leather_armour"
+name = "leather armour"
+glyph = "("
+color = "#8b5a2b"
+tile = 0
+slot = "body"
+armour = 2
+size = "medium"
+
+[[armour]]
+id = "orcish_mail"
+name = "orcish mail"
+glyph = "["
+color = "#707070"
+tile = 0
+slot = "body"
+armour = 5
+size = "medium"
+
+[[armour]]
+id = "iron_helm"
+name = "iron helm"
+glyph = "]"
+color = "#808080"
+tile = 0
+slot = "head"
+armour = 2
+size = "medium"
+
+[[armour]]
+id = "orcish_shield"
+name = "orcish shield"
+glyph = ")"
+color = "#6b4f2b"
+tile = 0
+slot = "offhand"
+armour = 2
+size = "medium"
+
+[[armour]]
+id = "leather_cap"
+name = "leather cap"
+glyph = "]"
+color = "#8b5a2b"
+tile = 0
+slot = "head"
+armour = 1
+size = "medium"
+
+[[armour]]
+id = "buckler"
+name = "buckler"
+glyph = ")"
+color = "#8b6a3b"
+tile = 0
+slot = "offhand"
+armour = 1
+size = "medium"
+
+# Crude plates and a helm bolted together for Mordor's war trolls (large).
+
+[[armour]]
+id = "troll_plate"
+name = "troll plate"
+glyph = "["
+color = "#505060"
+tile = 0
+slot = "body"
+armour = 6
+size = "large"
+
+[[armour]]
+id = "troll_helm"
+name = "troll helm"
+glyph = "]"
+color = "#505060"
+tile = 0
+slot = "head"
+armour = 3
+size = "large"
+
+[[armour]]
+id = "archangels_shield"
+name = "archangel's shield"
+glyph = ")"
+color = "#fff0c0"
+tile = 0
+slot = "offhand"
+armour = 6
+size = "huge"
+
+[[armour]]
+id = "black_shield"
+name = "great black shield"
+glyph = ")"
+color = "#202020"
+tile = 0
+slot = "offhand"
+armour = 10
+size = "giant"
+
+[[armour]]
+id = "iron_crown"
+name = "Iron Crown"
+glyph = "]"
+color = "#606070"
+tile = 0
+slot = "head"
+armour = 4
+size = "giant"
+
+# The Engineer's armour (Factorio), with its exoskeletons and shields. A candidate artifact.
+[[armour]]
+id = "power_armour_mk2"
+name = "power armour MK2"
+glyph = "["
+color = "#e08020"
+tile = 0
+slot = "body"
+armour = 10
+size = "medium"
+
+# A giant's helm, big enough for an ettin's left head
+[[armour]]
+id = "giants_helm"
+name = "dented giant's helm"
+glyph = "]"
+color = "#707070"
+tile = 0
+slot = "head"
+armour = 2
+size = "huge"

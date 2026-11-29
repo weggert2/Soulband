@@ -1,0 +1,28 @@
+# Oozes: brainless masses with no head or limbs (the ooze body: one mass).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "ooze"
+name = "Oozes"
+mythology = "common"
+glyph = "j"
+color = "#40c040"
+tile = 0
+body = "ooze"
+size = "small"
+uses_items = false
+intelligence = "brainless"
+alignment = 0
+tags = ["ooze"]
+biomes = ["cave", "dungeon"]
+
+[[tier]]
+id = "green_ooze"
+name = "green ooze"
+depth = [3, 8]
+frequency = 6
+hp = 12
+speed = 8
+attacks = [{ part = "mass", verb = "engulfs", damage = "1d6" }]
+description = "A quivering heap of green slime that slides along the floor, dissolving whatever it flows over. Its acid will one day eat through weapons."

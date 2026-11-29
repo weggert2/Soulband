@@ -1,0 +1,39 @@
+# The Engineer (Factorio): the player character of Factorio, who crash-landed on Nauvis and
+# industrialised it to build a rocket home. To the biters, the Engineer is the monster. Drawn
+# with '@', the player's own glyph: another player in the dungeon. Guns are natural attacks for
+# now; real ranged attacks come with the monster spells spec. Later, powers still to design: builds
+# walls, turrets and land mines around itself, its personal laser defence zaps anything adjacent,
+# and more. A final-boss candidate for a character who sides with nature (docs/quests.md, "The
+# final boss"), or perhaps an ally with Factorio quests of his own (docs/quests.md, "Quest ideas").
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "engineer"
+name = "Engineers"
+mythology = "factorio"
+glyph = "@"
+color = "#e08020"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "genius"
+alignment = 0
+tags = ["human", "humanoid"]
+biomes = ["dungeon"]
+
+# "The factory must grow."
+[[unique]]
+id = "the_engineer"
+name = "The Engineer"
+depth = [46, 49]
+hp = 500
+armour = 4
+speed = 15
+attacks = [
+    { part = "right_arm", verb = "fires a submachine gun at", damage = "6d8" },
+    { part = "left_arm", verb = "throws a grenade at", damage = "4d10" },
+]
+gear = [{ slot = "body", one_of = ["power_armour_mk2"], chance = 100 }]
+description = "A figure in orange power armour, its visor dark, moving with the hum of exoskeletons. Behind it, belts and turrets are already going up. The factory must grow."

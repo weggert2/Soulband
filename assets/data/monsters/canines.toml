@@ -1,0 +1,133 @@
+# Dogs and wolves of the forest levels, and three uniques built on them.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "canine"
+name = "Canines"
+mythology = "common"
+glyph = "C"
+color = "#a08050"
+tile = 0
+body = "quadruped"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "canine"]
+biomes = ["forest"]
+
+[[tier]]
+id = "jackal"
+name = "jackal"
+depth = [1, 4]
+frequency = 8
+hp = 6
+speed = 12
+attacks = [{ part = "head", verb = "bites", damage = "1d3" }]
+description = "A lean, yellow-grey scavenger. Alone it is a nuisance, but jackals are rarely alone."
+
+[[tier]]
+id = "wolf"
+name = "wolf"
+depth = [3, 7]
+frequency = 6
+hp = 14
+speed = 12
+size = "medium"
+color = "#8a8a8a"
+attacks = [{ part = "head", verb = "bites", damage = "1d6" }]
+description = "A grey forest wolf, patient and clever. It circles before it closes in."
+
+# Tolkien's wargs: wolves of evil mind that orcs ride to war (D&D's worg).
+[[tier]]
+id = "warg"
+name = "warg"
+depth = [8, 14]
+frequency = 4
+hp = 35
+speed = 12
+size = "medium"
+color = "#504838"
+attacks = [{ part = "head", verb = "bites", damage = "2d6" }]
+description = "A huge, dark-furred wolf with a cruel, knowing look. It hunts with orcs and understands their speech."
+
+# Farmer Maggot's dogs (Tolkien). In Angband they are among the first uniques you meet.
+[[unique]]
+id = "grip"
+name = "Grip, Farmer Maggot's Dog"
+tier = "jackal"
+mythology = "tolkien"
+depth = [1, 2]
+hp = 18
+speed = 14
+color = "#c0a040"
+attacks = [{ part = "head", verb = "bites", damage = "1d5" }]
+description = "A big, rough-coated farm dog. It thinks you have been stealing mushrooms, and it means to see you off."
+
+[[unique]]
+id = "fang"
+name = "Fang, Farmer Maggot's Dog"
+tier = "jackal"
+mythology = "tolkien"
+depth = [1, 3]
+hp = 22
+speed = 15
+color = "#c09030"
+attacks = [{ part = "head", verb = "bites", damage = "1d6" }]
+description = "Grip's kennel-mate, faster and meaner. It worries at your heels and will not let go."
+
+# From Grimm and Perrault. Later: huffs down doors and flimsy walls, and wears disguises.
+[[unique]]
+id = "big_bad_wolf"
+name = "The Big Bad Wolf"
+tier = "wolf"
+mythology = "fairy_tale"
+depth = [2, 5]
+hp = 45
+color = "#505050"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d8" },
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+]
+description = "An enormous black wolf with a sly, almost human grin. It knows these woods, and it knows you are lost in them."
+
+# Fenrir (Norse): the wolf bound by the gods, who will swallow Odin at Ragnarok. Later: bound by
+# a magic ribbon that breaks when he is hurt.
+[[unique]]
+id = "fenrir"
+name = "Fenrir"
+tier = "wolf"
+mythology = "norse"
+depth = [44, 48]
+hp = 650
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#505060"
+attacks = [
+    { part = "head", verb = "bites", damage = "8d8" },
+    { part = "forelegs", verb = "claws", damage = "3d6" },
+]
+description = "A wolf the size of a hill, with a broken fetter around his neck and jaws that could swallow a god. The gods were right to be afraid."
+
+# Orthrus (Greek): the two-headed hound that guarded Geryon's red cattle, brother of Cerberus.
+# Heracles killed him with a club. Two heads, each with its own bite.
+[[unique]]
+id = "orthrus"
+name = "Orthrus"
+tier = "warg"
+mythology = "greek"
+depth = [18, 21]
+hp = 170
+speed = 13
+armour = 3
+size = "large"
+color = "#803020"
+body = { heads = 2 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "2d6" },
+    { part = "left_head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "rakes", damage = "1d8" },
+]
+description = "A huge red-brown hound with two heads and a snake for a tail, left behind when its master's cattle were stolen. One head always watches while the other sleeps."

@@ -1,0 +1,10 @@
+# Potions. Monsters can carry these; nobody drinks them yet.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+
+[[potion]]
+id = "potion_of_healing"
+name = "potion of healing"
+glyph = "!"
+color = "#ff4040"
+tile = 0
+effect = "heal"

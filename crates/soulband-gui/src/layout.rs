@@ -8,7 +8,15 @@
 //! - The map must be at least 1x1 tiles; an empty or negative size panics, because it can only
 //!   come from a bug upstream. (tests: `test_fit_zero_cols_panics`, `test_fit_zero_rows_panics`,
 //!   `test_fit_negative_size_panics`)
+//! - `screen_to_tile` undoes `tile_to_screen`: every point inside a tile's square maps back to
+//!   that tile. (property test: `screen_to_tile_inverts_tile_to_screen`)
+//! - Points outside the map (left of, above, right of or below it) map to no tile.
+//!   (test: `off_map_is_none`)
+//! - An entity's glyph or tile is one square as big as its footprint's shorter side, centred in
+//!   the footprint: a 2x2 monster draws twice the normal size, a 3x1 one normal size over its
+//!   middle tile. (test: `sprite_square_fills_shorter_side`)
 
+use soulband_core::components::Footprint;
 use soulband_core::pos::Pos;
 
 /// Where and how big the map is drawn this frame
@@ -20,6 +28,10 @@ pub struct Layout {
     pub origin_x: f32,
     /// Screen y of the map's top-left corner (at or below the menu bar)
     pub origin_y: f32,
+    /// Map width in tiles
+    pub cols: i32,
+    /// Map height in tiles
+    pub rows: i32,
 }
 
 impl Layout {
@@ -59,7 +71,39 @@ impl Layout {
             tile_size,
             origin_x: (slack_x / 2.0).floor(),
             origin_y: menu_h + (slack_y / 2.0).floor(),
+            cols,
+            rows,
         }
+    }
+
+    /// Returns where to draw an entity's sprite: (left, top, side) in screen pixels
+    ///
+    /// * `pos` (`Pos`) - The footprint's top-left tile
+    /// * `footprint` (`Footprint`) - The tiles the entity covers
+    pub fn sprite_square(&self, pos: Pos, footprint: Footprint) -> (f32, f32, f32) {
+        let (left, top) = self.tile_to_screen(pos);
+        let width = footprint.width as f32 * self.tile_size;
+        let height = footprint.height as f32 * self.tile_size;
+        let side = footprint.shorter_side() as f32 * self.tile_size;
+        (
+            left + 0.5 * (width - side),
+            top + 0.5 * (height - side),
+            side,
+        )
+    }
+
+    /// Converts a screen position (such as the mouse) to the tile under it, or `None` if it isn't
+    /// over the map
+    ///
+    /// * `x` (`f32`) - Screen x in pixels
+    /// * `y` (`f32`) - Screen y in pixels
+    pub fn screen_to_tile(&self, x: f32, y: f32) -> Option<Pos> {
+        // floor, not `as i32`: casting truncates towards zero, which would put points just left
+        // of or above the map in column or row 0.
+        let col = ((x - self.origin_x) / self.tile_size).floor();
+        let row = ((y - self.origin_y) / self.tile_size).floor();
+        let on_map = col >= 0.0 && row >= 0.0 && col < self.cols as f32 && row < self.rows as f32;
+        on_map.then(|| Pos::new(col as i32, row as i32))
     }
 
     /// Converts a tile position to the screen position of the tile's top-left corner
@@ -149,8 +193,84 @@ mod tests {
         );
     }
 
+    /// 1x1 fills its tile, 2x2 is one square over all four, 3x1 is one tile-size square in the
+    /// middle tile, and 1x2 sits in the middle of its two rows
+    #[test]
+    fn sprite_square_fills_shorter_side() {
+        let layout = Layout {
+            tile_size: 10.0,
+            origin_x: 100.0,
+            origin_y: 50.0,
+            cols: 20,
+            rows: 20,
+        };
+        let at = Pos::new(2, 3);
+        assert_eq!(
+            layout.sprite_square(at, Footprint::ONE),
+            (120.0, 80.0, 10.0)
+        );
+        assert_eq!(
+            layout.sprite_square(at, Footprint::new(2, 2)),
+            (120.0, 80.0, 20.0)
+        );
+        assert_eq!(
+            layout.sprite_square(at, Footprint::new(3, 1)),
+            (130.0, 80.0, 10.0)
+        );
+        assert_eq!(
+            layout.sprite_square(at, Footprint::new(1, 2)),
+            (120.0, 85.0, 10.0)
+        );
+    }
+
+    /// Points just outside each edge of the map, and far away, are not over any tile
+    #[test]
+    fn off_map_is_none() {
+        let layout = Layout::fit(800.0, 600.0, 24.0, 10, 5);
+        let left = layout.origin_x;
+        let top = layout.origin_y;
+        let right = left + 10.0 * layout.tile_size;
+        let bottom = top + 5.0 * layout.tile_size;
+        assert_eq!(layout.screen_to_tile(left, top), Some(Pos::new(0, 0)));
+        assert_eq!(
+            layout.screen_to_tile(right - 0.5, bottom - 0.5),
+            Some(Pos::new(9, 4))
+        );
+        for (x, y) in [
+            (left - 0.5, top),
+            (left, top - 0.5),
+            (right, top),
+            (left, bottom),
+            (-1000.0, -1000.0),
+            (5000.0, 5000.0),
+        ] {
+            assert_eq!(layout.screen_to_tile(x, y), None, "({x}, {y})");
+        }
+    }
+
     proptest! {
         #![proptest_config(ProptestConfig::with_cases(100))]
+
+        /// Any point inside a tile's square on screen maps back to that tile
+        #[test]
+        fn screen_to_tile_inverts_tile_to_screen(
+            screen_w in 200.0f32..=4000.0,
+            screen_h in 200.0f32..=4000.0,
+            menu_h in 0.0f32..=60.0,
+            col in 0i32..Level::DEFAULT_WIDTH,
+            row in 0i32..Level::DEFAULT_HEIGHT,
+            fx in 0.0f32..0.99,
+            fy in 0.0f32..0.99,
+        ) {
+            let layout = Layout::fit(screen_w, screen_h, menu_h, Level::DEFAULT_WIDTH, Level::DEFAULT_HEIGHT);
+            let (x, y) = layout.tile_to_screen(Pos::new(col, row));
+            let point = (x + fx * layout.tile_size, y + fy * layout.tile_size);
+            prop_assert!(
+                layout.screen_to_tile(point.0, point.1) == Some(Pos::new(col, row)),
+                "point {:?} in tile ({}, {}) maps to {:?}\nlayout: {:?}",
+                point, col, row, layout.screen_to_tile(point.0, point.1), layout
+            );
+        }
 
         /// The default-size map fits below the menu bar at the largest whole-pixel tile size
         #[test]

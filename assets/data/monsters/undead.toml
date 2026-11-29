@@ -1,0 +1,134 @@
+# Greater undead of the middle and deep levels: wights, wraiths, vampires, a mummy lord and the
+# lich. Depths from D&D challenge ratings, moved deeper where Tolkien and Angband put a monster
+# deeper (barrow-wights, wraiths); see "Depth from challenge rating" in docs/monsters.md. Each
+# kind has its own glyph. Later: draining, paralysis, and the lich's phylactery.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "undead"
+name = "Greater Undead"
+mythology = "common"
+glyph = "W"
+color = "#a0a0c0"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -10
+tags = ["undead", "humanoid"]
+biomes = ["crypt"]
+
+# Vampire spawn: a vampire's victims, risen to serve it.
+[[tier]]
+id = "vampire_spawn"
+name = "vampire spawn"
+glyph = "V"
+color = "#a06070"
+depth = [11, 17]
+frequency = 3
+hp = 42
+armour = 1
+speed = 12
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d6" },
+    { part = "left_arm", verb = "claws", damage = "1d6" },
+    { part = "head", verb = "bites", damage = "1d8" },
+]
+description = "A pale, hungry corpse in burial clothes, with a mouth full of needle teeth. It still obeys the one that made it."
+
+# The barrow-wights of the Barrow-downs (Tolkien). Later: their song puts you to sleep.
+[[tier]]
+id = "barrow_wight"
+name = "barrow-wight"
+depth = [12, 18]
+frequency = 3
+hp = 45
+armour = 2
+attacks = [
+    { part = "right_arm", verb = "touches", damage = "1d6" },
+    { part = "left_arm", verb = "touches", damage = "1d8" },
+]
+gear = [{ slot = "weapon", one_of = ["short_sword"], chance = 80 }]
+description = "A tall dark shape with two cold eyes, wearing the gold and rusted mail of a dead king. Its hand is like ice, and its voice is a song."
+
+[[tier]]
+id = "wraith"
+name = "wraith"
+color = "#606080"
+depth = [16, 24]
+frequency = 3
+hp = 58
+armour = 2
+attacks = [
+    { part = "right_arm", verb = "touches", damage = "2d6" },
+    { part = "left_arm", verb = "touches", damage = "2d6" },
+]
+description = "A shadow in the shape of a cloaked man, hollow-eyed and silent. Where it touches you, the warmth goes out of you."
+
+[[tier]]
+id = "vampire"
+name = "vampire"
+glyph = "V"
+color = "#c03050"
+depth = [24, 31]
+frequency = 3
+hp = 90
+armour = 3
+speed = 12
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d6" },
+    { part = "left_arm", verb = "claws", damage = "2d6" },
+    { part = "head", verb = "bites", damage = "2d8" },
+]
+description = "A tall, courtly figure in old-fashioned black, red-lipped and casting no reflection. It speaks politely while it decides how to kill you."
+
+# Later: its curse rots wounds; destroy its heart in the canopic jar.
+[[tier]]
+id = "mummy_lord"
+name = "mummy lord"
+glyph = "M"
+color = "#c0a070"
+depth = [28, 34]
+frequency = 2
+hp = 102
+armour = 4
+speed = 8
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "3d6" },
+    { part = "left_arm", verb = "smashes", damage = "3d6" },
+]
+description = "A dead king in gold-trimmed wrappings, with a dry, terrible dignity. Dust and the smell of spices follow it."
+
+[[tier]]
+id = "vampire_lord"
+name = "vampire lord"
+glyph = "V"
+color = "#e02040"
+depth = [32, 39]
+frequency = 2
+hp = 114
+armour = 4
+speed = 12
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "3d6" },
+    { part = "left_arm", verb = "claws", damage = "3d6" },
+    { part = "head", verb = "bites", damage = "3d8" },
+]
+description = "An ancient vampire, the master of lesser ones, with eyes like burning coals. Bats and wolves come when it calls."
+
+[[tier]]
+id = "lich"
+name = "lich"
+glyph = "L"
+color = "#80c0a0"
+depth = [38, 48]
+frequency = 2
+hp = 115
+armour = 3
+attacks = [
+    { part = "right_arm", verb = "touches", damage = "4d8" },
+    { part = "left_arm", verb = "touches", damage = "4d8" },
+]
+description = "A skeletal wizard in rotting robes, its eye sockets lit by cold points of green light. It gave up its life for magic, and it has had centuries to practise."

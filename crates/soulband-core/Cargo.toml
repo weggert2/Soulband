@@ -3,11 +3,17 @@ name = "soulband-core"
 version.workspace = true
 edition.workspace = true
 
-# Pure game logic: no windowing, input, or rendering.
-# Do NOT add macroquad (or any other frontend crate) here. Keeping it out of this file is what
-# lets the compiler enforce the separation: `use macroquad::...` in this crate won't compile.
+[[bin]]
+name = "bestiary"
+path = "src/bin/bestiary.rs"
+
 [dependencies]
-rand = { workspace = true }
+rand.workspace = true
+chacha20.workspace = true
+hecs.workspace = true
+serde.workspace = true
+strum.workspace = true
+toml.workspace = true
 
 [dev-dependencies]
-proptest = { workspace = true }
+proptest.workspace = true

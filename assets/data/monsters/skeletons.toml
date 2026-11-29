@@ -1,0 +1,31 @@
+# Skeletons: brainless undead that still hold the weapons they were buried with.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "skeleton"
+name = "Skeletons"
+mythology = "common"
+glyph = "s"
+color = "#e0e0d0"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "brainless"
+alignment = -4
+tags = ["undead", "humanoid"]
+biomes = ["crypt", "dungeon"]
+
+[[tier]]
+id = "skeleton"
+name = "skeleton"
+depth = [3, 8]
+frequency = 5
+hp = 12
+attacks = [{ part = "right_arm", verb = "claws", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["short_sword", "hand_axe", "club"], chance = 80 },
+    { slot = "offhand", one_of = ["buckler"], chance = 30 },
+]
+description = "A clattering skeleton in the rags of a burial shroud, still gripping its grave goods."

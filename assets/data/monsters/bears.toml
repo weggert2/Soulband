@@ -1,0 +1,43 @@
+# Bears. Later: they grab and maul, and Beorn takes it badly if you kill too many.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "bear"
+name = "Bears"
+mythology = "common"
+glyph = "q"
+color = "#4a3a2a"
+tile = 0
+body = "quadruped"
+size = "large"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["forest", "cave"]
+
+[[tier]]
+id = "black_bear"
+name = "black bear"
+depth = [3, 7]
+frequency = 4
+hp = 22
+attacks = [
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+    { part = "head", verb = "bites", damage = "1d4" },
+]
+description = "A shaggy black bear rooting for grubs. It is not looking for a fight, but it will finish one."
+
+[[tier]]
+id = "cave_bear"
+name = "cave bear"
+depth = [6, 11]
+frequency = 3
+hp = 36
+color = "#8a6a4a"
+attacks = [
+    { part = "forelegs", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d8" },
+]
+description = "A huge, brown bear with a heavy brow, broad enough to block a tunnel. The bones of its den are not all animal bones."

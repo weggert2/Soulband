@@ -1,0 +1,26 @@
+# Rodents. Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "rodent"
+name = "Rodents"
+mythology = "common"
+glyph = "r"
+color = "#a08060"
+tile = 0
+body = "quadruped"
+size = "tiny"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "rodent"]
+biomes = ["cave", "dungeon"]
+
+[[tier]]
+id = "giant_rat"
+name = "giant rat"
+depth = [1, 4]
+frequency = 10
+hp = 6
+attacks = [{ part = "head", verb = "bites", damage = "1d3" }]
+description = "A rat the size of a dog, bold with hunger. Where there is one, there are more."

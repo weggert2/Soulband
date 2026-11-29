@@ -1,0 +1,28 @@
+# Bats (the avian body: wings, so they fly).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "bat"
+name = "Bats"
+mythology = "common"
+glyph = "b"
+color = "#8a6a4a"
+tile = 0
+body = "avian"
+size = "tiny"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "bat"]
+biomes = ["cave"]
+
+[[tier]]
+id = "giant_bat"
+name = "giant bat"
+depth = [2, 7]
+frequency = 6
+hp = 7
+speed = 15
+attacks = [{ part = "head", verb = "bites", damage = "1d4" }]
+description = "A leathery bat with a wingspan wider than your arms, darting in to bite and away again before you can swing."

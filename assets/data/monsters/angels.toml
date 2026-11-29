@@ -1,0 +1,140 @@
+# Angels (Christian and Abrahamic): four of the choirs and the named archangels. Depths from D&D
+# challenge ratings (deva, planetar, solar; see "Depth from challenge rating" in
+# docs/monsters.md). Lawful: killing them will cost lawful standing and please chaotic gods
+# (docs/quests.md).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "angel"
+name = "Angels"
+mythology = "abrahamic"
+glyph = "A"
+color = "#fff8d0"
+tile = 0
+body = "winged_humanoid"
+size = "large"
+uses_items = true
+intelligence = "genius"
+alignment = 15
+tags = ["holy", "humanoid"]
+
+# D&D's deva. Later: won't attack the righteous first.
+[[tier]]
+id = "angel"
+name = "angel"
+depth = [18, 26]
+frequency = 2
+hp = 62
+armour = 3
+attacks = [{ part = "wings", verb = "buffets", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["greatsword"], chance = 100 }]
+description = "A tall, grave figure with white wings and a face too beautiful to look at for long. It carries a sword and asks nothing of you but that you leave."
+
+# D&D's planetar.
+[[tier]]
+id = "power"
+name = "power"
+depth = [28, 35]
+frequency = 2
+hp = 85
+armour = 4
+color = "#e0f0d0"
+attacks = [{ part = "wings", verb = "buffets", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["flame_sword"], chance = 100 }]
+description = "A warrior angel in green-gold mail, one of the choir that holds back the demons. Its skin shines like polished emerald."
+
+# "He placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every
+# way" (Genesis 3:24).
+[[tier]]
+id = "cherub"
+name = "cherub"
+depth = [35, 43]
+frequency = 2
+hp = 126
+armour = 5
+size = "huge"
+footprint = [2, 2]
+color = "#f0e0a0"
+attacks = [{ part = "wings", verb = "buffets", damage = "3d6" }]
+gear = [{ slot = "weapon", one_of = ["flame_sword"], chance = 100 }]
+description = "A great guardian with four faces (a man's, a lion's, an ox's and an eagle's) and four wings, holding a flaming sword that turns every way."
+
+# D&D's solar. Later: a fire aura.
+[[tier]]
+id = "seraph"
+name = "seraph"
+depth = [42, 50]
+frequency = 2
+hp = 147
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#ffe060"
+attacks = [
+    { part = "wings", verb = "burns", damage = "4d8" },
+    { part = "right_arm", verb = "burns", damage = "4d8" },
+    { part = "left_arm", verb = "burns", damage = "4d8" },
+]
+description = "A being of living fire with six wings: two cover its face, two its feet, and with two it flies. It burns to look at."
+
+[[unique]]
+id = "uriel"
+name = "Uriel, Angel of Fire"
+depth = [33, 37]
+hp = 420
+speed = 12
+armour = 8
+color = "#ffd040"
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "1d6" },
+    { part = "left_arm", verb = "strikes", damage = "1d6" },
+]
+gear = [{ slot = "weapon", one_of = ["sword_of_flame"], chance = 100 }]
+description = "The archangel who stands at the gate of Eden with a flaming sword. He does not ask why you have come."
+
+[[unique]]
+id = "azriel"
+name = "Azriel, Angel of Death"
+depth = [38, 42]
+hp = 450
+speed = 12
+armour = 8
+color = "#a0a0b0"
+attacks = [{ part = "right_arm", verb = "touches", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["black_scythe"], chance = 100 }]
+description = "A grey-winged angel with too many eyes, carrying a scythe. Everyone meets him eventually; you are early."
+
+[[unique]]
+id = "gabriel"
+name = "Gabriel, the Messenger"
+depth = [41, 45]
+hp = 520
+speed = 13
+armour = 10
+color = "#fff0c0"
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "1d6" },
+    { part = "left_arm", verb = "strikes", damage = "1d6" },
+]
+gear = [{ slot = "weapon", one_of = ["heavenly_spear"], chance = 100 }]
+description = "A radiant archangel with a horn at his belt. Later: one blast of it calls every angel on the level."
+
+# Michael is not in Angband (which had Uriel, Azriel and Gabriel); Soulband adds him as the
+# leader of the heavenly host and the great lawful sin to kill.
+[[unique]]
+id = "michael"
+name = "Michael, the Archangel"
+depth = [46, 49]
+hp = 700
+speed = 13
+armour = 12
+size = "huge"
+footprint = [2, 2]
+color = "#ffffff"
+attacks = [{ part = "right_arm", verb = "strikes", damage = "2d6" }]
+gear = [
+    { slot = "weapon", one_of = ["archangels_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["archangels_shield"], chance = 100 },
+]
+description = "The commander of the hosts of heaven, armoured in light, the dragon-slayer. To fight him is to declare war on heaven."

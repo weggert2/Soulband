@@ -15,6 +15,7 @@ path = "src/tile_selector.rs"
 
 [dependencies]
 soulband-core = { path = "../soulband-core" }
+hecs.workspace = true
 macroquad = "0.4"
 
 # egui-macroquad audio is disabled because WSL2 lacks native audio support, causing ALSA errors at
@@ -25,4 +26,4 @@ egui-macroquad = { version = "0.17", default-features = false }
 clap = { version = "4.6.10", features = ["derive"] }
 
 [dev-dependencies]
-proptest = { workspace = true }
+proptest.workspace = true

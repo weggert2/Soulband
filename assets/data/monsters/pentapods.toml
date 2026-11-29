@@ -1,0 +1,77 @@
+# Pentapods (Factorio: Space Age, Gleba): five-limbed creatures that hatch from egg rafts in
+# shallow water. Wrigglers hatch and swarm, strafers circle and shoot spines, stompers crush.
+# Depths are by feel. They use the arthropod body for now (a five-limbed plan later). Later: they
+# are drawn by spores (rot and spoilage: corpses, spoiled food), and their eggs hatch if carried
+# too long.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "pentapod"
+name = "Pentapods"
+mythology = "factorio"
+glyph = "X"
+color = "#a0a050"
+tile = 0
+body = "arthropod"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["swamp"]
+
+[[tier]]
+id = "wriggler"
+name = "wriggler"
+color = "#b0c070"
+depth = [6, 11]
+frequency = 4
+hp = 18
+speed = 14
+size = "tiny"
+attacks = [{ part = "legs", verb = "claws", damage = "1d8" }]
+description = "A starfish-like hatchling with five clawed limbs and a cluster of eyes, thrashing out of a burst egg. There are always more eggs."
+
+[[tier]]
+id = "strafer"
+name = "strafer"
+color = "#c0b060"
+depth = [16, 24]
+frequency = 3
+hp = 58
+speed = 13
+size = "medium"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d10" },
+    { part = "legs", verb = "rakes", damage = "2d8" },
+]
+description = "A pentapod on five long stilted legs that circles its prey and spits barbed spines. It never comes straight at you."
+
+[[tier]]
+id = "stomper"
+name = "stomper"
+color = "#908040"
+depth = [28, 36]
+frequency = 2
+hp = 140
+armour = 6
+speed = 8
+size = "huge"
+footprint = [2, 2]
+attacks = [{ part = "legs", verb = "stomps", damage = "4d10" }]
+description = "A huge, slow pentapod that walks on five legs like tree trunks. It stamps anything in its path flat, buildings included."
+
+[[tier]]
+id = "big_stomper"
+name = "big stomper"
+color = "#706030"
+depth = [40, 48]
+frequency = 2
+hp = 188
+armour = 8
+speed = 8
+size = "giant"
+footprint = [3, 3]
+attacks = [{ part = "legs", verb = "stomps", damage = "6d10" }]
+description = "A pentapod the size of a hill, moss and fungus growing on its back. The ground shakes long before you see it."

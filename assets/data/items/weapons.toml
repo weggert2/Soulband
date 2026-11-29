@@ -1,0 +1,224 @@
+# Weapons. Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster and item tiles are chosen.
+
+[[weapon]]
+id = "club"
+name = "club"
+glyph = "\\"
+color = "#8b5a2b"
+tile = 0
+damage = "1d6"
+
+[[weapon]]
+id = "scimitar"
+name = "scimitar"
+glyph = "|"
+color = "#c0c0c0"
+tile = 0
+damage = "1d8"
+
+[[weapon]]
+id = "mace"
+name = "mace"
+glyph = "\\"
+color = "#a0a0a0"
+tile = 0
+damage = "2d4"
+
+[[weapon]]
+id = "orcish_greataxe"
+name = "orcish greataxe"
+glyph = "/"
+color = "#909090"
+tile = 0
+damage = "2d6"
+two_handed = true
+
+[[weapon]]
+id = "katana"
+name = "katana"
+glyph = "|"
+color = "#e0e0ff"
+tile = 0
+damage = "1d10"
+
+[[weapon]]
+id = "wakizashi"
+name = "wakizashi"
+glyph = "|"
+color = "#d0d0f0"
+tile = 0
+damage = "1d6"
+
+[[weapon]]
+id = "dagger"
+name = "dagger"
+glyph = "|"
+color = "#b0b0b0"
+tile = 0
+damage = "1d4"
+
+[[weapon]]
+id = "short_sword"
+name = "short sword"
+glyph = "|"
+color = "#c8c8c8"
+tile = 0
+damage = "1d6"
+
+[[weapon]]
+id = "hand_axe"
+name = "hand axe"
+glyph = "/"
+color = "#a08060"
+tile = 0
+damage = "1d6"
+
+[[weapon]]
+id = "spear"
+name = "spear"
+glyph = "/"
+color = "#a08050"
+tile = 0
+damage = "1d6"
+
+[[weapon]]
+id = "razor"
+name = "straight razor"
+glyph = "|"
+color = "#e0e0e0"
+tile = 0
+damage = "1d6"
+
+# Heavy weapons for big regulars in the middle and deep levels: trolls, giants, angels.
+
+[[weapon]]
+id = "greatsword"
+name = "greatsword"
+glyph = "|"
+color = "#d8d8e8"
+tile = 0
+damage = "2d6"
+two_handed = true
+
+[[weapon]]
+id = "great_maul"
+name = "great maul"
+glyph = "\\"
+color = "#707080"
+tile = 0
+damage = "3d6"
+two_handed = true
+
+[[weapon]]
+id = "giants_greatsword"
+name = "giant's greatsword"
+glyph = "|"
+color = "#c0a080"
+tile = 0
+damage = "4d6"
+two_handed = true
+
+# Talus's iron flail (Spenser, The Faerie Queene, Book V).
+[[weapon]]
+id = "iron_flail"
+name = "iron flail"
+glyph = "\\"
+color = "#707070"
+tile = 0
+damage = "2d10"
+
+# Weapons carried by deep uniques. Candidates to become artifacts once artifacts exist.
+
+[[weapon]]
+id = "greatclub"
+name = "greatclub"
+glyph = "\\"
+color = "#6b4a2b"
+tile = 0
+damage = "3d8"
+two_handed = true
+
+# Goliath's spear: "the staff of his spear was like a weaver's beam" (1 Samuel 17:7).
+[[weapon]]
+id = "goliaths_spear"
+name = "spear like a weaver's beam"
+glyph = "/"
+color = "#b08840"
+tile = 0
+damage = "2d8"
+two_handed = true
+
+[[weapon]]
+id = "giants_axe"
+name = "giant's axe"
+glyph = "/"
+color = "#a0c0e0"
+tile = 0
+damage = "3d10"
+two_handed = true
+
+[[weapon]]
+id = "flame_sword"
+name = "flame sword"
+glyph = "|"
+color = "#ff6020"
+tile = 0
+damage = "3d6"
+
+[[weapon]]
+id = "fire_whip"
+name = "whip of fire"
+glyph = "-"
+color = "#ff8040"
+tile = 0
+damage = "2d6"
+
+[[weapon]]
+id = "sword_of_flame"
+name = "sword of flame"
+glyph = "|"
+color = "#ffd040"
+tile = 0
+damage = "4d6"
+
+[[weapon]]
+id = "black_scythe"
+name = "black scythe"
+glyph = "/"
+color = "#404040"
+tile = 0
+damage = "4d8"
+two_handed = true
+
+[[weapon]]
+id = "heavenly_spear"
+name = "heavenly spear"
+glyph = "/"
+color = "#fff0c0"
+tile = 0
+damage = "4d10"
+
+[[weapon]]
+id = "archangels_sword"
+name = "archangel's sword"
+glyph = "|"
+color = "#ffffff"
+tile = 0
+damage = "5d10"
+
+[[weapon]]
+id = "ruby_rod"
+name = "ruby rod"
+glyph = "_"
+color = "#e02040"
+tile = 0
+damage = "4d10"
+
+[[weapon]]
+id = "grond"
+name = "Grond, the Hammer of the Underworld"
+glyph = "\\"
+color = "#303040"
+tile = 0
+damage = "10d10"

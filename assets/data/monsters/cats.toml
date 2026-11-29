@@ -1,0 +1,64 @@
+# Cats. Tagged feline: some day a Cat King will ask how many of these you killed.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "cat"
+name = "Cats"
+mythology = "common"
+glyph = "f"
+color = "#c8a060"
+tile = 0
+body = "quadruped"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "feline"]
+biomes = ["forest"]
+
+[[tier]]
+id = "wildcat"
+name = "wildcat"
+depth = [1, 5]
+frequency = 8
+hp = 8
+speed = 12
+attacks = [
+    { part = "forelegs", verb = "claws", damage = "1d3" },
+    { part = "head", verb = "bites", damage = "1d2" },
+]
+description = "A lean, striped cat with tufted ears. It hisses, but it would rather not fight."
+
+[[tier]]
+id = "tiger"
+name = "tiger"
+depth = [5, 9]
+frequency = 2
+hp = 30
+speed = 12
+size = "large"
+color = "#e08030"
+attacks = [
+    { part = "forelegs", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+description = "A great striped cat, silent in the undergrowth until it is not. By the time you see it, it has been watching you for some time."
+
+# Tevildo, Prince of Cats (Tolkien's early legends; Angband depth 66). A Cat King candidate: one
+# day he will ask how many cats you killed (docs/quests.md).
+[[unique]]
+id = "tevildo"
+name = "Tevildo, Prince of Cats"
+tier = "tiger"
+mythology = "tolkien"
+depth = [30, 34]
+hp = 380
+speed = 15
+armour = 6
+color = "#303030"
+attacks = [
+    { part = "forelegs", verb = "claws", damage = "3d8" },
+    { part = "head", verb = "bites", damage = "2d8" },
+]
+description = "A huge black cat with a collar of gold and eyes like green fire, lord of every cat that walks. He is very interested in what you have done to his subjects."

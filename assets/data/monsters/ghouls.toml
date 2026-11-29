@@ -1,0 +1,31 @@
+# Ghouls: cunning corpse-eaters. Later: paralysing claws, and they eat corpses to heal.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "ghoul"
+name = "Ghouls"
+mythology = "common"
+glyph = "z"
+color = "#a09060"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = false
+intelligence = "human"
+alignment = -6
+tags = ["undead", "humanoid"]
+biomes = ["crypt"]
+
+[[tier]]
+id = "ghoul"
+name = "ghoul"
+depth = [6, 12]
+frequency = 4
+hp = 24
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d4" },
+    { part = "left_arm", verb = "claws", damage = "1d4" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+description = "A hunched, grave-pale thing with long nails and a hungry grin. It smells of turned earth and old meat."

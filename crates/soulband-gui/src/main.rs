@@ -10,6 +10,7 @@ mod seed;
 mod tileset;
 // mod tile;
 mod ui;
+mod wizard;
 
 /// Default (starting) window width in pixels; the window is resizable
 const DEFAULT_WINDOW_WIDTH: i32 = 1600;

@@ -1,0 +1,70 @@
+# Genies (the Arabian Nights, by way of D&D): djinn of air, dao of earth, efreet of fire and marids
+# of water. Depths from D&D challenge ratings (see "Depth from challenge rating" in
+# docs/monsters.md); the marid goes deeper as the mightiest. Each wields a weapon in one hand and
+# strikes with its element in the other. Later: a bound genie grants a wish.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "genie"
+name = "Genies"
+mythology = "dnd"
+glyph = "&"
+color = "#80c0ff"
+tile = 0
+body = "humanoid"
+size = "large"
+uses_items = true
+intelligence = "genius"
+alignment = 0
+tags = ["fey"]
+biomes = ["dungeon"]
+
+[[tier]]
+id = "djinni"
+name = "djinni"
+depth = [20, 27]
+frequency = 2
+hp = 65
+armour = 2
+speed = 13
+attacks = [{ part = "left_arm", verb = "strikes with a whirlwind", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["scimitar"], chance = 100 }]
+description = "A tall blue genie whose body thins into a whirlwind below the waist. It laughs like a summer storm and keeps its promises exactly, word for word."
+
+[[tier]]
+id = "dao"
+name = "dao"
+color = "#a08040"
+depth = [21, 28]
+frequency = 2
+hp = 81
+armour = 5
+speed = 9
+attacks = [{ part = "left_arm", verb = "pounds", damage = "2d10" }]
+gear = [{ slot = "weapon", one_of = ["mace"], chance = 100 }]
+description = "A massive earth genie with skin like polished stone and a beard of gold wire. It is greedy, and it keeps slaves in its tunnels."
+
+[[tier]]
+id = "efreeti"
+name = "efreeti"
+color = "#e05020"
+depth = [22, 29]
+frequency = 2
+hp = 84
+armour = 3
+attacks = [{ part = "left_arm", verb = "burns", damage = "3d6" }]
+gear = [{ slot = "weapon", one_of = ["scimitar"], chance = 100 }]
+description = "A giant genie of red skin and smoke, with brass bands on its arms. It hates mortals for ever having bound it."
+
+[[tier]]
+id = "marid"
+name = "marid"
+color = "#3080c0"
+depth = [26, 34]
+frequency = 2
+hp = 99
+armour = 3
+attacks = [{ part = "left_arm", verb = "strikes with a wave", damage = "3d8" }]
+gear = [{ slot = "weapon", one_of = ["spear"], chance = 100 }]
+description = "The mightiest of the genies, sea-green and robed in foam, holding a trident. It is very old, very proud, and it can make the floor a lake."

@@ -1,0 +1,81 @@
+# Bandits and outlaws of the forest roads: human, armed, and worth robbing back.
+# Later: cutpurses steal, cutthroats backstab, bandits come in camps (docs/biomes.md).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "bandit"
+name = "Bandits"
+mythology = "common"
+glyph = "p"
+color = "#a06040"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -3
+tags = ["human", "humanoid"]
+biomes = ["forest"]
+
+[[tier]]
+id = "cutpurse"
+name = "cutpurse"
+depth = [1, 4]
+frequency = 5
+hp = 8
+speed = 12
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d2" }]
+gear = [{ slot = "weapon", one_of = ["dagger"], chance = 100 }]
+carry = [{ one_of = ["potion_of_healing"], chance = 20 }]
+description = "A thin, quick-eyed rogue with a knife up one sleeve. It is more interested in your purse than your life."
+
+[[tier]]
+id = "bandit"
+name = "bandit"
+depth = [2, 6]
+frequency = 8
+hp = 14
+armour = 1
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d2" }]
+gear = [
+    { slot = "weapon", one_of = ["short_sword", "hand_axe", "club"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 30 },
+    { slot = "body", one_of = ["leather_armour"], chance = 60 },
+    { slot = "head", one_of = ["leather_cap"], chance = 30 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 10 }]
+description = "A road-hardened outlaw in patched leathers, armed with whatever the last traveller was carrying."
+
+[[tier]]
+id = "cutthroat"
+name = "cutthroat"
+depth = [4, 8]
+frequency = 4
+hp = 16
+speed = 12
+color = "#803030"
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d2" }]
+gear = [
+    { slot = "weapon", one_of = ["dagger"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 20 }]
+description = "A soft-footed killer with a long knife in each hand. Cutthroats prefer to start a fight from behind."
+
+# Bill Ferny (Tolkien): the Bree ruffian who sold out travellers to Saruman's men.
+[[unique]]
+id = "bill_ferny"
+name = "Bill Ferny"
+tier = "bandit"
+mythology = "tolkien"
+depth = [1, 3]
+hp = 28
+color = "#c07040"
+gear = [
+    { slot = "weapon", one_of = ["club"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
+description = "A swarthy, sneering man with a cudgel, who makes his living selling travellers to worse men than himself."

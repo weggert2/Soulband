@@ -50,12 +50,32 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
   - Always optional but very tempting
 
 ### World & Mythology
-- **Mixed mythology** monsters:
-  - Tolkien creatures (orcs, trolls, balrogs, dragons, etc.)
+- **The dungeon is 50 levels deep** to start, with at least one unique monster per level
+- **The first few levels are forest**, RPG style: animals, bandits, goblins and small threats,
+  before caves and built dungeon below. Themed areas (orc pits, graveyards, goblin warrens,
+  bandit camps, lich lairs) and level themes are planned in `docs/biomes.md`
+- **Mixed mythology** monsters (full candidate list in `docs/roster.md`):
+  - Tolkien creatures (orcs, trolls, balrogs, dragons, Azog, Smaug, etc.)
+  - D&D (beholders, mind flayers, Tiamat, Asmodeus and the lords of the Nine Hells)
+  - Norse (draugr, jotnar, Fenrir, Jormungandr, Grendel)
+  - Egyptian (mummies, Ammit, Apep, Set)
+  - Christian / Abrahamic (angel choirs, archangels Michael and Gabriel, Lucifer, Legion,
+    Leviathan, Behemoth)
+  - Chinese and wider Asian (jiangshi, kitsune, oni, nagas, rakshasas, Musashi)
+  - American and Native (wendigo, thunderbird, Quetzalcoatl, the Jersey Devil)
   - Greek mythology (hydras, minotaurs, medusa, etc.)
   - Alice in Wonderland creatures
-  - Angels & Demons
-  - Other legendary monsters from various sources
+  - Others: Celtic, Slavic, Mesopotamian, African, Lovecraft
+- **Alignment matters**: killing angels costs lawful standing, killing demon lords costs chaotic
+  standing (see `docs/quests.md`)
+- **Heroes and villains, from either side**: every mythology has heroes as well as monsters.
+  A good character meets Gandalf, Aragorn and the hobbits as friends and quest givers; an evil
+  one can kill them and takes quests from Saruman, Lilith or Asmodeus instead (`docs/quests.md`,
+  "Heroes, villains and quest givers")
+- **The final boss waits alone on depth 50**, in its own citadel. Morgoth for now; later it will
+  depend on your choices: Lucifer for a good character, Gabriel for an evil one, others through
+  quests (`docs/quests.md`, "The final boss")
+- Monster system: `docs/monsters.md`; combat, stealth and item ideas: `docs/interactions.md`
 
 ### Dungeon Design
 
@@ -150,7 +170,7 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
   ```
 
 **Template System Implementation:**
-- **File format**: TOML or YAML with embedded ASCII art
+- **File format**: TOML with embedded ASCII art
 - **Template structure**:
   ```toml
   [vault]
@@ -206,6 +226,36 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
 - **Reality Warp scroll**: regenerates a level with a fresh layout, monsters, and loot
   - Escape hatch for a looted-out or badly generated level
   - (TBD: price/rarity, whether it can target a level holding your corpse or a lit bonfire)
+- **Stairs and persistence, as built** (the stairs and persistent levels spec in `docs/todo.md`).
+  What the reference games do (paths relative to `coderef/`):
+  - NetHack saves each level to a file when you leave and reloads it on return
+    (`NetHack/src/do.c:1661-1733`). Stairs link by destination level and you arrive on the
+    matching stair (`src/stairs.c:63-77`). Monsters catch up only statistically: timers run
+    down, HP heals, pets grow wild (`src/dog.c:636-734`). Adjacent pets and stalkers follow you
+    (`keepdogs`, `src/dog.c:798-890`).
+  - Crawl keeps levels as save chunks (`crawl/crawl-ref/source/files.cc:2087-2334`), with three
+    up and three down stairs per level linked by number (`files.cc:1078-1092`). On return it
+    really simulates up to 10 turns, then only heals and times out effects
+    (`timed-effects.cc:616-679`). Followers within 3 tiles come along, at most 18, hostile ones
+    only if adjacent and hunting you (`mon-transit.cc:441-528`).
+  - Angband makes a new level every time; a unique left behind goes back into the pool
+    (`angband/src/mon-make.c:599-601`). Persistent levels are an experimental birth option
+    (`src/list-options.h:100-101`, `src/generate.c:1341-1501`), with stairs matched by
+    position to stored neighbours (`generate.c:893-992`). No followers.
+  - Brogue keeps every level in memory. Each level gets its own seed at game start, and the main
+    generator is saved and restored around building it, so a level doesn't depend on what you
+    did before reaching it (`BrogueCE/src/brogue/RogueMain.c:258-283, 674-738`). Stair positions
+    are rolled ahead so each down stair sits where the next level's up stair is. On return the
+    environment runs for up to 100 turns (`RogueMain.c:742-798`). Followers (allies, monsters
+    tracking your scent) arrive later, delayed by their distance and speed
+    (`RogueMain.c:576-627`, `Time.c:1944-1962`).
+  - Umoria has no persistence: "You pass through a one-way door" (`umoria/src/game_run.cpp:2149-2178`).
+- **Plan**: Brogue's seeds (one per depth, derived from the game seed) and lined-up stairs; every
+  visited level kept with its own monsters, which don't act while you are away; catch-up kept
+  short and deterministic (a function of the stored level, the turns away and that level's own
+  generator), so the action log replays it exactly; followers as in NetHack and Crawl (adjacent
+  hunters and allies), maybe with Brogue's delayed arrival. A unique left alive on a level stays
+  there, so the "already alive" check in placement has to look at every stored level.
 - **After death**, you respawn in town after paying the death tax (see Death & the Death Tax)
 - **Corpse location**: Your remaining carried gold and all carried gems stay at the exact spot you died
 - **Corpse run procedure**:
@@ -228,6 +278,51 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
   - Talismans/Idols for casting prayers (FTH-based)
   - May have their own stat requirements and scaling
 - **Equipment determines build viability** - finding a great STR weapon early might push you toward a STR build
+
+**Equipment slots** (`SlotKind` and `GearSlot` in `crates/soulband-core/src/body.rs`): a
+creature's slots come from its body parts, so there is no fixed list. A humanoid gets Angband's
+twelve (`lib/gamedata/body.txt`) plus a belt, with the shield slot folded into the offhand; a
+marilith's six arms give six hands and six rings; growing or losing a part adds or removes its
+slots. The rules are in "Equipment" in `docs/monsters.md`. The kinds of slot:
+
+- hands: the weapon hand and the offhand (a shield, a second one-handed weapon, or later a wand
+  or catalyst). A two-handed weapon fills both, unless the creature has Titan's Grip.
+- launcher: bow, sling or crossbow. It has its own slot, as in Angband, so shooting doesn't need a
+  weapon swap (Crawl and Umoria wield the launcher in the weapon slot instead).
+- rings (one per hand) and an amulet (one per head).
+- light: a torch or lantern. Whether light comes from an item at all is still open: if the player
+  gives off their own light instead (Brogue), this slot goes away. Settle it with the sight spec.
+- body armour, cloak, belt, head, hands, feet.
+
+For comparison: Umoria has the same list as Angband minus the launcher, plus a spare slot; NetHack
+adds an undershirt, eyewear, a swap weapon and a quiver; Crawl has weapon, offhand, the armour
+slots, a cloak, rings (two for most species), an amulet and a gizmo, and works out how many of
+each the player has from species, mutations and form; Brogue has only weapon, armour and two
+rings.
+
+**Titan's Grip** is the first feat, and monsters have it: creatures of size large and up wield
+two-handed weapons in one hand, and data can give it to smaller ones. The player will earn feats
+like it (see "Feats, fighting styles and unlocks").
+
+**Armour size** (decided for now): any armour the player finds fits them. Size only limits
+monsters, in their data (a giant wears huge armour, so a giant drops a giant's cuirass, not a
+man's). For the player, armour made for a bigger creature is heavier: a giant's cuirass is
+excellent and eats the carrying limit (later perhaps speed and stealth too), so the trade-off is
+made when you find it, with no trip to town. Magic that changes your size changes your gear with
+it (D&D's Enlarge/Reduce does the same). None of the five reference games sizes items: Angband,
+Umoria and Brogue have no sizes, NetHack bursts your armour when you polymorph into something
+bigger (`polyself.c`, `break_armor`), and Crawl gives each armour type a range of sizes it fits
+(`item-prop.cc`, `_fit_armour_size`). Refitting armour in town was considered and set aside; see
+`docs/ideas/armour-refitting.md`.
+
+**Weapon kinds** (planned, not built):
+
+- **Versatile**: one-handed or two-handed, with different damage dice for each grip (a bastard
+  sword hits harder in both hands, but then the offhand is empty).
+- **Thrown**: daggers, spears and axes that are thrown and land on the floor to be picked up again.
+- **Bound**: a thrown weapon that returns to the hand that threw it (Mjolnir).
+- **Summoned**: conjured by a spell or prayer into the hand; it vanishes when dismissed, when the
+  spell ends, or when it leaves the hand, and can't be dropped, sold or stolen.
 
 **Loot Economy & Gold Sources:**
 - **Frequent item drops** - enemies drop equipment and consumables regularly (Angband feel)
@@ -374,6 +469,62 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
   - Prayer learned from prayer book
   - Attunement slot available
 
+**Feats, fighting styles and unlocks (ideas, not designed yet):**
+
+Soulband stays classless: stats decide what you can use, and there are no classes to pick.
+Feats are the layer that gives a build its identity instead, and fighting styles are feat trees
+for one way of fighting. What a feat is here: a permanent perk with a name and one clear rule
+("Your shield blocks apply to attacks from behind", "Backstabs with daggers can't be resisted").
+
+Where feats come from (all of these, not one):
+
+- **Deeds**: doing something unlocks it. Kill 30 orcs and learn *Orcbane*; land 20 backstabs and
+  learn *Assassin's Patience*; never wear body armour to depth 10 and earn *Unburdened*. Brogue
+  has the opposite kind of feat, a "never did X" achievement (Paladin: never attacked an unaware
+  or fleeing monster, `BrogueCE/src/brogue/Combat.c:358-365`); here they become rewards. The kill
+  log already records what deed feats need (`docs/monsters.md`).
+- **Quests**: the Cat King's reward, a god's gift, a freed captive teaching you a trick
+  (`docs/quests.md`).
+- **Items**: items that grant a feat or a spell while worn, like D&D magic items. D&D 5e limits
+  these with attunement (at most 3 attuned items); Soulband could use the existing attunement
+  stat for the same limit. Artifacts are the natural home for these.
+- **Bonfires**: buy a feat with gold every few levels, so feats compete with stats for gold.
+- **Monsters have feats too**, from the same list, written in their data (`feats = [...]`). The
+  first is *Titan's Grip* (two-handed weapons in one hand), which every creature of size large
+  and up has: a cave troll swings a greatsword in one hand. A player perk with the same name
+  would let a human do it.
+
+Fighting styles: a feat tree per way of fighting, entered through the weapon you use (two
+weapons, sword and shield, two-handed, spear and reach, unarmed, thrown). Using a style's weapon
+is the prerequisite, so a style follows your gear the way scaling does; nothing locks you in.
+
+**Pathfinder ideas worth taking:**
+
+- *Combat maneuvers* (Pathfinder 1e): trip, disarm, grapple, bull rush, sunder, steal, reposition,
+  dirty trick, each rolled attack-versus-defence. This is almost exactly the planned disarm,
+  steal, knockback and "break their armour" list (`docs/interactions.md`), with one shared rule.
+- *Degrees of success* (Pathfinder 2e): beat the target by 10 for a critical success, miss by 10
+  for a critical failure. This gives the three-outcome steal (success, stolen but broken,
+  caught) a general rule, and works for disarm (weapon flies to your hand or to the floor).
+- *Valued conditions* (2e): frightened 2, clumsy 1, slowed 1, ticking down each turn. A clean
+  model for status buildup's results and for morale.
+- *Multiple attack penalty* (2e): each extra attack in a turn is less accurate. Keeps dual
+  wielding and fast monsters in check.
+- *Feat chains* (1e): Power Attack -> Cleave -> Great Cleave. Prerequisites make fighting styles
+  trees rather than lists.
+- *Shield block* (2e): raise the shield to soak a hit; the shield takes damage and can break.
+  Fits telegraphed heavy attacks and asymmetric gear damage.
+- *Flanking* and *attacks of opportunity* (both editions): positional play for a turn-based game.
+- *Mythic tiers* (1e Mythic Adventures): a second progression for beating legendary foes. Fits
+  killing archangels, demon lords and gods (`docs/roster.md`).
+- *Item runes* (2e): a weapon's fundamental runes (to-hit, damage dice) and property runes
+  (flaming, holy) can be moved between items, much like Brogue's commutation altar and
+  Soulband's enchantment services.
+- *Traits* (1e): one or two small background perks at character creation.
+
+Not taking: classes and archetypes (classless by design), full skill lists, and the spell slot
+grid (Soulband uses attunement slots).
+
 **Leveling Costs:**
 - **Exponential scaling** (inspired by Dark Souls)
   - Early levels: relatively cheap (hundreds of gold)
@@ -473,6 +624,137 @@ Every death has a cost: the **death tax**. You pay it with gold if you can and w
 
 ## Future Features (Post-MVP)
 
+### Saving and Loading
+
+- **Approach**: Brogue-style, the seed plus the action log. Brogue's saves are recordings of
+  every keystroke (`coderef/BrogueCE/src/brogue/Recordings.c`). State snapshots act as
+  checkpoints so loading doesn't replay the whole game. The same log powers rewinding time
+  (below). The random number generator is already pinned for this
+  (`crates/soulband-core/src/rng.rs`).
+- **To decide**:
+  - what state a checkpoint holds: player, every stored level, inventory, kill log, quest and
+    god state;
+  - the serialization format (serde with RON, JSON, bincode, or a custom one);
+  - one save or several slots, and where the files live;
+  - what happens with a corrupted or missing save.
+- **Menus**: File -> Save and File -> Load (placeholders in the menu bar today), and a title
+  screen with New and Load instead of starting straight into a new game.
+
+### Time Magic: Stop and Rewind
+
+Two rare, powerful effects, from very rare items or top-tier spells.
+
+**Stop time.** Everything except you freezes for a few turns. You can reposition, drink, flee or
+line up attacks. D&D's Time Stop spell is the model: it lasts 1d4+1 turns and ends early if you
+affect anyone else, so it is for escaping and setting up, not free kills. Soulband could copy
+that rule or allow attacks at a cost.
+
+**Rewind time.** Undo the last few turns: everything goes back to how it was, and you try again.
+Used deliberately it is a "that was a mistake" button; as an item that triggers on death (an
+hourglass that shatters) it is a way to avoid a death. It must stay rare or costly, because the
+death tax and corpse runs are what make deaths matter.
+
+Design choices:
+- **The RNG rewinds too.** If you repeat exactly what you did, the same thing happens. To get a
+  different outcome you have to play differently, so rewinding can't reroll bad luck. (The
+  alternative, a fresh RNG after a rewind, invites rewinding until the dice are kind.)
+- **How far back**: a fixed number of turns (for example 10), set by the item or the spell's
+  power. Rewinding never crosses a level change, a bonfire rest or a save, which also keeps the
+  history short.
+- **Redo**: after rewinding, the undone turns can be replayed one at a time (handy for seeing
+  exactly what went wrong) until you choose a different action. Choosing differently discards
+  the redo history.
+- **Limits**: charges, a long recharge, or the item crumbling after use. Possible extra costs:
+  gold or carried gems, or a lingering "out of time" status.
+- **Wizard mode**: unlimited undo and redo keys, which are also a debugging tool.
+
+What the reference games do:
+- None of the five has a rewind.
+- NetHack's amulet of life saving is the classic one-time death save. When you would die: "But
+  wait... Your medallion begins to glow! ... The medallion crumbles to dust!"
+  (`NetHack/src/end.c:1084-1094`). It heals you instead of rewinding, and is used up.
+- Crawl gives Felids extra lives: on death you lose a life and come back (`you.lives` and
+  `pending_revival`, `crawl/crawl-ref/source/ouch.cc:1586-1594`).
+- Brogue's saves and recordings are the seed plus every keystroke (`recordKeystroke`,
+  `BrogueCE/src/brogue/Recordings.c:133`). Loading a game replays them. Playback can jump to a
+  turn, but going backwards restarts and replays from the beginning ("there is no rewind, so start
+  over at depth 1", `Recordings.c:727`). That is a rewind built from replay.
+- Angband and Umoria have nothing like it.
+
+Implementation (an undo/redo stack), three options:
+
+1. **Snapshots**: copy the whole game state every turn into a ring buffer of the last N turns;
+   rewinding swaps one back in. Simple, and a level is small (80x30 tiles plus its entities).
+   `hecs::World` doesn't implement `Clone`, so snapshots would go through hecs's optional
+   serialization (`column-serialize` / `row-serialize` features) or a copy of each component
+   type (all Soulband components are `Clone`).
+2. **Action log and replay** (Brogue's way): record the seed and every player action. To rewind
+   k turns, rebuild the level from its start, or from the nearest checkpoint, and replay every
+   action except the last k. The same log gives save files, replays and reproducible bug reports.
+   It needs strict determinism, which is already a project rule: the same seed and actions must
+   give the same game, and nothing random may depend on hash or query order.
+3. **Inverse commands**: undo each change one by one. Fragile once actions have random and
+   cascading effects (fire spreading, monsters reacting). Not recommended.
+
+Recommended: the action log with checkpoints every few dozen turns. Snapshots bound the replay
+cost, and the log is needed for saves anyway. Build the log with the turns spec. Its key test:
+replaying a game's log from its seed reproduces the same state.
+
+### Run Statistics
+
+A record of everything that happened in a run, shown when you die, when the run ends for good,
+when you win, and any time from a stats screen.
+
+What to track (a starting list; more will come with each system):
+- **Journey**: turns taken, real time played, deepest depth reached, levels visited, tiles
+  walked, how much of each level you explored, bonfires lit, times rested.
+- **Gold and loot**: gold collected and spent (levelling, shops, death tax), most gold carried
+  at once, gems found and banked, gold lost on failed corpse runs, items found, artifacts found,
+  items broken and repaired, items stolen from you and by you.
+- **Combat**:
+  - monsters killed by species, family and tag; uniques killed, with where and when
+  - damage dealt, received and healed; biggest hit dealt and taken
+  - kills per weapon; backstabs, disarms, staggers, knockbacks into hazards
+- **Survival**: deaths, death tax paid in gold and in stats, corpse runs recovered and lost, near
+  misses (dropping below 10% HP and living), potions drunk.
+- **Magic**: spells cast by spell, prayers, scrolls read, wands zapped, times you stopped or
+  rewound time.
+- **Character**: feats and deeds unlocked, conducts kept (for example never used a shield).
+- **Fun ones**:
+  - favourite weapon (most kills) and nemesis (what killed you most)
+  - deadliest level (most damage taken)
+  - longest stretch without a fight
+  - first kill, and what killed you
+
+How to show it:
+- **Death and win screens**: the summary plus a few highlights.
+- **A stats screen**: from the character sheet at any time.
+- **A text dump**, like Crawl's morgue file: written to disk on death and on a win, for sharing
+  and for checking balance.
+- **Lifetime totals across runs**: shown in the main menu, as Brogue does.
+- **A timeline**: HP and gold over time, and the notable events, using turn numbers once turns
+  exist.
+
+What the reference games keep:
+- Crawl's character dump ("morgue file") has kills by place, turns by place and counts of every
+  action (`you.action_count`, `crawl/crawl-ref/source/player.h:406`; `_sdump_action_counts`,
+  `_sdump_kills_by_place` and `_sdump_turns_by_place` in `chardump.cc`).
+- NetHack lists "Vanquished creatures" on death (`list_vanquished`, `NetHack/src/insight.c:2790`)
+  and writes a dump log (`dump_everything`, `src/end.c:545`).
+- Brogue keeps lifetime stats across games: games, wins, win rate, deepest level, most gold,
+  fewest turns to win, win streaks (`gameStats`, `BrogueCE/src/brogue/MainMenu.c:866-887`).
+- Angband keeps a player history of notable events, such as uniques killed and artifacts found
+  (`angband/src/player-history.h`), shown in the character dump.
+- Umoria shows a tombstone on death (`umoria/src/game_death.cpp`).
+
+How to build it:
+- The kill log (`crates/soulband-core/src/kills.rs`) is the first piece.
+- A run-statistics record sits next to it on the game state.
+- Game events (a hit, a kill, gold picked up, a spell cast) update the counters. The message log,
+  deeds and achievements can listen to the same events.
+- Each system adds its own counters as it is built (the combat spec adds damage, the economy
+  adds gold), so nothing has to be collected at the end.
+
 ### Interactive World Objects & Shrines (Crawl-inspired)
 
 **Purpose**: Add risk/reward decisions and world interactivity beyond combat.
@@ -549,6 +831,28 @@ Every death has a cost: the **death tax**. You pay it with gold if you can and w
 
 ---
 
+## Stretch Goals
+
+Big ideas for much later, once the main game works.
+
+### Themed Adventures
+
+D&D-style campaigns layered on the dungeon: you pick (or stumble into) a journey with its own
+levels, monsters, quests and ending.
+
+- **Through the Hells and the Abyss**: descend the Nine Hells and the demon layers, bargaining
+  with or killing the lords (Asmodeus, Baalzebub, Orcus, Demogorgon).
+- **Invade the Heavens**: climb instead of descend, through the angel choirs, to face Michael.
+- **A wilderness journey**: overland travel through forests, mountains and swamps, towns and
+  roads, bandits and beasts, like an RPG road trip.
+- **Conquer a world like an illithid**: play the villain: enslave minds, raise an army, take
+  towns.
+- Others: the Underdark, Ragnarok, the Odyssey home, the Labyrinth, the Lovecraft dreamlands.
+
+Each adventure would need its own level types (`docs/levelgen.md`), themed areas
+(`docs/biomes.md`), quests and final boss (`docs/quests.md`). Crawl's branches (the Abyss,
+Pandemonium, the Hells) and NetHack's Gehennom and Planes are the nearest references.
+
 ## Open Questions
 
 ### Leveling & Death Tax Formulas
@@ -618,13 +922,11 @@ Every death has a cost: the **death tax**. You pay it with gold if you can and w
 - Resistances and weaknesses based on enemy type?
 - What is the exact AC damage reduction formula (diminishing returns curve)?
 
-**Future Consideration - Enemy Equipment (not MVP):**
-- Enemies could have visible equipment that explains their stats
-- "Orc wearing mithril shirt" telegraphs high AC
-- Could drop their equipped items (or just increase drop chance)
-- Might enable targeted farming
-- Could be gated behind Intelligence/Perception stat
-- **Implementation note**: Keep enemy stat system flexible to potentially add equipment layer later
+**Enemy Equipment (now part of the design):**
+- Enemies wield and wear visible equipment that explains their stats ("orc wearing mithril
+  shirt" telegraphs high AC), carry an inventory you can steal from, and drop their gear
+- Built so far: monster gear, inventories and bodies built from parts (`docs/monsters.md`); disarm, steal and
+  gear damage come later (`docs/interactions.md`)
 
 **Future Consideration - Multi-Tile Targeting (not MVP):**
 - For multi-tile entities, allow targeting specific tiles (regions) of the creature
@@ -804,22 +1106,25 @@ in-game toggle may come later.
 
 ### Data-Driven Design (inspired by Angband)
 
-**Philosophy**: All game content should be configurable via text files (YAML/TOML format).
+**Philosophy**: All game content should be configurable via text files (TOML, compiled into the
+game; YAML was dropped because `serde_yaml` is deprecated).
 
-**Required Data Files** (for implementation):
-- `monsters.yaml` - All monster stats, abilities, drops, AI behavior
-- `artifacts.yaml` - Unique items with fixed properties
-- `item_templates.yaml` - Weapon/armor types, base stats, possible properties, scaling
-- `vaults.yaml` - ASCII art vault layouts with treasure/monster markers
-- `monster_pits.yaml` - Themed encounter definitions (orc pits, dragon nests, etc.)
-- `room_templates.yaml` - Standard dungeon room patterns
-- `spells.yaml` - Sorceries (INT-based) with costs, effects, requirements
-- `prayers.yaml` - Miracles (FTH-based) with costs, effects, requirements
-- `status_effects.yaml` - Buildup rates, proc effects, durations
-- `dungeon_profiles.yaml` - Per-depth generation settings (room frequency, vault probability, etc.)
+**Data files**:
+- Monsters and items exist: `assets/data/monsters/<family>.toml` and
+  `assets/data/items/*.toml`. See `docs/monsters.md` for the format and rules.
+- Planned:
+  - `artifacts` - Unique items with fixed properties
+  - `item_templates` - Weapon/armor types, base stats, possible properties, scaling
+  - `vaults` - ASCII art vault layouts with treasure/monster markers
+  - `monster_pits` - Themed encounter definitions (orc pits, dragon nests, etc.)
+  - `room_templates` - Standard dungeon room patterns
+  - `spells` - Sorceries (INT-based) with costs, effects, requirements
+  - `prayers` - Miracles (FTH-based) with costs, effects, requirements
+  - `status_effects` - Buildup rates, proc effects, durations
+  - `dungeon_profiles` - Per-depth generation settings (room frequency, vault probability, etc.)
 
 **ASCII Art Template Format** (Angband-inspired):
-- Visual layouts embedded in YAML/TOML files
+- Visual layouts embedded in TOML files
 - Rich symbol legend for dungeon features:
   - `#` = wall, `.` = floor, `+` = door (secret or normal)
   - `$` = gold/treasure, `&` = treasure or trap
@@ -867,7 +1172,7 @@ in-game toggle may come later.
   - Occasionally branch corridors before reaching destination
 
 **Special Room Placement**:
-- Load vault/pit templates from `vaults.yaml` and `monster_pits.yaml`
+- Load vault/pit templates from the `vaults` and `monster_pits` data files
 - Filter by depth: `min_depth <= current_depth <= max_depth`
 - Roll for spawn using `spawn_frequency` (0.0 = never, 1.0 = always)
 - Apply rarity weighting for multiple valid templates
@@ -1000,3 +1305,24 @@ slightly different shade so stone looks like stone, and water shimmers.
 - **Build variety** - stats, equipment, and artifacts create unique playstyles
 - **Spending vs. hoarding tension** - every purchase decision affects your safety net
 - **Learning through death** - knowledge persists even if progress doesn't
+- **Few, hard, varied monsters** - fight ten wildly different, dangerous monsters, not ten
+  thousand trivial ones (see below)
+
+### Few, hard, varied monsters
+
+In Angband you fight thousands of monsters that die to a held-down attack key. Soulband wants the
+opposite: a level holds a handful of monsters, and each one asks for a different answer.
+
+- Variety over volume. The roster (`docs/roster.md`) pulls in every Angband monster from 3.0 to
+  4.2, but near-identical colour swaps collapse into one distinct rung of a family, a pack, or a
+  unique. Many kinds, few copies.
+- Hard can be a pack. A pack of shard hounds all breathing at once is a deadly fight even though
+  each hound is weak. A mixed pack, with fire, cold, light, dark, shard and nexus hounds together,
+  is harder still: no single resistance covers it. Packs are built by the placement and hordes
+  step in `docs/todo.md`.
+- Dragon variety is a feature. Law, chaos, balance, ethereal, the great wyrms: each breath is a
+  different problem to prepare for.
+- Holding a key down should never be a safe way to fight. If fights are short, each monster turn
+  has to hurt (as in Brogue); if they are long, the monster has to make you change plans mid-fight
+  (as with Angband's uniques). Which one applies, and the numbers, are settled in the combat step
+  of `docs/todo.md`; the current targets are in `crates/soulband-core/src/balance.rs`.

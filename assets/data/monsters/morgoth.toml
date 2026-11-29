@@ -1,0 +1,38 @@
+# The final boss, alone on the last level (depth 50). Morgoth is a placeholder until the final
+# boss is decided; other candidates are in docs/roster.md (Lucifer, Sauron, ...).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "vala"
+name = "Valar"
+mythology = "tolkien"
+glyph = "V"
+color = "#202030"
+tile = 0
+body = "humanoid"
+size = "giant"
+uses_items = true
+intelligence = "genius"
+alignment = -20
+tags = ["giant", "humanoid"]
+footprint = [3, 3]
+
+# In The Silmarillion he duels Fingolfin with Grond and a great black shield, under the Iron
+# Crown that holds the stolen Silmarils.
+[[unique]]
+id = "morgoth"
+name = "Morgoth, Lord of Darkness"
+final_boss = true
+depth = [50, 50]
+hp = 790
+speed = 13
+armour = 15
+color = "#404060"
+attacks = [{ part = "right_arm", verb = "strikes", damage = "4d10" }]
+gear = [
+    { slot = "weapon", one_of = ["grond"], chance = 100 },
+    { slot = "offhand", one_of = ["black_shield"], chance = 100 },
+    { slot = "head", one_of = ["iron_crown"], chance = 100 },
+]
+description = "Morgoth Bauglir, the Dark Enemy, once the mightiest of the Valar. He towers in black armour under an iron crown set with stolen Silmarils, and the ground shakes when Grond falls."

@@ -1,0 +1,28 @@
+# Toads. Later: Brogue's toads make you hallucinate if you eat them; maybe if they lick you.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "toad"
+name = "Toads"
+mythology = "common"
+glyph = "R"
+color = "#6a7a3a"
+tile = 0
+body = "quadruped"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["swamp", "forest"]
+
+[[tier]]
+id = "giant_toad"
+name = "giant toad"
+depth = [1, 4]
+frequency = 5
+hp = 7
+speed = 9
+attacks = [{ part = "head", verb = "bites", damage = "1d3" }]
+description = "A warty toad the size of a hound, with a mouth that splits its head in two. It smells of the bog."

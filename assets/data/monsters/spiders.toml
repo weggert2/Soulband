@@ -1,0 +1,84 @@
+# Spiders. Later: webs, and poison buildup. The Mirkwood spiders and Shelob come deeper.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "spider"
+name = "Spiders"
+mythology = "common"
+glyph = "S"
+color = "#806060"
+tile = 0
+body = "arthropod"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "spider"]
+biomes = ["forest", "cave"]
+
+[[tier]]
+id = "wolf_spider"
+name = "wolf spider"
+depth = [2, 5]
+frequency = 6
+hp = 8
+speed = 12
+attacks = [{ part = "head", verb = "bites", damage = "1d5" }]
+description = "A hairy brown spider the size of a dog. It spins no web; it runs its prey down."
+
+[[tier]]
+id = "giant_forest_spider"
+name = "giant forest spider"
+depth = [5, 9]
+frequency = 4
+hp = 18
+size = "medium"
+color = "#604030"
+attacks = [{ part = "head", verb = "bites", damage = "1d8" }]
+description = "A bloated, black-and-ochre spider that waits above the path. Its webs hang between the trees like grey curtains."
+
+# Shelob (Tolkien): the great spider of Cirith Ungol, Ungoliant's last daughter.
+[[unique]]
+id = "shelob"
+name = "Shelob, Spider of Darkness"
+tier = "giant_forest_spider"
+mythology = "tolkien"
+depth = [24, 28]
+hp = 320
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#504040"
+attacks = [{ part = "head", verb = "stings", damage = "4d8" }]
+description = "A vast, bloated spider with clustered eyes like green lamps, older than the Dark Lord's tower. Her lair stinks of old meals."
+
+# Ungoliant (Tolkien): the spirit of darkness in spider form who drained the Two Trees. Later:
+# she eats light, and the level around her goes dark.
+[[unique]]
+id = "ungoliant"
+name = "Ungoliant, the Unlight"
+tier = "giant_forest_spider"
+mythology = "tolkien"
+depth = [36, 40]
+hp = 500
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#503050"
+attacks = [{ part = "head", verb = "bites", damage = "6d8" }]
+description = "Not a spider so much as a hunger wearing one, wrapped in a web of darkness that light cannot pierce."
+
+# Arachne (Greek, Ovid's Metamorphoses): the weaver who out-wove Athena and was turned into a
+# spider. Later: a woman's body on a spider's (a torso and arms on eight legs), and webs that show pictures.
+[[unique]]
+id = "arachne"
+name = "Arachne, the Weaver"
+tier = "giant_forest_spider"
+mythology = "greek"
+depth = [16, 19]
+hp = 140
+armour = 3
+color = "#c0a0e0"
+attacks = [{ part = "head", verb = "bites", damage = "2d6" }]
+description = "A spider as big as a pony, with a woman's sorrowful face among its eyes. The webs around her are woven into pictures of the gods behaving badly."

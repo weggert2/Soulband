@@ -1,0 +1,45 @@
+# Fey folk of the forest levels (Greek myth, by way of D&D): dryads and satyrs. Depths from D&D
+# challenge ratings (see "Depth from challenge rating" in docs/monsters.md). Later: dryads stay
+# peaceful unless you harm their trees, and a satyr's pipes make monsters dance.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "fey"
+name = "Fey Folk"
+mythology = "greek"
+glyph = "n"
+color = "#60c060"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 0
+tags = ["fey", "humanoid"]
+biomes = ["forest"]
+
+[[tier]]
+id = "dryad"
+name = "dryad"
+depth = [2, 6]
+frequency = 3
+hp = 17
+attacks = [{ part = "right_arm", verb = "lashes with a vine", damage = "1d4" }]
+gear = [{ slot = "weapon", one_of = ["club"], chance = 100 }]
+description = "A woman with bark-brown skin and hair of leaves, who steps out of an oak as if through a door. She is bound to her tree, and she will not let you near it."
+
+[[tier]]
+id = "satyr"
+name = "satyr"
+color = "#a07040"
+depth = [3, 7]
+frequency = 3
+hp = 20
+speed = 12
+attacks = [
+    { part = "right_arm", verb = "punches", damage = "1d3" },
+    { part = "head", verb = "butts", damage = "1d6" },
+]
+gear = [{ slot = "weapon", one_of = ["short_sword", "dagger"], chance = 100 }]
+description = "A grinning goat-legged man with curling horns and a set of reed pipes, always looking for a party. He fights dirty and laughs while he does it."

@@ -1,8 +1,21 @@
+//! Drawing the map and the entities on it
+//!
+//! What gets drawn where is worked out by pure functions (`draw_order` here,
+//! `Layout::sprite_square` in `layout.rs`) so tests can check it without a window; the
+//! `Renderer` methods only hand the results to macroquad.
+//!
+//! # Rules
+//!
+//! - Wall, floor and door tiles draw as `#`, `.` and `+`. (test: `test_tile_sprite_glyphs`)
+//! - Every entity with a position, footprint and sprite is drawn once; monsters come first, in
+//!   row-major order, and the player last, so the player is always on top and the order is the
+//!   same every frame whatever order the world stores entities in. (test: `player_drawn_last`)
+
 use macroquad::shapes;
 use macroquad::text::Font;
 use macroquad::texture::Texture2D;
 
-use soulband_core::entity::Entity;
+use soulband_core::components::{Footprint, Player, Position};
 use soulband_core::level::{Level, TileType};
 use soulband_core::pos::Pos;
 use soulband_core::sprite::{Rgb, Sprite};
@@ -49,6 +62,23 @@ fn tile_sprite(tile_type: TileType) -> Sprite {
     }
 }
 
+/// Returns what to draw for every entity on the map, in drawing order: everything except the
+/// player sorted by row then column, then the player
+///
+/// * `world` (`&hecs::World`) - The entities
+pub fn draw_order(world: &hecs::World) -> Vec<(Pos, Footprint, Sprite)> {
+    let mut drawables: Vec<(bool, Pos, Footprint, Sprite)> = world
+        .query::<(&Position, &Footprint, &Sprite, Option<&Player>)>()
+        .iter()
+        .map(|(pos, footprint, sprite, player)| (player.is_some(), pos.0, *footprint, *sprite))
+        .collect();
+    drawables.sort_by_key(|&(is_player, pos, _, _)| (is_player, pos.y, pos.x));
+    drawables
+        .into_iter()
+        .map(|(_, pos, footprint, sprite)| (pos, footprint, sprite))
+        .collect()
+}
+
 /// Handles rendering of entities, tiles, and debug overlays
 pub struct Renderer {
     /// Font used for ASCII glyph rendering
@@ -66,21 +96,19 @@ impl Renderer {
         Renderer { font, tileset }
     }
 
-    /// Draws an entity at its grid position, at this frame's tile size and map offset
+    /// Draws every entity that has a position, a footprint and a sprite, in `draw_order`
     ///
-    /// * `entity` (`&Entity`) - The entity to draw
+    /// * `world` (`&hecs::World`) - The entities to draw
     /// * `layout` (`&Layout`) - This frame's tile size and map origin
     /// * `use_graphics` (`bool`) - If true, use tileset; if false, use ASCII glyphs
-    pub fn draw_entity(&self, entity: &Entity, layout: &Layout, use_graphics: bool) {
-        // World (tile) coordinates -> screen (pixel) coordinates.
-        let (screen_x, screen_y): (f32, f32) = layout.tile_to_screen(entity.pos);
-        // An entity's square footprint is `height` tiles on a side.
-        let size_px: f32 = entity.height as f32 * layout.tile_size;
-
-        if use_graphics {
-            self.draw_tile(&entity.sprite, screen_x, screen_y, size_px);
-        } else {
-            self.draw_glyph(&entity.sprite, screen_x, screen_y, size_px);
+    pub fn draw_entities(&self, world: &hecs::World, layout: &Layout, use_graphics: bool) {
+        for (pos, footprint, sprite) in draw_order(world) {
+            let (x, y, size_px) = layout.sprite_square(pos, footprint);
+            if use_graphics {
+                self.draw_tile(&sprite, x, y, size_px);
+            } else {
+                self.draw_glyph(&sprite, x, y, size_px);
+            }
         }
     }
 
@@ -202,5 +230,22 @@ mod tests {
         assert_eq!(tile_sprite(TileType::Wall).glyph, '#');
         assert_eq!(tile_sprite(TileType::Floor).glyph, '.');
         assert_eq!(tile_sprite(TileType::Door).glyph, '+');
+    }
+
+    /// A new game's entities are all drawn once, monsters in row order, the player last
+    #[test]
+    fn player_drawn_last() {
+        let game = soulband_core::game_state::GameState::new_game(21);
+        let order = draw_order(&game.world);
+        assert_eq!(order.len(), game.monsters().len() + 1);
+        let (last_pos, _, last_sprite) = *order.last().unwrap();
+        assert_eq!(last_pos, game.player_pos());
+        assert_eq!(last_sprite, soulband_core::player::PLAYER_SPRITE);
+        let monsters = &order[..order.len() - 1];
+        assert!(monsters
+            .windows(2)
+            .all(|pair| (pair[0].0.y, pair[0].0.x) <= (pair[1].0.y, pair[1].0.x)));
+        // Same order every time.
+        assert_eq!(draw_order(&game.world), order);
     }
 }

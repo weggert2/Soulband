@@ -1,0 +1,146 @@
+# Automatons: machines that move by clockwork, steam or magic, from D&D (animated armour, the
+# shield guardian), Greek myth (Hephaestus's bronze men) and stories. Unlike golems they can wield
+# weapons. Brainless, so they never flee. Depths from D&D challenge ratings where D&D has the
+# creature (see "Depth from challenge rating" in docs/monsters.md).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "automaton"
+name = "Automatons"
+mythology = "common"
+glyph = "g"
+color = "#c0a040"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "brainless"
+alignment = 0
+tags = ["construct", "humanoid"]
+biomes = ["dungeon"]
+
+[[tier]]
+id = "animated_armour"
+name = "animated armour"
+color = "#a0a0b0"
+depth = [2, 6]
+frequency = 3
+hp = 20
+armour = 4
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "1d6" },
+    { part = "left_arm", verb = "slams", damage = "1d6" },
+]
+description = "An empty suit of plate armour that clanks to its feet as you pass. There is nothing inside but dust."
+
+[[tier]]
+id = "clockwork_soldier"
+name = "clockwork soldier"
+depth = [7, 13]
+frequency = 3
+hp = 33
+armour = 4
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "1d4" },
+    { part = "left_arm", verb = "slams", damage = "1d6" },
+]
+gear = [{ slot = "weapon", one_of = ["spear"], chance = 100 }]
+description = "A brass soldier with a key in its back, marching with a ratcheting tick. It repeats the same three moves, very fast and very well."
+
+# D&D's shield guardian: bound to an amulet, it protects whoever wears it.
+[[tier]]
+id = "shield_guardian"
+name = "shield guardian"
+color = "#8080a0"
+depth = [13, 19]
+frequency = 2
+hp = 57
+armour = 6
+size = "large"
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "2d6" },
+    { part = "left_arm", verb = "slams", damage = "2d6" },
+]
+description = "A tall figure of stone and iron plates with a carved, empty face. Somewhere, someone wears the amulet it obeys."
+
+# Hephaestus's bronze men (Greek myth): the kind of automaton Talos was.
+[[tier]]
+id = "bronze_automaton"
+name = "bronze automaton"
+color = "#c08040"
+depth = [22, 30]
+frequency = 2
+hp = 87
+armour = 7
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "3d6" },
+    { part = "left_arm", verb = "slams", damage = "3d6" },
+]
+description = "A giant man of polished bronze, warm to the touch, forged in Hephaestus's workshop. A single vein runs from its neck to its ankle, sealed with a nail."
+
+# The Mechanical Turk (Wolfgang von Kempelen, 1770): the chess-playing automaton that toured
+# Europe and beat Napoleon. In truth a chess master hid inside. Later: challenges you to a game.
+[[unique]]
+id = "mechanical_turk"
+name = "The Mechanical Turk"
+mythology = "gothic"
+depth = [8, 11]
+hp = 70
+armour = 4
+size = "large"
+color = "#c06040"
+attacks = [{ part = "right_arm", verb = "slams", damage = "1d8" }]
+description = "A turbaned wooden figure seated behind a chess cabinet, its gears whirring as it reaches for a piece. The cabinet is just big enough for a man to hide in."
+
+# Talus, the iron man (Spenser, The Faerie Queene, Book V, 1596): Sir Artegall's tireless groom,
+# who threshes falsehood out of the wicked with an iron flail.
+[[unique]]
+id = "talus"
+name = "Talus, the Iron Man"
+mythology = "gothic"
+depth = [18, 21]
+hp = 150
+armour = 8
+size = "large"
+color = "#707880"
+attacks = [{ part = "left_arm", verb = "slams", damage = "1d10" }]
+gear = [{ slot = "weapon", one_of = ["iron_flail"], chance = 100 }]
+description = "A man of iron, immovable and tireless, who walks beside a knight of justice. His flail comes down like a thresher's, and he never stops."
+
+# The False Maria (Metropolis, 1927): Rotwang's robot, given Maria's face, who stirs the workers
+# to riot. Later: monsters near her frenzy.
+[[unique]]
+id = "false_maria"
+name = "The False Maria"
+mythology = "gothic"
+depth = [22, 25]
+hp = 140
+armour = 5
+color = "#e0d0a0"
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "2d6" },
+    { part = "left_arm", verb = "strikes", damage = "2d6" },
+]
+description = "A woman with a saint's face and a dancer's movements, though the eyes are a fraction too still. Beneath the skin is a gleaming metal body, and the crowd around her is starting to riot."
+
+# Talos of Crete (Greek myth): the bronze giant who walked around Crete three times a day and threw
+# boulders at ships. Medea killed him by pulling the nail from his one vein. Later: the nail is his
+# weak spot, and he throws boulders.
+[[unique]]
+id = "talos"
+name = "Talos of Crete"
+tier = "bronze_automaton"
+mythology = "greek"
+depth = [26, 29]
+hp = 220
+armour = 8
+size = "giant"
+color = "#e09040"
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "3d8" },
+    { part = "left_arm", verb = "slams", damage = "3d8" },
+]
+description = "A bronze giant as tall as a tower, glowing hot, who has guarded the shores of Crete since the gods made him. Ichor runs in his one vein, stoppered by a single nail at his ankle."

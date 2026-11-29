@@ -42,7 +42,20 @@ cargo run                # play the game
 cargo run -- --seed 42   # play a specific seed; the seed is printed at startup
 cargo run -- --wizard    # wizard mode
 cargo debug              # debug build, started under rust-gdb
+cargo bestiary           # monster species and the balance report
+cargo bestiary --sample orc_grunt 10   # roll ten orc grunts and print what each got
 ```
+
+### Monsters
+
+Monster and item data lives in `assets/data/` as TOML (one file per monster family) and is
+compiled into the game; `cargo test` rejects broken data. How it works: `docs/monsters.md`.
+The big list of candidate monsters is `docs/roster.md`.
+
+Hover the mouse over a monster to examine it. In wizard mode, the Wizard menu opens the wizard
+window: pick a species and click the map to place it, repopulate the level for any depth from 1
+to 50, clear all monsters, smite a monster by clicking it, and read the kill log. F5
+regenerates the level.
 
 ## Project Layout
 
@@ -50,10 +63,11 @@ cargo debug              # debug build, started under rust-gdb
 crates/
   soulband-core/   Game logic library: levels, entities, rules. No windowing, input, or rendering,
                    and macroquad is deliberately not a dependency, so the compiler keeps it that way.
+                   Also builds the `bestiary` tool.
   soulband-gui/    macroquad frontend: window, input, rendering. Builds the `soulband` game binary
                    and the `tile_selector` tool.
-assets/            Fonts and tileset (shared by the workspace)
-docs/              Design docs, todo list, devlog
+assets/            Fonts, tileset, and monster and item data (assets/data/)
+docs/              Design docs and the development plan (docs/todo.md), devlog
 coderef/           Reference roguelikes (git submodules)
 ```
 

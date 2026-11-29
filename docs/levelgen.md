@@ -1036,6 +1036,48 @@ For each unconnected room:
 
 ---
 
+## Secret Doors and Traps (needs a decision)
+
+Not designed yet; decide before Phase 6 (set pieces) starts. The only mentions so far are
+Brogue's `finishDoors` step above (some doors become secret doors, more often deeper), "trap
+rooms" and "unlock a secret door when a room is cleared" in this file, and a `'^'` trap glyph in
+its template sketch. `TileType` has only wall, floor and door. What the references do (paths
+relative to `coderef/`):
+
+- **Brogue**: secret doors look like walls and hidden traps look like floor
+  (`BrogueCE/src/brogue/Globals.c:330, 377-383`). You search passively once on every new tile you
+  step on (`Time.c:2290-2294`); `s` searches nearby, and the fifth `s` in a row does a strong,
+  wide search (`Time.c:2146-2183`). Walking into a secret door no longer reveals it
+  (`CHANGELOG.md:610`). Secret door chance rises with depth from 0 to 67% (`Architect.c:2732-2755`),
+  but secret doors inside set pieces become normal doors. Each trap type first appears already
+  revealed on shallow levels and only later hidden (`variants/GlobalsBrogue.c:129-146`), and one
+  set piece pairs a visible pressure plate with hidden vents (600-606).
+- **Angband 4.2**: no search command. Secret doors are found automatically when you step next to
+  one (`src/player-util.c:1680-1716`); each trap gets one perception roll when you first see it,
+  traps sit at corridor junctions and chokepoints, and "all players will hit traps at some time"
+  (`changes.txt:321-341`).
+- **Crawl**: random secret doors removed (0.11, `crawl-ref/docs/changelog.txt:7028`; "Secret doors
+  are no more", 6742); all floor traps are visible, exploring has a small chance of a trap
+  *effect* with no tile (alarm, shaft, teleport), and monsters trigger traps only in your sight
+  (changelog 3700-3712).
+- **NetHack**: hidden doors and hidden corridors, found with the search command or the Searching
+  intrinsic, luck-adjusted (`src/detect.c:2016-2095`); a long trap list (`include/trap.h:59-93`)
+  and `#untrap`.
+- **Umoria**: classic search command and a slower "search mode", searching skill from race and
+  class (`src/player.cpp:665-720`, `src/player_move.cpp:470-472`); tunnelling into a secret door
+  finds it.
+- None has Souls-style illusory walls.
+
+Options: Brogue's passive search plus a strong fifth search (fits the Brogue-style generator);
+Angband's "found when adjacent" (no tedium); Crawl's "no secret doors, visible traps" (simplest,
+and corpse runs benefit from a trap map you can trust); teach each trap visible before hidden;
+Souls-style illusory walls as a rare secret revealed by attacking the wall, kept off the critical
+path; monsters use secret doors and avoid only traps you have seen; found secrets persist per level
+(maybe bonfires reveal nearby ones); trap rooms and "cleared room opens a secret door" as set-piece
+blueprints.
+
+---
+
 ## Implementation Notes
 
 **Dungeon Generation Order:**
@@ -1060,6 +1102,47 @@ For each unconnected room:
 
 ---
 
+## Level Types: Many Ways to Build a Level
+
+The accretion generator above makes one kind of level: rooms and halls carved from rock. The
+game needs many more, each its own generator (or a strong variant of one) behind a common
+interface, chosen per level from its depth and theme (`docs/biomes.md`):
+
+- [ ] **Dungeon**: today's accretion generator (rooms, halls, loops), with the planned shapes,
+      lakes and chasms
+- [ ] **Cave**: Brogue-style caverns from cellular automata, few or no built rooms
+- [ ] **Forest**: open ground, tree clusters for walls, clearings, paths and streams, on the
+      first levels
+- [ ] **Town**: streets, walls and buildings with doors (houses, a tavern, a temple), townsfolk
+      or a goblin town; the top-level town too
+- [ ] **Graveyard / crypt**: headstones in rows, mausoleums, barrows and burial passages
+- [ ] **Fortress / citadel**: a walled keep with gatehouse, towers, courtyard and throne room
+- [ ] **Maze / labyrinth**: the Minotaur's level
+- [ ] **Swamp**: mud, shallow water, reeds and islands
+- [ ] **Lake / sea cave**: mostly water, with islands and bridges (Charybdis, krakens)
+- [ ] **Hand-made levels**: whole levels drawn as templates, like NetHack's special levels
+      (`NetHack/dat/*.lua`) and Crawl's map files (`crawl/crawl-ref/source/dat/des/`)
+
+**The final level** (depth 50) is a hand-built set piece: the final boss's citadel, for now
+Morgoth's, ending in a throne room where he waits alone. No other unique can appear there (the
+data rules enforce this; see `crates/soulband-core/src/data/mod.rs`). If the final boss comes
+to depend on the player's choices (`docs/quests.md`), each boss needs its own final level:
+Lucifer's hall in hell, Gabriel's gate of heaven, and so on.
+
+What the reference games do for their last level:
+- **Angband**: Morgoth waits on a normally generated level 100; the quest only blocks the
+  stairs until he is dead (`angband/lib/gamedata/quest.txt:15-17`).
+- **Umoria**: same idea; the Balrog is placed on an ordinary deep level.
+- **NetHack**: hand-made special levels: the Sanctum, where the high priest of Moloch keeps the
+  Amulet (`NetHack/dat/sanctum.lua`), then the Astral Plane (`dat/astral.lua`).
+- **Crawl**: Zot:5 is a hand-made end hall with the Orb in its centre (`dat/des/branches/zot.des`).
+- **Brogue**: the Amulet level holds the Amulet in a special vault (the "amulet holder"
+  blueprints, `BrogueCE/src/variants/GlobalsBrogue.c:288`).
+
+Soulband follows NetHack and Crawl here: the end should feel like a place, not a random level.
+
+---
+
 ## Future Considerations (Post-MVP)
 
 - [ ] Multi-level vaults (span multiple dungeon levels)
@@ -1067,4 +1150,6 @@ For each unconnected room:
 - [ ] Destructible terrain (walls can be destroyed)
 - [ ] Secret rooms (hidden behind walls, require searching)
 - [ ] Themed levels (all-water level, all-lava level, ice caves, etc.)
+- [ ] Forest levels at the top of the dungeon, then caves, then built dungeon; themed areas such
+      as orc pits, graveyards and goblin warrens placed as set pieces (`docs/biomes.md`)
 - [ ] Dynamic terrain changes (flooding, cave-ins, earthquakes)

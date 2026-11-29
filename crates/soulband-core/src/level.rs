@@ -1,4 +1,4 @@
-use rand::rngs::StdRng;
+use crate::rng::GameRng;
 use rand::seq::IndexedRandom;
 
 use crate::levelgen::{self, GenerationReport};
@@ -299,8 +299,8 @@ impl Level {
     /// Existing tiles and rooms are replaced, so this can be called repeatedly to regenerate a
     /// level in place. The level's size is kept.
     ///
-    /// * `rng` (`&mut StdRng`) - Seeded random number generator; the same seed gives the same level
-    pub fn generate(&mut self, rng: &mut StdRng) -> GenerationReport {
+    /// * `rng` (`&mut GameRng`) - Seeded random number generator; the same seed gives the same level
+    pub fn generate(&mut self, rng: &mut GameRng) -> GenerationReport {
         levelgen::generate(self, rng)
     }
 
@@ -309,8 +309,8 @@ impl Level {
     /// Deterministic for a given RNG state: candidates are collected in row-major order and one
     /// is drawn with a single RNG call.
     ///
-    /// * `rng` (`&mut StdRng`) - Random number generator
-    pub fn random_floor_pos(&self, rng: &mut StdRng) -> Option<Pos> {
+    /// * `rng` (`&mut GameRng`) - Random number generator
+    pub fn random_floor_pos(&self, rng: &mut GameRng) -> Option<Pos> {
         let floors: Vec<Pos> = self
             .positions()
             .filter(|&pos| {
@@ -388,7 +388,7 @@ mod tests {
     #[test]
     fn test_generate() {
         let mut level: Level = Level::default_size();
-        let mut rng: StdRng = StdRng::seed_from_u64(DEFAULT_SEED);
+        let mut rng: GameRng = GameRng::seed_from_u64(DEFAULT_SEED);
         level.generate(&mut rng);
     }
 
@@ -604,7 +604,7 @@ mod tests {
     #[test]
     fn test_random_floor_pos_all_walls() {
         let level = Level::new(10, 5);
-        let mut rng = StdRng::seed_from_u64(DEFAULT_SEED);
+        let mut rng = GameRng::seed_from_u64(DEFAULT_SEED);
         assert_eq!(level.random_floor_pos(&mut rng), None);
     }
 
@@ -613,7 +613,7 @@ mod tests {
     fn test_random_floor_pos_skips_doors() {
         let level = Level::from_ascii(&["####", "#.+#", "####"]);
         for seed in 0..100 {
-            let mut rng = StdRng::seed_from_u64(seed);
+            let mut rng = GameRng::seed_from_u64(seed);
             assert_eq!(level.random_floor_pos(&mut rng), Some(Pos::new(1, 1)));
         }
     }
@@ -622,9 +622,9 @@ mod tests {
     #[test]
     fn test_random_floor_pos_deterministic() {
         let mut level = Level::default_size();
-        level.generate(&mut StdRng::seed_from_u64(DEFAULT_SEED));
-        let a = level.random_floor_pos(&mut StdRng::seed_from_u64(7));
-        let b = level.random_floor_pos(&mut StdRng::seed_from_u64(7));
+        level.generate(&mut GameRng::seed_from_u64(DEFAULT_SEED));
+        let a = level.random_floor_pos(&mut GameRng::seed_from_u64(7));
+        let b = level.random_floor_pos(&mut GameRng::seed_from_u64(7));
         assert!(a.is_some());
         assert_eq!(a, b);
         assert_eq!(level.get(a.unwrap()).unwrap().tile_type, TileType::Floor);

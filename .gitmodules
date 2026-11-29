@@ -10,3 +10,6 @@
 [submodule "coderef/crawl"]
 	path = coderef/crawl
 	url = git@github.com:crawl/crawl.git
+[submodule "coderef/NetHack"]
+	path = coderef/NetHack
+	url = git@github.com:NetHack/NetHack.git

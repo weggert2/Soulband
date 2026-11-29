@@ -1,0 +1,33 @@
+# Grendel (Beowulf): a hand-made unique and the first large monster (2x2 tiles). He uses no
+# weapons: he tears with his claws and teeth.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "grendelkin"
+name = "Grendel's kin"
+mythology = "norse"
+glyph = "P"
+color = "#6b7b5a"
+tile = 0
+body = "humanoid"
+size = "huge"
+uses_items = false
+intelligence = "human"
+alignment = -10
+tags = ["giant", "humanoid"]
+biomes = ["swamp"]
+footprint = [2, 2]
+
+[[unique]]
+id = "grendel"
+name = "Grendel"
+depth = [5, 9]
+hp = 60
+armour = 3
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+description = "A hulking, moss-grey brute twice the height of a man, the shadow-walker from the moors. No forged blade has ever bitten his hide."
