@@ -29,3 +29,41 @@ gear = [
     { slot = "offhand", one_of = ["buckler"], chance = 30 },
 ]
 description = "A clattering skeleton in the rags of a burial shroud, still gripping its grave goods."
+
+# Greek: the spartoi, warriors sprung from sown dragon's teeth.
+[[tier]]
+id = "spartoi"
+name = "spartoi"
+mythology = "greek"
+depth = [6, 12]
+frequency = 3
+hp = 35
+armour = 2
+color = "#d0c8b0"
+gear = [
+    { slot = "weapon", one_of = ["spear"], chance = 100 },
+    { slot = "offhand", one_of = ["short_sword"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 60 },
+]
+description = "A warrior sprung fully armed from a dragon's tooth sown in a field, long dead and still fighting. Cadmus and Jason both raised armies of them."
+
+# Japanese: the gashadokuro, a giant skeleton of the starved and the unburied.
+[[tier]]
+id = "gashadokuro"
+name = "gashadokuro"
+mythology = "asian"
+alignment = -10
+uses_items = false
+depth = [24, 30]
+frequency = 1
+hp = 110
+armour = 4
+size = "giant"
+footprint = [3, 3]
+color = "#f0f0e0"
+attacks = [
+    { part = "right_arm", verb = "crushes", damage = "2d8" },
+    { part = "left_arm", verb = "crushes", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "2d6" },
+]
+description = "A skeleton fifteen times the height of a man, made of the bones of all who starved in a famine or fell unburied in battle. You hear its teeth chattering before you see it."

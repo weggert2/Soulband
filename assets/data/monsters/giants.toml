@@ -161,11 +161,57 @@ attacks = [
 ]
 description = "A god of the old order, vast and golden, with the patience of mountains. It remembers the war with Olympus."
 
+# Greek: the cyclopes of the Odyssey. Polyphemus is one.
+[[tier]]
+id = "cyclops"
+name = "cyclops"
+mythology = "greek"
+depth = [18, 26]
+frequency = 2
+hp = 80
+armour = 2
+color = "#a09070"
+attacks = [{ part = "left_arm", verb = "grabs", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
+description = "A one-eyed giant of the Greek islands, a shepherd of sheep and an eater of sailors, with a single great eye in the middle of its brow."
+
+# Irish: the Fomorians, with one eye, one arm and one leg in the oldest tellings.
+[[tier]]
+id = "fomorian"
+name = "fomorian"
+mythology = "celtic"
+alignment = -8
+depth = [22, 30]
+frequency = 2
+hp = 90
+armour = 3
+color = "#607050"
+body = { arms = 1, legs = 1 }
+attacks = [{ part = "head", verb = "bites", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["giants_axe"], chance = 100 }]
+description = "One of the misshapen giants who ruled Ireland before the Tuatha De Danann, with one eye, one arm and one leg. It hops at you faster than it has any right to."
+
+# Genesis 6: the giants born of the sons of God and the daughters of men.
+[[tier]]
+id = "nephilim"
+name = "nephilim"
+mythology = "abrahamic"
+alignment = -4
+depth = [22, 30]
+frequency = 2
+hp = 90
+armour = 3
+color = "#d0c0a0"
+attacks = [{ part = "left_arm", verb = "smashes", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["giants_greatsword"], chance = 100 }]
+description = "The giants of Genesis, children of the sons of God and the daughters of men, the mighty men of old. Their pride is why the Flood came."
+
 # The Cyclops of the Odyssey, who snatched up Odysseus's men two at a time. Later: blinding his
 # one eye makes him grope for you, and he can be fooled by giving your name as Nobody.
 [[unique]]
 id = "polyphemus"
 name = "Polyphemus"
+tier = "cyclops"
 mythology = "greek"
 depth = [18, 22]
 hp = 200
@@ -220,3 +266,134 @@ gear = [
     { slot = "offhand", one_of = ["short_sword"], chance = 100 },
 ]
 description = "A champion twice the height of a man, in a helmet and a coat of bronze scales, with a spear shaft as thick as a loom beam. He calls for someone to come out and fight him."
+
+# English fairy tales: the giant of "Jack and the Beanstalk" and Jack the Giant Killer.
+[[unique]]
+id = "blunderbore"
+name = "Blunderbore, Jack's Giant"
+mythology = "fairy_tale"
+depth = [14, 17]
+hp = 130
+armour = 2
+color = "#906848"
+attacks = [{ part = "left_arm", verb = "grabs", damage = "1d6" }]
+gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
+description = "Fee-fi-fo-fum, I smell the blood of an Englishman! The giant of the Cornish tales, who grinds men's bones to make his bread."
+
+# American tall tales.
+[[unique]]
+id = "paul_bunyan"
+name = "Paul Bunyan"
+mythology = "american"
+alignment = 5
+tags = ["giant", "human", "hero"]
+biomes = ["forest"]
+depth = [20, 24]
+hp = 180
+armour = 2
+size = "giant"
+footprint = [3, 3]
+color = "#c04030"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["giants_axe"], chance = 100 }]
+description = "The giant lumberjack of the American North Woods, whose footprints filled with water to make the lakes of Minnesota. He clears a forest with a few swings of his axe."
+
+# Deuteronomy 3: the last of the Rephaim, with an iron bed nine cubits long.
+[[unique]]
+id = "og"
+name = "Og, King of Bashan"
+mythology = "jewish"
+alignment = -8
+depth = [26, 30]
+hp = 250
+armour = 5
+size = "giant"
+footprint = [3, 3]
+color = "#806050"
+attacks = [{ part = "left_arm", verb = "smashes", damage = "1d10" }]
+gear = [{ slot = "weapon", one_of = ["giants_morningstar"], chance = 100 }]
+description = "The last of the giants of Bashan, who rode out the Flood clinging to the roof of the ark. His iron bedstead was nine cubits long."
+
+# Norse: the stone-hearted jotunn Thor killed with Mjolnir.
+[[unique]]
+id = "hrungnir"
+name = "Hrungnir"
+mythology = "norse"
+alignment = -8
+tags = ["giant", "jotunn"]
+depth = [28, 31]
+hp = 255
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#808080"
+attacks = [{ part = "left_arm", verb = "pounds", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
+description = "The strongest of the jotnar, with a head and a heart of stone, who challenged Thor to a duel. Thor's hammer shattered his whetstone club, and a shard lodged in Thor's head."
+
+# Russian byliny: the pagan idol giant killed by Ilya Muromets.
+[[unique]]
+id = "idolishche"
+name = "Idolishche Poganoye"
+mythology = "slavic"
+alignment = -8
+depth = [28, 31]
+hp = 255
+armour = 4
+color = "#706040"
+attacks = [{ part = "left_arm", verb = "smashes", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["giants_axe"], chance = 100 }]
+description = "The pagan idol of the byliny, a glutton giant who seized Kiev and ate an ox at every meal. Ilya Muromets killed him with a pilgrim's hat."
+
+# Greek: the wrestler son of Gaia. Later: stronger while he touches the ground.
+[[unique]]
+id = "antaeus"
+name = "Antaeus"
+mythology = "greek"
+depth = [33, 36]
+hp = 300
+armour = 5
+size = "giant"
+footprint = [3, 3]
+color = "#a07050"
+attacks = [
+    { part = "right_arm", verb = "grapples", damage = "3d8" },
+    { part = "left_arm", verb = "grapples", damage = "3d8" },
+]
+description = "The giant son of Poseidon and Gaia who wrestled every traveller to death, his strength renewed whenever he touched the earth. Heracles beat him by holding him off the ground."
+
+# Greek: the lord of the Titans and his adamant sickle.
+[[unique]]
+id = "kronos"
+name = "Kronos, Lord of the Titans"
+mythology = "greek"
+intelligence = "genius"
+alignment = -12
+tags = ["titan", "giant"]
+depth = [45, 48]
+hp = 450
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#808060"
+attacks = [{ part = "left_arm", verb = "smashes", damage = "4d8" }]
+gear = [{ slot = "weapon", one_of = ["black_scythe"], chance = 100 }]
+description = "The lord of the Titans, who maimed his father with an adamant sickle and swallowed his own children so that none of them could overthrow him. Zeus did anyway."
+
+# Norse: the fire giant of Muspelheim. Later: at Ragnarok the level burns.
+[[unique]]
+id = "surtr"
+name = "Surtr"
+mythology = "norse"
+intelligence = "genius"
+alignment = -18
+tags = ["giant", "jotunn", "demon"]
+depth = [46, 49]
+hp = 460
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#e04010"
+attacks = [{ part = "left_arm", verb = "smashes", damage = "4d10" }]
+gear = [{ slot = "weapon", one_of = ["sword_of_flame"], chance = 100 }]
+description = "The lord of the fire giants of Muspelheim, waiting at the edge of the world with a sword brighter than the sun. At Ragnarok he will set the nine worlds alight."

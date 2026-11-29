@@ -1,0 +1,134 @@
+# The Nazgul (Tolkien), the nine Ringwraiths, with the names and stories Angband takes from
+# Iron Crown's Middle-earth books. All nine fight with Morgul blades and a deathly touch; their
+# own tricks (Uvatha's charge, Adunaphel's silence, the Witch-king's doom) come later.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "nazgul"
+name = "Nazgul"
+mythology = "tolkien"
+glyph = "W"
+color = "#202028"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "genius"
+alignment = -14
+tags = ["undead", "nazgul"]
+biomes = ["crypt", "dungeon"]
+
+[[unique]]
+id = "uvatha"
+name = "Uvatha the Horseman"
+depth = [38, 41]
+hp = 340
+speed = 13
+armour = 5
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the Nine, once a lord of the eastern horse-peoples, who never truly left the saddle. Of all the Ringwraiths he is the swiftest to ride down the fleeing."
+
+[[unique]]
+id = "adunaphel"
+name = "Adunaphel the Quiet"
+depth = [38, 41]
+hp = 340
+armour = 5
+color = "#302838"
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the Nine, once a noblewoman and sorceress of the Black Numenoreans, who took Sauron's ring to keep her beauty. Now she moves without a sound."
+
+[[unique]]
+id = "akhorahil"
+name = "Akhorahil the Blind"
+depth = [39, 42]
+hp = 350
+armour = 5
+color = "#282830"
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the Nine, once a sorcerer-king of the south who went blind and took the ring to see again. He sees nothing now, and hears everything."
+
+[[unique]]
+id = "ren"
+name = "Ren the Unclean"
+depth = [39, 42]
+hp = 350
+armour = 5
+color = "#383020"
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the Nine, once a sorcerer of the East who sought to master disease and was mastered by it instead. Rot and fever follow in his train."
+
+[[unique]]
+id = "dwar"
+name = "Dwar, Dog Lord of Waw"
+depth = [40, 43]
+hp = 360
+armour = 5
+color = "#302020"
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the Nine, once a lord of Waw in the far East who bred great war-hounds. His dogs still run with him in the dark."
+
+[[unique]]
+id = "hoarmurath"
+name = "Hoarmurath of Dir"
+depth = [41, 44]
+hp = 370
+armour = 5
+color = "#303848"
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the Nine, once a king of the northern Urd who sought the secrets of cold. Frost spreads from wherever he stands."
+
+[[unique]]
+id = "khamul"
+name = "Khamul, the Black Easterling"
+alignment = -15
+depth = [41, 44]
+hp = 370
+armour = 6
+color = "#201818"
+attacks = [{ part = "left_arm", verb = "touches", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The Black Easterling, second of the Nine and the one most bound to Sauron's will, once a king of the East. Of all the Ringwraiths he is the most aware of the Ring."
+
+[[unique]]
+id = "witch_king"
+name = "The Witch-King of Angmar"
+alignment = -16
+depth = [42, 45]
+hp = 380
+armour = 6
+color = "#100810"
+gear = [
+    { slot = "weapon", one_of = ["morgul_blade"], chance = 100 },
+    { slot = "offhand", one_of = ["iron_flail"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The Lord of the Nazgul, once king of Angmar, who broke the North and stabbed Frodo on Weathertop. It was foretold that no living man would bring him down."

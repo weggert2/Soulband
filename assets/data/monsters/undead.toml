@@ -142,3 +142,157 @@ attacks = [
     { part = "left_arm", verb = "touches", damage = "4d8" },
 ]
 description = "A skeletal wizard in rotting robes, its eye sockets lit by cold points of green light. It gave up its life for magic, and it has had centuries to practise."
+
+# Norse: the draugr, the dead who won't stay in their barrows. Later: they grow to giant size.
+[[tier]]
+id = "draugr"
+name = "draugr"
+mythology = "norse"
+alignment = -8
+glyph = "z"
+depth = [8, 16]
+frequency = 3
+hp = 45
+armour = 2
+color = "#405070"
+attacks = [{ part = "left_arm", verb = "claws", damage = "1d6" }]
+gear = [
+    { slot = "weapon", one_of = ["battle_axe", "hand_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+description = "A Norse dead man who will not stay in his barrow, swollen, blue-black and heavy as an ox. He guards his grave goods with the axe he was buried with."
+
+# Chinese: the jiangshi, a stiff hopping corpse.
+[[tier]]
+id = "jiangshi"
+name = "jiangshi"
+mythology = "asian"
+alignment = -6
+uses_items = false
+glyph = "z"
+depth = [8, 16]
+frequency = 3
+hp = 45
+speed = 9
+armour = 1
+color = "#7080a0"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+]
+description = "A stiff Chinese corpse in Qing court robes that hops after the living with its arms held out before it. It finds the living by their breath."
+
+# Egyptian: the mummy of a servant or a priest. The mummy lord is the rung above.
+[[tier]]
+id = "mummy"
+name = "mummy"
+mythology = "egyptian"
+alignment = -6
+uses_items = false
+glyph = "z"
+depth = [12, 20]
+frequency = 3
+hp = 55
+speed = 8
+armour = 3
+color = "#c0b080"
+attacks = [
+    { part = "right_arm", verb = "batters", damage = "1d10" },
+    { part = "left_arm", verb = "batters", damage = "1d10" },
+]
+description = "A wrapped and resin-blackened corpse from an Egyptian tomb, slow but very hard to stop. It wakes to strike down anyone who disturbs its master's rest."
+
+# Le Guin's Earthsea: a dead body worn by a shadow.
+[[tier]]
+id = "gebbeth"
+name = "gebbeth"
+mythology = "fantasy"
+uses_items = false
+depth = [24, 30]
+frequency = 2
+hp = 90
+armour = 3
+color = "#303038"
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "2d8" },
+    { part = "left_arm", verb = "strikes", damage = "2d8" },
+]
+description = "From Earthsea: a dead man's body with no one left inside it, worn by a shadow that wants a living one. It speaks with a voice that is not its own."
+
+# D&D: the death knight, a fallen paladin raised in his armour. Later: fire and a cursed blade.
+[[tier]]
+id = "death_knight"
+name = "death knight"
+mythology = "dnd"
+alignment = -14
+depth = [30, 40]
+frequency = 2
+hp = 115
+armour = 5
+color = "#402020"
+gear = [
+    { slot = "weapon", one_of = ["black_scythe"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "A fallen paladin raised in his armour to serve the dark he once fought, his soul bound to his corpse by his own curse. Hellfire burns behind his visor."
+
+# Washington Irving: the Headless Horseman. No head, so he has no eyes either. Later: he rides,
+# and can't cross the bridge.
+[[unique]]
+id = "headless_horseman"
+name = "The Headless Horseman"
+mythology = "american"
+depth = [21, 24]
+hp = 175
+speed = 12
+armour = 3
+color = "#302820"
+body = { heads = 0 }
+gear = [
+    { slot = "weapon", one_of = ["glaive"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "The ghost of a Hessian trooper whose head was carried off by a cannonball, riding the roads of Sleepy Hollow at night in search of it. A bridge, they say, is as far as he can follow."
+
+# D&D's Ravenloft.
+[[unique]]
+id = "strahd"
+name = "Strahd von Zarovich"
+tier = "vampire_lord"
+mythology = "dnd"
+intelligence = "genius"
+alignment = -14
+tags = ["undead", "vampire"]
+depth = [30, 33]
+hp = 270
+speed = 12
+armour = 4
+color = "#600020"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "2d8" },
+]
+description = "Count Strahd von Zarovich, the first vampire, who made a pact with death in Castle Ravenloft for the love of a woman he could not have. The mists of Barovia are his."
+
+# Bram Stoker's count. Later: his coffins of native earth.
+[[unique]]
+id = "dracula"
+name = "Dracula, Lord of Vampires"
+tier = "vampire_lord"
+mythology = "gothic"
+intelligence = "genius"
+alignment = -16
+tags = ["undead", "vampire"]
+depth = [36, 39]
+hp = 320
+speed = 12
+armour = 5
+color = "#800010"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "3d6" },
+    { part = "left_arm", verb = "claws", damage = "3d6" },
+    { part = "head", verb = "bites", damage = "3d8" },
+]
+description = "The undead Transylvanian count of Stoker's novel, who crossed the sea in a ship full of boxes of earth to feed on London. He must sleep in his native soil by day."

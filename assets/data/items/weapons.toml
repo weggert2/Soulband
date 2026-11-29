@@ -303,3 +303,39 @@ glyph = "|"
 color = "#b0b0b0"
 tile = 0
 damage = "1d8"
+
+# The Nazgul's swords: black, cold blades forged in Minas Morgul
+[[weapon]]
+id = "morgul_blade"
+name = "Morgul blade"
+glyph = "|"
+color = "#404058"
+tile = 0
+damage = "4d6"
+
+[[weapon]]
+id = "warhammer"
+name = "warhammer"
+glyph = "\\"
+color = "#909090"
+tile = 0
+damage = "3d6"
+
+# The thunder god's hammer, until Mjolnir is an artifact
+[[weapon]]
+id = "thunder_hammer"
+name = "thunder hammer"
+glyph = "\\"
+color = "#c0d0ff"
+tile = 0
+damage = "6d8"
+
+# The sea god's trident, too big for mortal hands
+[[weapon]]
+id = "great_trident"
+name = "great trident"
+glyph = "/"
+color = "#40a0c0"
+tile = 0
+damage = "5d8"
+two_handed = true

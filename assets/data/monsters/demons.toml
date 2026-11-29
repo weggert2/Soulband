@@ -144,11 +144,135 @@ attacks = [
 ]
 description = "A scaled red devil with vast wings and a crown of horns, who commands legions in the Nine Hells. Its bite carries a poison that stops wounds from closing."
 
+# D&D: manes, the souls of the wicked in the Abyss. Small, wingless and mindless.
+[[tier]]
+id = "manes"
+name = "manes"
+glyph = "u"
+alignment = -4
+intelligence = "brainless"
+uses_items = false
+depth = [2, 7]
+frequency = 4
+hp = 14
+size = "small"
+color = "#808070"
+body = "humanoid"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d4" },
+    { part = "left_arm", verb = "claws", damage = "1d4" },
+]
+description = "A small, grey, stunted demon made from an evil soul that has fallen into the Abyss. Manes shamble in mindless crowds, clawing at anything warm."
+
+# Persian: the divs of the Shahnameh, horned demon-giants.
+[[tier]]
+id = "div"
+name = "div"
+mythology = "persian"
+alignment = -8
+tags = ["demon", "giant"]
+depth = [18, 26]
+frequency = 2
+hp = 80
+armour = 3
+size = "huge"
+footprint = [2, 2]
+color = "#605040"
+body = { template = "humanoid", horns = 2 }
+attacks = [{ part = "horns", verb = "gores", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
+description = "One of the demon-giants of the Shahnameh, horned and hairy, that haunt the wastes of Mazandaran. Rostam spent his seven labours killing them."
+
+# Indian: the tiger-headed rakshasas, whose hands are turned backwards. Later: illusions.
+[[tier]]
+id = "rakshasa"
+name = "rakshasa"
+mythology = "asian"
+alignment = -10
+depth = [20, 30]
+frequency = 2
+hp = 85
+armour = 3
+size = "medium"
+color = "#c08030"
+body = "humanoid"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d6" },
+]
+gear = [{ slot = "weapon", one_of = ["scimitar"], chance = 100 }]
+description = "A tiger-headed demon of Indian myth whose hands are turned backwards at the wrist, dressed in the silks of a nobleman. It feasts on men and hides behind illusions."
+
+# Hindu and Buddhist: the asuras, six-armed rivals of the gods. A weapon in two hands, the
+# other four fight bare.
+[[tier]]
+id = "asura"
+name = "asura"
+mythology = "asian"
+alignment = -8
+depth = [24, 32]
+frequency = 2
+hp = 95
+armour = 3
+color = "#a04060"
+body = { template = "humanoid", arms = 6 }
+attacks = [
+    { part = "arm_3", verb = "strikes", damage = "1d6" },
+    { part = "arm_4", verb = "strikes", damage = "1d6" },
+    { part = "arm_5", verb = "strikes", damage = "1d6" },
+    { part = "arm_6", verb = "strikes", damage = "1d6" },
+]
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
+]
+description = "A six-armed demigod of the Hindu and Buddhist heavens, forever at war with the gods out of pride and envy. Each of its hands fights on its own."
+
+[[tier]]
+id = "fallen_angel"
+name = "fallen angel"
+mythology = "abrahamic"
+alignment = -12
+tags = ["demon", "angel"]
+depth = [26, 34]
+frequency = 2
+hp = 100
+armour = 4
+color = "#403040"
+attacks = [
+    { part = "wings", verb = "buffets", damage = "2d8" },
+    { part = "left_arm", verb = "strikes", damage = "1d10" },
+]
+gear = [{ slot = "weapon", one_of = ["greatsword"], chance = 100 }]
+description = "One of the angels who followed Lucifer in his rebellion and fell with him, still beautiful and still terrible. Its wings are scorched black, and it hates what it lost."
+
+# Tolkien: the Valaraukar, Maiar who followed Morgoth. Durin's Bane is one.
+[[tier]]
+id = "balrog"
+name = "balrog"
+mythology = "tolkien"
+alignment = -15
+tags = ["demon", "maia"]
+depth = [34, 42]
+frequency = 1
+hp = 125
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#e04010"
+attacks = [{ part = "wings", verb = "buffets", damage = "2d6" }]
+gear = [
+    { slot = "weapon", one_of = ["flame_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["fire_whip"], chance = 100 },
+]
+description = "A Balrog of Morgoth, a fallen Maia wrapped in shadow and flame, with a sword of fire in one hand and a many-thonged whip in the other. Even dragons fear them."
+
 # The Balrog of Moria (Tolkien), a fallen Maia: "its wings were spread from wall to wall", so they
 # strike too. Later: breaks the bridge under you.
 [[unique]]
 id = "durins_bane"
 name = "Durin's Bane, the Balrog of Moria"
+tier = "balrog"
 mythology = "tolkien"
 alignment = -18
 tags = ["demon", "maia"]
@@ -205,3 +329,271 @@ attacks = [
 ]
 gear = [{ slot = "weapon", one_of = ["ruby_rod"], chance = 100 }]
 description = "A tall, handsome devil in red, horned and calm, holding a rod topped with a great ruby. He would rather make a deal than fight."
+
+# New Jersey's Pine Barrens. A dragon-like body: hooves, bat wings and a forked tail.
+[[unique]]
+id = "jersey_devil"
+name = "The Jersey Devil"
+mythology = "cryptid"
+glyph = "u"
+intelligence = "animal"
+uses_items = false
+alignment = -6
+biomes = ["forest"]
+depth = [6, 9]
+hp = 60
+speed = 13
+size = "medium"
+color = "#503020"
+body = "dragon"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d8" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "The thirteenth child of Mother Leeds, born in the Pine Barrens with a horse's head, bat wings, hooves and a forked tail. It screams in the night and flies off over the treetops."
+
+# Shahnameh: the White Demon, killed by Rostam in his seventh labour.
+[[unique]]
+id = "div_e_sepid"
+name = "Div-e Sepid, the White Demon"
+tier = "div"
+mythology = "persian"
+alignment = -12
+tags = ["demon", "giant"]
+depth = [27, 30]
+hp = 250
+armour = 5
+size = "giant"
+footprint = [3, 3]
+color = "#f0f0f0"
+body = { template = "humanoid", horns = 2 }
+attacks = [{ part = "horns", verb = "gores", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["giants_morningstar"], chance = 100 }]
+description = "The White Demon of Mazandaran, chief of the divs, who blinded the Shah's whole army and held it captive. Rostam tore out his heart and cured the army with his blood."
+
+# Egyptian: the Devourer at the weighing of the heart. Later: hits harder the lower your
+# alignment.
+[[unique]]
+id = "ammit"
+name = "Ammit, Devourer of the Dead"
+mythology = "egyptian"
+intelligence = "animal"
+uses_items = false
+alignment = 0
+tags = ["demon", "monstrous"]
+depth = [28, 31]
+hp = 255
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#806040"
+body = "quadruped"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "2d8" },
+]
+description = "The Devourer of the Dead, with a crocodile's head, a lion's forequarters and a hippopotamus's hindquarters. She waits beside the scales of judgement for hearts heavier than a feather."
+
+# Maya: the death bat of Xibalba.
+[[unique]]
+id = "camazotz"
+name = "Camazotz, the Death Bat"
+mythology = "american"
+uses_items = false
+alignment = -10
+tags = ["bat", "demon"]
+depth = [28, 31]
+hp = 255
+speed = 12
+armour = 4
+color = "#302028"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+]
+description = "The death bat of the Maya underworld, Xibalba, a man with a bat's head and great leathery wings. He took the head of the Hero Twin Hunahpu with one swipe."
+
+# Shahnameh: the serpent-shouldered tyrant. His own head is the middle one; the snakes on his
+# shoulders are the right and left heads.
+[[unique]]
+id = "zahhak"
+name = "Zahhak, the Serpent King"
+mythology = "persian"
+alignment = -14
+tags = ["human", "demon", "snake"]
+depth = [32, 36]
+hp = 300
+armour = 4
+size = "medium"
+color = "#305030"
+body = { template = "humanoid", heads = 3 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "2d8" },
+    { part = "left_head", verb = "bites", damage = "2d8" },
+]
+gear = [{ slot = "weapon", one_of = ["rune_sword"], chance = 100 }]
+description = "The tyrant king of the Shahnameh, from whose shoulders two black serpents grew where Ahriman kissed them. The serpents must be fed on human brains."
+
+# D&D: the demon lord of gnolls, with his triple flail.
+[[unique]]
+id = "yeenoghu"
+name = "Yeenoghu, Lord of Gnolls"
+alignment = -16
+tags = ["demon", "canine"]
+depth = [35, 38]
+hp = 310
+armour = 5
+size = "huge"
+footprint = [2, 2]
+color = "#a08040"
+body = "humanoid"
+attacks = [
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "2d8" },
+]
+gear = [{ slot = "weapon", one_of = ["iron_flail"], chance = 100 }]
+description = "The Beast of Butchery, the demon lord of gnolls, a gaunt hyena-headed giant who carries a triple flail. Gnolls were born from the hyenas that ate his kills."
+
+# Ramayana: ten heads and twenty arms. A sword and a scimitar, and six more arms fight bare.
+[[unique]]
+id = "ravana"
+name = "Ravana"
+mythology = "asian"
+alignment = -14
+depth = [37, 40]
+hp = 330
+armour = 5
+size = "huge"
+footprint = [2, 2]
+color = "#603080"
+body = { template = "humanoid", heads = 10, arms = 20 }
+attacks = [
+    { part = "arm_3", verb = "strikes", damage = "1d6" },
+    { part = "arm_4", verb = "strikes", damage = "1d6" },
+    { part = "arm_5", verb = "strikes", damage = "1d6" },
+    { part = "arm_6", verb = "strikes", damage = "1d6" },
+    { part = "arm_7", verb = "strikes", damage = "1d6" },
+    { part = "arm_8", verb = "strikes", damage = "1d6" },
+]
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
+]
+description = "The ten-headed, twenty-armed king of the rakshasas of Lanka, who carried off Sita and defied Rama. Each time a head is cut off, they say, another grows in its place."
+
+# Slavic: the black god, the mountain of Fantasia's "Night on Bald Mountain".
+[[unique]]
+id = "chernobog"
+name = "Chernobog"
+mythology = "slavic"
+uses_items = false
+alignment = -14
+tags = ["god", "demon"]
+depth = [38, 41]
+hp = 340
+armour = 6
+size = "giant"
+footprint = [3, 3]
+color = "#101010"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "3d8" },
+    { part = "left_arm", verb = "claws", damage = "3d8" },
+    { part = "head", verb = "bites", damage = "2d8" },
+]
+description = "The black god of the Slavs, lord of darkness and ill fortune, a winged giant who wakes on a mountaintop on Walpurgis night. The dead rise and dance for him until dawn."
+
+# D&D: the Dark Prince of the Abyss. Later: charms and duels.
+[[unique]]
+id = "grazzt"
+name = "Graz'zt"
+alignment = -16
+depth = [40, 43]
+hp = 350
+speed = 12
+armour = 6
+color = "#202040"
+body = "humanoid"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["rune_sword"], chance = 100 },
+]
+description = "The Dark Prince of the Abyss, tall, beautiful and six-fingered, who rules the Triple Realm with charm and a wave-bladed sword. He would rather seduce you than kill you."
+
+# Zelda: Ganon in his boar-demon form.
+[[unique]]
+id = "ganon"
+name = "Ganon"
+mythology = "video_game"
+alignment = -16
+depth = [40, 44]
+hp = 360
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#304020"
+body = { template = "humanoid", horns = 2 }
+attacks = [{ part = "horns", verb = "gores", damage = "3d8" }]
+gear = [{ slot = "weapon", one_of = ["glaive"], chance = 100 }]
+description = "The King of Evil in his true shape, a great boar-headed demon with a trident, who returns in every age of Hyrule. Only the blade of evil's bane can finish him."
+
+# D&D: the Queen of Spiders, a drider-like goddess.
+[[unique]]
+id = "lolth"
+name = "Lolth, Queen of Spiders"
+uses_items = false
+alignment = -18
+tags = ["demon", "spider"]
+depth = [45, 48]
+hp = 390
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#200830"
+body = { template = "spider", arms = 2 }
+attacks = [
+    { part = "head", verb = "bites", damage = "4d10" },
+    { part = "legs", verb = "stabs", damage = "3d8" },
+]
+description = "The Queen of the Demonweb Pits and goddess of the drow, a vast black spider with the head and torso of a beautiful dark elf. She plays her worshippers against each other for sport."
+
+# Tolkien: the Lord of Balrogs, who killed Feanor and Fingon. His weapon is a black axe.
+[[unique]]
+id = "gothmog"
+name = "Gothmog, the High Captain of Balrogs"
+tier = "balrog"
+mythology = "tolkien"
+alignment = -18
+tags = ["demon", "maia"]
+depth = [46, 48]
+hp = 400
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#c02000"
+attacks = [{ part = "wings", verb = "buffets", damage = "3d8" }]
+gear = [
+    { slot = "weapon", one_of = ["giants_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["fire_whip"], chance = 100 },
+]
+description = "The Lord of Balrogs and High Captain of Angband, who slew Feanor and Fingon and fell with Ecthelion in the fountain of Gondolin. His axe and whip are black with old blood."
+
+# D&D: the Prince of Demons, two heads and tentacles for arms.
+[[unique]]
+id = "demogorgon"
+name = "Demogorgon, Prince of Demons"
+uses_items = false
+alignment = -20
+depth = [46, 49]
+hp = 400
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#506040"
+body = { template = "humanoid", heads = 2, arms = 0, tentacles = 2, tails = 1 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "3d8" },
+    { part = "left_head", verb = "bites", damage = "3d8" },
+    { part = "tentacles", verb = "lash", damage = "3d8" },
+]
+description = "The Prince of Demons, a giant with two baboon heads that hate each other, tentacles for arms and a forked tail. Each head plots the other's death while both plot yours."

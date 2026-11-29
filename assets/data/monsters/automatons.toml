@@ -83,6 +83,49 @@ attacks = [
 ]
 description = "A giant man of polished bronze, warm to the touch, forged in Hephaestus's workshop. A single vein runs from its neck to its ankle, sealed with a nail."
 
+# Egyptian: the ushabti, servant figures that do the dead's work in the afterlife.
+[[tier]]
+id = "ushabti"
+name = "ushabti"
+mythology = "egyptian"
+depth = [10, 16]
+frequency = 3
+hp = 50
+armour = 5
+color = "#40a0a0"
+attacks = [{ part = "left_arm", verb = "slams", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["club"], chance = 100 }]
+description = "A painted faience servant figure from an Egyptian tomb, made to do its owner's work in the afterlife. When the tomb is robbed, they all wake together."
+
+# Wonderland: the Queen of Hearts's card soldiers.
+[[tier]]
+id = "card_soldier"
+name = "playing-card soldier"
+mythology = "wonderland"
+alignment = 2
+tags = ["construct", "wonderland"]
+depth = [10, 18]
+frequency = 3
+hp = 40
+armour = 2
+color = "#e03030"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d6" }]
+gear = [{ slot = "weapon", one_of = ["trident"], chance = 100 }]
+description = "A flat soldier of the Queen of Hearts, a playing card with arms, legs and a spear, painting the white roses red before she sees. It lies face down whenever she goes by."
+
+# The First Emperor's terracotta army.
+[[tier]]
+id = "terracotta_warrior"
+name = "terracotta warrior"
+mythology = "asian"
+depth = [14, 22]
+frequency = 3
+hp = 65
+armour = 6
+color = "#b07050"
+gear = [{ slot = "weapon", one_of = ["glaive"], chance = 100 }]
+description = "A life-sized clay soldier from the tomb of the First Emperor of China, each with its own face. Eight thousand stand guard there, and they are not all statues."
+
 # The Mechanical Turk (Wolfgang von Kempelen, 1770): the chess-playing automaton that toured
 # Europe and beat Napoleon. In truth a chess master hid inside. It moved the pieces with its left
 # hand. Later: challenges you to a game.
@@ -154,3 +197,19 @@ attacks = [
     { part = "left_arm", verb = "slams", damage = "3d8" },
 ]
 description = "A bronze giant as tall as a tower, glowing hot, who has guarded the shores of Crete since the gods made him. Ichor runs in his one vein, stoppered by a single nail at his ankle."
+
+# L. Frank Baum: the Tin Woodman of Oz.
+[[unique]]
+id = "tin_woodman"
+name = "The Tin Woodman"
+mythology = "fantasy"
+intelligence = "human"
+alignment = 6
+tags = ["construct", "hero"]
+depth = [14, 18]
+hp = 135
+armour = 6
+color = "#c0c8d0"
+attacks = [{ part = "left_arm", verb = "slams", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["battle_axe"], chance = 100 }]
+description = "The man of tin from the land of Oz, who chopped himself to pieces with an enchanted axe until he was all metal. He is looking for a heart, and he rusts in the rain."

@@ -1,0 +1,98 @@
+# Ogres: big, stupid, hungry and strong (Angband's 'O'), and the oni, the horned ogre-demons of
+# Japan. Later: Angband's ogre shamans and mages, once spells are in.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "ogre"
+name = "Ogres"
+mythology = "common"
+glyph = "O"
+color = "#a08050"
+tile = 0
+body = "humanoid"
+size = "large"
+uses_items = true
+intelligence = "human"
+alignment = -6
+tags = ["giant", "humanoid"]
+biomes = ["cave", "forest"]
+
+# Angband depth 15. Later: they hunt in gangs.
+[[tier]]
+id = "black_ogre"
+name = "black ogre"
+depth = [6, 11]
+frequency = 4
+hp = 35
+armour = 1
+color = "#403028"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d6" }]
+gear = [{ slot = "weapon", one_of = ["club"], chance = 100 }]
+description = "A big, dark-skinned ogre with a club and an empty stomach, stupid, strong and always hungry. Black ogres hunt in gangs."
+
+# Angband depth 26.
+[[tier]]
+id = "cave_ogre"
+name = "cave ogre"
+alignment = -7
+biomes = ["cave"]
+depth = [11, 16]
+frequency = 3
+hp = 50
+armour = 2
+color = "#808070"
+gear = [
+    { slot = "weapon", one_of = ["greatclub"], chance = 100 },
+    { slot = "body", one_of = ["troll_plate"], chance = 30 },
+]
+description = "A hulking grey ogre of the deep caves, as tall as a door and twice as wide, that swings a club made from a whole tree root."
+
+# Japanese: the oni, with horns, a tiger-skin loincloth and an iron club.
+[[tier]]
+id = "oni"
+name = "oni"
+mythology = "asian"
+alignment = -8
+tags = ["demon", "giant"]
+depth = [14, 22]
+frequency = 3
+hp = 65
+armour = 2
+color = "#c03030"
+body = { template = "humanoid", horns = 2 }
+attacks = [{ part = "horns", verb = "gores", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["great_maul"], chance = 100 }]
+description = "A horned red ogre-demon of Japanese tales in a tiger-skin loincloth, swinging a studded iron club. Thrown beans drive oni out of the house at Setsubun."
+
+# Angband depth 32: the ogre chieftain.
+[[unique]]
+id = "lokkak"
+name = "Lokkak, the Ogre Chieftain"
+tier = "cave_ogre"
+depth = [16, 19]
+hp = 140
+armour = 3
+color = "#a06040"
+gear = [
+    { slot = "weapon", one_of = ["greatclub"], chance = 100 },
+    { slot = "body", one_of = ["troll_plate"], chance = 100 },
+]
+description = "The ogre chieftain of the Angband tales, bigger and cleverer than the ogres he bullies into following him. His swings knock men flat."
+
+# Japanese: the drunken oni king of Mount Oe, killed by Minamoto no Raiko.
+[[unique]]
+id = "shuten_doji"
+name = "Shuten-doji, King of the Oni"
+tier = "oni"
+mythology = "asian"
+alignment = -10
+tags = ["demon", "giant"]
+depth = [26, 29]
+hp = 240
+armour = 4
+color = "#e03020"
+body = { template = "humanoid", horns = 2 }
+attacks = [{ part = "horns", verb = "gores", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["great_maul"], chance = 100 }]
+description = "The drunken king of the oni of Mount Oe, who carried off the daughters of Kyoto to his mountain. Raiko's men fed him poisoned sake and took his head while he slept."

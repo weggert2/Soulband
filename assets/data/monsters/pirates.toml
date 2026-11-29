@@ -1,0 +1,98 @@
+# Pirates of history and legend. Cutlasses and boarding axes; Captain Hook's hook is a natural
+# attack on an arm that can't hold, like Azog's blade. Later: pistols, and the sea.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "pirate"
+name = "Pirates"
+mythology = "pirate"
+glyph = "p"
+color = "#806040"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -6
+tags = ["human", "humanoid"]
+biomes = ["dungeon", "cave"]
+
+[[tier]]
+id = "pirate"
+name = "pirate"
+alignment = -4
+depth = [10, 18]
+frequency = 3
+hp = 45
+gear = [
+    { slot = "weapon", one_of = ["cutlass"], chance = 100 },
+    { slot = "offhand", one_of = ["hand_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 30 },
+]
+description = "A sea-robber with a cutlass in one hand and a boarding axe in the other, a long way from the sea. Where there is one, there is a ship's worth."
+
+[[unique]]
+id = "captain_kidd"
+name = "Captain Kidd"
+tier = "pirate"
+mythology = "history"
+depth = [10, 13]
+hp = 85
+armour = 1
+color = "#604020"
+gear = [
+    { slot = "weapon", one_of = ["cutlass"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "The Scottish privateer who turned pirate, or so the court said before they hanged him twice. Men still dig for the treasure he buried."
+
+[[unique]]
+id = "blackbeard"
+name = "Blackbeard"
+tier = "pirate"
+mythology = "history"
+alignment = -10
+depth = [14, 17]
+hp = 125
+armour = 1
+color = "#202020"
+gear = [
+    { slot = "weapon", one_of = ["cutlass"], chance = 100 },
+    { slot = "offhand", one_of = ["cutlass"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "Edward Teach, the most feared pirate of the Caribbean, who went into battle with lit fuses smouldering in his huge black beard. Few crews fought him; most gave up at the sight."
+
+# Treasure Island. One leg; his crutch is a club in his other hand.
+[[unique]]
+id = "long_john_silver"
+name = "Long John Silver"
+tier = "pirate"
+mythology = "english"
+depth = [15, 18]
+hp = 135
+color = "#806030"
+body = { legs = 1 }
+gear = [
+    { slot = "weapon", one_of = ["cutlass"], chance = 100 },
+    { slot = "offhand", one_of = ["club"], chance = 100 },
+]
+description = "The one-legged sea-cook of Treasure Island, cheerful, clever and utterly treacherous, who gets about on a crutch faster than men on two legs. His parrot screams for pieces of eight."
+
+# Peter Pan cut off his right hand; the hook replaces it.
+[[unique]]
+id = "captain_hook"
+name = "Captain Hook"
+tier = "pirate"
+mythology = "fantasy"
+alignment = -8
+depth = [16, 19]
+hp = 140
+armour = 1
+color = "#a02040"
+parts.right_arm.can_hold = false
+attacks = [{ part = "right_arm", verb = "hooks", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["longsword"], chance = 100 }]
+description = "The captain of the Jolly Roger, an elegant swordsman with an iron claw in place of the right hand Peter Pan cut off. He fears only one thing: the tick of a clock."

@@ -1,0 +1,51 @@
+# Ents (Tolkien), the shepherds of the trees: a humanoid body of wood, huge, slow and terribly
+# strong (Angband's trees and ents are 'l'). Enemies for now, like all heroes (docs/quests.md).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "ent"
+name = "Ents"
+mythology = "tolkien"
+glyph = "l"
+color = "#506030"
+tile = 0
+body = "humanoid"
+size = "huge"
+uses_items = false
+intelligence = "human"
+alignment = 5
+tags = ["plant", "giant"]
+biomes = ["forest"]
+footprint = [2, 2]
+
+[[tier]]
+id = "ent"
+name = "ent"
+depth = [26, 34]
+frequency = 1
+hp = 120
+speed = 8
+armour = 6
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "3d8" },
+    { part = "left_arm", verb = "smashes", damage = "3d8" },
+]
+description = "A shepherd of the trees, tall as an oak, with bark for skin and twigs for hair, slow to anger and terrible once roused. Ents tear stone apart like bread."
+
+[[unique]]
+id = "treebeard"
+name = "Treebeard"
+tier = "ent"
+alignment = 8
+tags = ["plant", "giant", "hero"]
+depth = [22, 26]
+hp = 220
+speed = 8
+armour = 6
+color = "#607040"
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "2d10" },
+    { part = "left_arm", verb = "smashes", damage = "2d10" },
+]
+description = "Fangorn, the oldest of the ents still walking Middle-earth, who does nothing hastily. When he is roused at last, even the walls of Isengard break."

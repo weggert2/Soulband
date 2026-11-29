@@ -1,0 +1,303 @@
+# Gods and godlike warriors who fight hand to hand: Norse, Greek, Egyptian, Indian, Yoruba and a
+# warlike Maia, plus the valkyries. Each sets its own mythology and alignment. Enemies for now,
+# since monsters don't yet care about the player's alignment (docs/quests.md). Gods whose power
+# is magic, prophecy or trickery (Loki, Zeus, Hermes, Isis) wait for spells; the great weapons
+# (Mjolnir, Gungnir) are stand-ins until artifacts.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "god"
+name = "Gods"
+mythology = "norse"
+glyph = "A"
+color = "#f0e0a0"
+tile = 0
+body = "humanoid"
+size = "large"
+uses_items = true
+intelligence = "genius"
+alignment = 0
+tags = ["god"]
+biomes = ["dungeon"]
+
+# Norse: Odin's choosers of the slain. Later: they take the souls of the dead.
+[[tier]]
+id = "valkyrie"
+name = "valkyrie"
+intelligence = "human"
+alignment = 6
+tags = ["holy", "aesir"]
+depth = [26, 34]
+frequency = 1
+hp = 100
+armour = 4
+size = "medium"
+color = "#e0e0f0"
+body = "winged_humanoid"
+attacks = [{ part = "wings", verb = "buffets", damage = "2d6" }]
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of Odin's shieldmaidens, who rides over the battlefield choosing who will die and carrying the bravest to Valhalla. She has chosen you."
+
+[[unique]]
+id = "brynhild"
+name = "Brynhild the Valkyrie"
+tier = "valkyrie"
+intelligence = "human"
+alignment = 5
+tags = ["holy", "aesir", "hero"]
+depth = [24, 28]
+hp = 230
+armour = 4
+size = "medium"
+color = "#f0d0a0"
+body = "winged_humanoid"
+attacks = [{ part = "wings", verb = "buffets", damage = "2d6" }]
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The valkyrie who defied Odin and was put to sleep inside a ring of fire until Sigurd rode through it. Betrayed, she had him killed and died on his pyre."
+
+[[unique]]
+id = "sobek"
+name = "Sobek"
+mythology = "egyptian"
+tags = ["god", "animal"]
+depth = [31, 34]
+hp = 280
+armour = 6
+color = "#406040"
+attacks = [{ part = "head", verb = "bites", damage = "4d8" }]
+gear = [{ slot = "weapon", one_of = ["battle_axe"], chance = 100 }]
+description = "The crocodile-headed god of the Nile, lord of its waters and the strength of pharaohs. His temple at Kom Ombo kept sacred crocodiles, and he keeps his own."
+
+[[unique]]
+id = "hephaestus"
+name = "Hephaestus, the Smith"
+mythology = "greek"
+alignment = 4
+tags = ["god", "olympian"]
+depth = [34, 37]
+hp = 300
+armour = 6
+color = "#a06030"
+gear = [
+    { slot = "weapon", one_of = ["great_maul"], chance = 100 },
+    { slot = "offhand", one_of = ["warhammer"], chance = 100 },
+]
+description = "The lame smith of Olympus, thrown from heaven by his mother and later by Zeus, who forged the gods' weapons in his volcano. His hammers have shaped mountains."
+
+[[unique]]
+id = "sekhmet"
+name = "Sekhmet"
+mythology = "egyptian"
+uses_items = false
+alignment = 2
+tags = ["god", "feline"]
+depth = [35, 38]
+hp = 310
+armour = 5
+color = "#e04020"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+]
+description = "The lion-headed goddess of war and plague, sent by Ra to punish mankind, whose rage could not be stopped. The gods tricked her with beer dyed red like blood, and she slept."
+
+[[unique]]
+id = "shango"
+name = "Shango"
+mythology = "african"
+alignment = 6
+tags = ["god", "hero"]
+depth = [36, 40]
+hp = 330
+armour = 5
+color = "#e03020"
+gear = [
+    { slot = "weapon", one_of = ["giants_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["battle_axe"], chance = 100 },
+]
+description = "The Yoruba orisha of thunder and lightning, once the fourth king of Oyo, who carries a double-headed axe. Thunder is the sound of his anger."
+
+# Tolkien's early writings: Makar, the warlike Maia.
+[[unique]]
+id = "makar"
+name = "Makar, the Warrior"
+mythology = "tolkien"
+alignment = 8
+tags = ["maia", "holy"]
+depth = [37, 40]
+hp = 330
+armour = 6
+color = "#c0a080"
+gear = [
+    { slot = "weapon", one_of = ["giants_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["battle_axe"], chance = 100 },
+]
+description = "A warlike Maia of the early tales of Middle-earth, who loved battle for its own sake and whose halls rang with weapons. He fights for the Valar, whether you are their enemy or not."
+
+# Fenrir bit off his right hand, so it can't hold.
+[[unique]]
+id = "tyr"
+name = "Tyr"
+alignment = 10
+tags = ["god", "aesir", "hero"]
+depth = [38, 42]
+hp = 350
+armour = 6
+color = "#c0c0d0"
+parts.right_arm.can_hold = false
+attacks = [{ part = "right_arm", verb = "bashes", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["heavenly_spear"], chance = 100 }]
+description = "The one-handed god of war and justice, who put his right hand in Fenrir's mouth as a pledge so the gods could bind the wolf. He fights with the other one."
+
+[[unique]]
+id = "ares"
+name = "Ares, God of War"
+mythology = "greek"
+alignment = -10
+tags = ["god", "olympian"]
+depth = [38, 41]
+hp = 340
+armour = 6
+color = "#c02020"
+gear = [
+    { slot = "weapon", one_of = ["glaive"], chance = 100 },
+    { slot = "offhand", one_of = ["rune_sword"], chance = 100 },
+]
+description = "The Greek god of war at its most brutal, bloodthirsty and quarrelsome, hated even by his own father. Fear and Terror, his sons, drive his chariot."
+
+[[unique]]
+id = "horus"
+name = "Horus"
+mythology = "egyptian"
+alignment = 10
+tags = ["god", "bird", "hero"]
+depth = [40, 44]
+hp = 360
+armour = 6
+color = "#e0c040"
+body = "winged_humanoid"
+attacks = [{ part = "wings", verb = "buffets", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["heavenly_spear"], chance = 100 }]
+description = "The falcon-headed sky god, son of Osiris, who fought his uncle Set for eighty years for the throne of Egypt. Set tore out his eye, and Thoth healed it."
+
+[[unique]]
+id = "athena"
+name = "Athena, Lady of Wisdom"
+mythology = "greek"
+alignment = 10
+tags = ["god", "olympian"]
+depth = [41, 44]
+hp = 360
+armour = 10
+color = "#c0c0a0"
+attacks = [{ part = "left_arm", verb = "strikes", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["heavenly_spear"], chance = 100 }]
+description = "The grey-eyed goddess of wisdom and war, born fully armed from the head of Zeus, who carries the aegis with Medusa's head upon it. She fights only when she must, and then she wins."
+
+[[unique]]
+id = "set"
+name = "Set, Lord of the Red Desert"
+mythology = "egyptian"
+alignment = -14
+tags = ["god", "monstrous"]
+depth = [41, 44]
+hp = 360
+armour = 6
+color = "#a03010"
+attacks = [{ part = "left_arm", verb = "strikes", damage = "3d8" }]
+gear = [{ slot = "weapon", one_of = ["glaive"], chance = 100 }]
+description = "The red god of the desert, storms and foreigners, with the head of a beast no one can name. He murdered his brother Osiris and scattered the pieces across Egypt."
+
+[[unique]]
+id = "heimdall"
+name = "Heimdall"
+alignment = 10
+tags = ["god", "aesir", "hero"]
+depth = [42, 46]
+hp = 380
+armour = 6
+color = "#f0f0f0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["rune_sword"], chance = 100 },
+]
+description = "The watchman of the gods at the rainbow bridge, who needs less sleep than a bird and can hear the grass grow. At Ragnarok he will blow the Gjallarhorn."
+
+[[unique]]
+id = "poseidon"
+name = "Poseidon, Lord of the Sea"
+mythology = "greek"
+tags = ["god", "olympian"]
+depth = [43, 46]
+hp = 375
+armour = 7
+size = "huge"
+footprint = [2, 2]
+color = "#2060a0"
+attacks = [{ part = "left_arm", verb = "smashes", damage = "3d8" }]
+gear = [{ slot = "weapon", one_of = ["great_trident"], chance = 100 }]
+description = "The Lord of the Sea and the Earthshaker, who strikes the ground with his trident to raise earthquakes and storms. Odysseus blinded his son and paid for it for ten years."
+
+# Hindu: the ten-armed warrior goddess. Two weapons, and eight more arms fight bare.
+[[unique]]
+id = "durga"
+name = "Durga"
+mythology = "asian"
+alignment = 12
+tags = ["god", "hero"]
+depth = [44, 48]
+hp = 390
+armour = 7
+color = "#e06020"
+body = { template = "humanoid", arms = 10 }
+attacks = [
+    { part = "arm_3", verb = "strikes", damage = "1d3" },
+    { part = "arm_4", verb = "strikes", damage = "1d3" },
+    { part = "arm_5", verb = "strikes", damage = "1d3" },
+    { part = "arm_6", verb = "strikes", damage = "1d3" },
+    { part = "arm_7", verb = "strikes", damage = "1d3" },
+    { part = "arm_8", verb = "strikes", damage = "1d3" },
+    { part = "arm_9", verb = "strikes", damage = "1d3" },
+    { part = "arm_10", verb = "strikes", damage = "1d3" },
+]
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["trident"], chance = 100 },
+]
+description = "The ten-armed warrior goddess, made from the fury of all the gods to destroy the buffalo demon whom no man or god could kill. She rides a lion and carries a weapon in every hand."
+
+[[unique]]
+id = "thor"
+name = "Thor"
+alignment = 8
+tags = ["god", "aesir", "hero"]
+depth = [44, 48]
+hp = 440
+armour = 7
+color = "#c04020"
+attacks = [{ part = "left_arm", verb = "punches", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["thunder_hammer"], chance = 100 }]
+description = "The red-bearded thunder god, protector of gods and men, who kills giants with his hammer Mjolnir. At Ragnarok he will kill the World Serpent and die of its venom."
+
+[[unique]]
+id = "odin"
+name = "Odin the Allfather"
+alignment = 6
+tags = ["god", "aesir"]
+depth = [46, 49]
+hp = 450
+armour = 7
+color = "#606080"
+attacks = [{ part = "left_arm", verb = "strikes", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["heavenly_spear"], chance = 100 }]
+description = "The Allfather, one-eyed and grey-bearded, who hung nine nights on the World Tree to win the runes. His two ravens fly over the world each day and tell him all they see."

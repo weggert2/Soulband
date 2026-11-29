@@ -1,0 +1,214 @@
+# Knights: the Round Table (Arthurian), the soldier saints, and knights of later fiction
+# (Dragonlance's Sturm, Dark Souls's Artorias). Plate, shield and sword; great knights carry a
+# rune-etched sword until Excalibur and its kin are artifacts. Enemies for now, like all heroes
+# (docs/quests.md).
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "knight"
+name = "Knights"
+mythology = "arthurian"
+glyph = "p"
+color = "#c0c8d0"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 8
+tags = ["human", "humanoid", "hero"]
+biomes = ["dungeon", "forest"]
+
+[[unique]]
+id = "black_knight"
+name = "The Black Knight"
+alignment = -4
+tags = ["human", "humanoid"]
+depth = [8, 11]
+hp = 75
+armour = 2
+color = "#303038"
+gear = [
+    { slot = "weapon", one_of = ["iron_flail"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "A knight in black armour who keeps a ford and fights anyone who tries to cross it. He has never told anyone why, and few have lived to ask twice."
+
+# In the Welsh tales Bedwyr has one hand, so his left arm can't hold.
+[[unique]]
+id = "bedivere"
+name = "Sir Bedivere"
+depth = [12, 16]
+hp = 120
+armour = 2
+color = "#a0a8b0"
+parts.left_arm.can_hold = false
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "Arthur's loyal marshal, who fights one-handed better than most knights fight with two. He was the last to stand by the king, and the one who returned Excalibur to the lake."
+
+[[unique]]
+id = "percival"
+name = "Sir Percival"
+alignment = 10
+depth = [16, 20]
+hp = 150
+armour = 2
+color = "#c0c040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The Welsh boy raised in the forest who knew nothing of knights until he met one, and then became one of the best of them. He is one of the three who found the Grail."
+
+[[unique]]
+id = "joan_of_arc"
+name = "Joan of Arc"
+mythology = "history"
+alignment = 10
+depth = [18, 22]
+hp = 160
+armour = 2
+color = "#e0e0f0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The farm girl from Domremy who heard the voices of saints, put on armour and broke the siege of Orleans. They burned her at nineteen; the Church later made her a saint."
+
+[[unique]]
+id = "sturm_brightblade"
+name = "Sturm Brightblade"
+mythology = "dnd"
+alignment = 10
+depth = [20, 24]
+hp = 180
+armour = 2
+color = "#c0c0e0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "A Knight of Solamnia from the Dragonlance tales, who lives by the Measure even when no one else does. He has never fled from a fight and never will."
+
+[[unique]]
+id = "gawain"
+name = "Sir Gawain"
+depth = [22, 26]
+hp = 215
+armour = 2
+color = "#40a040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "Arthur's nephew, who took up the Green Knight's challenge and kept his word to the end. His strength waxes toward noon and wanes after it."
+
+# The lance is a glaive for now; there are no mounts.
+[[unique]]
+id = "saint_george"
+name = "Saint George"
+mythology = "abrahamic"
+alignment = 12
+depth = [24, 28]
+hp = 230
+armour = 2
+color = "#f0f0f0"
+gear = [
+    { slot = "weapon", one_of = ["glaive"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "The soldier saint who rode out against a dragon that was eating the princess of Silene, and killed it with his lance. His red cross is painted on every shield in England."
+
+[[unique]]
+id = "lancelot"
+name = "Sir Lancelot"
+depth = [28, 32]
+hp = 265
+speed = 12
+armour = 3
+color = "#d0d0e0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The greatest knight of the Round Table and its undoing, the queen's champion and the queen's lover. Almost no blade has ever got past his guard."
+
+[[unique]]
+id = "galahad"
+name = "Sir Galahad"
+alignment = 14
+depth = [30, 34]
+hp = 280
+armour = 3
+color = "#ffffff"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The purest knight of the Round Table, Lancelot's son, who sat in the Siege Perilous and lived. He alone was found worthy to achieve the Holy Grail."
+
+[[unique]]
+id = "king_arthur"
+name = "King Arthur"
+alignment = 12
+depth = [34, 38]
+hp = 310
+armour = 4
+color = "#f0d060"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "The once and future king, who drew the sword from the stone and gathered the best knights in the world to his Round Table. He carries Excalibur, the gift of the Lady of the Lake."
+
+# Dark Souls: the Abysswalker fights with his left arm hanging broken, so it can't hold.
+[[unique]]
+id = "artorias"
+name = "Artorias the Abysswalker"
+mythology = "video_game"
+alignment = -4
+tags = ["human", "humanoid", "cursed"]
+depth = [34, 38]
+hp = 310
+speed = 13
+armour = 4
+color = "#304060"
+parts.left_arm.can_hold = false
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The Abysswalker, a knight of Gwyn consumed by the Abyss he went to fight. His left arm hangs broken at his side, and he fights on with the sword in his right."
+
+[[unique]]
+id = "mordred"
+name = "Mordred"
+alignment = -12
+tags = ["human", "humanoid"]
+depth = [36, 40]
+hp = 330
+armour = 4
+color = "#502030"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "Arthur's son and nephew, who seized his throne while he was away and broke the Round Table forever. At Camlann they killed each other."

@@ -1,5 +1,7 @@
-# Dragons (D&D): three colours at four ages so far. Four legs, wings and a tail; breath comes with
-# the monster spells spec.
+# Dragons (D&D): white, green and red at all six ages, the wyvern and the lindworm, and the named
+# dragons of myth and fiction. Four legs, wings and a tail unless a tier says otherwise (the
+# wyvern has two legs, the lindworm none and no wings, Glaurung and the cold-drakes no wings);
+# breath comes with the monster spells spec.
 #
 # Depths follow the dragon ladder in docs/roster.md ("Family ladders"), not D&D's challenge
 # ratings: six ages, wyrmling 6-12, young 12-20, adult 20-30, mature 28-38, ancient 36-46 and
@@ -7,15 +9,16 @@
 # 24, which would be depth 48) would leave no room for mature dragons and great wyrms; the ladder
 # squeezes it instead. Inside each age the colours go in D&D's order, weakest first: white at the
 # start of the age, green one or two levels in, red two to four (black and blue fit between). So
-# one colour's ages hardly overlap: young red 16-21, adult red 24-30, ancient red 40-46, great red
-# wyrm 46-50, leaving mature red around 32-38 for later.
+# one colour's ages hardly overlap: red wyrmling 8-12, young red 16-21, adult red 24-30, mature red
+# 32-38, ancient red 40-46, great red wyrm 46-50.
 #
 # The great wyrms are D&D's oldest age, named the way Angband names its top dragons. Angband's
 # own great wyrms (of law, chaos and balance, and the great hell wyrm) are defined by their
 # breath, so they wait for breath attacks.
 #
-# They grow with age: 1x1 and large when young, 2x2 and huge as adults, 3x3 and giant when
-# ancient and as great wyrms (the ladder's mature age is 2x2 too).
+# They grow with age: 1x1 and medium as wyrmlings, 1x1 and large when young, 2x2 and huge as
+# adults and mature dragons, 3x3 and giant when ancient and as great wyrms. The named dragons are
+# uniques at their own depths, from Fafnir (22-25) to Tiamat (47-49).
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -219,3 +222,470 @@ attacks = [
     { part = "tail", verb = "lashes", damage = "3d12" },
 ]
 description = "The greatest and proudest of the red dragons, vast enough to darken a cavern. Its scales glow like coals, and it remembers every thief who ever touched its gold."
+
+# Wyrmlings: the youngest age, 1x1 and medium.
+[[tier]]
+id = "white_wyrmling"
+name = "white wyrmling"
+color = "#e8f0ff"
+depth = [6, 10]
+frequency = 2
+hp = 28
+armour = 3
+size = "medium"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d8" },
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+]
+description = "A newly hatched white dragon the size of a large dog, already vicious and always hungry. Frost forms on its scales when it is angry."
+
+[[tier]]
+id = "green_wyrmling"
+name = "green wyrmling"
+color = "#40a040"
+depth = [7, 11]
+frequency = 2
+hp = 32
+armour = 3
+size = "medium"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d10" },
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+]
+description = "A young green dragon not long out of the egg, sly even now. It hisses lies in a voice too small for them."
+
+[[tier]]
+id = "red_wyrmling"
+name = "red wyrmling"
+color = "#e04030"
+depth = [8, 12]
+frequency = 2
+hp = 36
+armour = 4
+size = "medium"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+]
+description = "A red dragon hatchling, all temper and teeth, that already sleeps on whatever coins it can find. Its scales are warm to the touch."
+
+# Mature: between adult and ancient, 2x2 and huge.
+[[tier]]
+id = "mature_white_dragon"
+name = "mature white dragon"
+glyph = "D"
+color = "#e8f0ff"
+depth = [28, 34]
+frequency = 2
+hp = 120
+armour = 7
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A white dragon in its prime, long enough to fill a corridor, with a hoard of frozen trophies. It hunts by night across the ice."
+
+[[tier]]
+id = "mature_green_dragon"
+name = "mature green dragon"
+glyph = "D"
+color = "#40a040"
+depth = [30, 36]
+frequency = 2
+hp = 130
+armour = 7
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "head", verb = "bites", damage = "3d10" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A green dragon in its prime, wrapped in a reek of chlorine and old leaves. It keeps a court of lesser creatures who are too frightened to leave."
+
+[[tier]]
+id = "mature_red_dragon"
+name = "mature red dragon"
+glyph = "D"
+color = "#e04030"
+depth = [32, 38]
+frequency = 2
+hp = 140
+armour = 8
+size = "huge"
+footprint = [2, 2]
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A red dragon in its prime, proud, cunning and vast, that knows every coin of its hoard by sight. The heat comes off it in waves."
+
+[[tier]]
+id = "ancient_white_dragon"
+name = "ancient white dragon"
+glyph = "D"
+color = "#d8e8ff"
+depth = [36, 42]
+frequency = 2
+hp = 165
+armour = 8
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "4d10" },
+    { part = "forelegs", verb = "claws", damage = "3d6" },
+    { part = "tail", verb = "lashes", damage = "2d8" },
+]
+description = "A white dragon so old that the ice of its lair has grown around it like a second skin. It remembers the last time the glaciers moved."
+
+# A two-legged dragon with a stinging tail. Later: poison.
+[[tier]]
+id = "wyvern"
+name = "wyvern"
+color = "#608040"
+depth = [9, 14]
+frequency = 2
+hp = 40
+armour = 3
+size = "large"
+body = { forelegs = 0, legs = 2 }
+attacks = [
+    { part = "head", verb = "bites", damage = "1d8" },
+    { part = "tail", verb = "stings", damage = "1d8" },
+]
+description = "A lean grey-green dragon with two legs and leathery wings, and a barbed sting at the end of its tail. It strikes from above and keeps moving."
+
+# Norse and Germanic: a wingless serpent with two forelegs.
+[[tier]]
+id = "lindworm"
+name = "lindworm"
+color = "#706030"
+depth = [14, 22]
+frequency = 2
+hp = 65
+armour = 4
+size = "large"
+mythology = "norse"
+body = "serpent"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "coils", verb = "crushes", damage = "2d6" },
+]
+description = "A wingless serpent-dragon of the north with two clawed forelegs and a body like a ship's cable. The old tales say it must be cut in two to be killed."
+
+# Volsunga saga: the dwarf who became a dragon. Wingless.
+[[unique]]
+id = "fafnir"
+name = "Fafnir"
+mythology = "norse"
+alignment = -10
+intelligence = "genius"
+glyph = "D"
+depth = [22, 25]
+hp = 210
+armour = 7
+size = "huge"
+footprint = [2, 2]
+color = "#806030"
+body = { wings = 0 }
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "1d8" },
+]
+description = "A dwarf who killed his father for a cursed hoard and became a dragon to keep it. Sigurd killed him from a pit dug in his path."
+
+# Beowulf: the barrow dragon.
+[[unique]]
+id = "beowulfs_dragon"
+name = "Beowulf's Dragon"
+mythology = "norse"
+alignment = -10
+intelligence = "genius"
+glyph = "D"
+depth = [24, 27]
+hp = 220
+armour = 7
+size = "giant"
+footprint = [3, 3]
+color = "#c06020"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d10" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "1d8" },
+]
+description = "The fire-dragon of the barrow that woke when a thief took a cup from its hoard, and burned the land of the Geats. It killed the old king Beowulf."
+
+# Tolkien: the cold-drake of the Grey Mountains (Angband depth 53). Wingless.
+[[unique]]
+id = "scatha"
+name = "Scatha the Worm"
+mythology = "tolkien"
+alignment = -10
+intelligence = "genius"
+glyph = "D"
+depth = [25, 28]
+hp = 230
+armour = 8
+size = "huge"
+footprint = [2, 2]
+color = "#a0b0c0"
+body = { wings = 0 }
+attacks = [
+    { part = "head", verb = "bites", damage = "3d10" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A great cold-drake of the Grey Mountains, wingless and armoured, slain by Fram son of Frumgar of the Eotheod. The dwarves claimed his hoard, and blood followed."
+
+# Angband's fire drake (depth 52).
+[[unique]]
+id = "itangast"
+name = "Itangast the Fire Drake"
+mythology = "tolkien"
+alignment = -10
+intelligence = "genius"
+glyph = "D"
+depth = [25, 28]
+hp = 230
+armour = 7
+size = "huge"
+footprint = [2, 2]
+color = "#e05020"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d10" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A fire-drake of the north that sleeps on a bed of gold and wakes in a temper. Its scales glow red where it has lain on the coins."
+
+# Russian byliny: three heads, three bites. Later: fire.
+[[unique]]
+id = "zmey_gorynych"
+name = "Zmey Gorynych"
+mythology = "slavic"
+alignment = -10
+intelligence = "genius"
+glyph = "D"
+depth = [27, 30]
+hp = 250
+armour = 7
+size = "huge"
+footprint = [2, 2]
+color = "#406040"
+body = { heads = 3 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "2d8" },
+    { part = "left_head", verb = "bites", damage = "2d8" },
+    { part = "middle_head", verb = "bites", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "1d6" },
+]
+description = "The three-headed dragon of the Russian tales, which carries off princesses to its mountain caves. Dobrynya Nikitich fought it for three days and nights."
+
+# The Hobbit (Angband depth 62). Later: the missing scale is a weak spot.
+[[unique]]
+id = "smaug"
+name = "Smaug the Golden"
+mythology = "tolkien"
+alignment = -12
+intelligence = "genius"
+glyph = "D"
+depth = [30, 33]
+hp = 270
+armour = 9
+size = "giant"
+footprint = [3, 3]
+color = "#e0a030"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "3d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "Smaug the Magnificent, Chiefest and Greatest of Calamities, who drove the dwarves from Erebor and slept on their gold for two hundred years. One scale on his breast is missing."
+
+# Lewis Carroll. Later: a vorpal blade beheads it in one stroke.
+[[unique]]
+id = "jabberwock"
+name = "The Jabberwock"
+mythology = "wonderland"
+alignment = -10
+tags = ["dragon", "wonderland"]
+intelligence = "genius"
+glyph = "D"
+depth = [31, 34]
+hp = 270
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#604080"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "3d8" },
+]
+description = "The jaws that bite, the claws that catch: Carroll's Jabberwock, with eyes of flame, whiffling through the tulgey wood. Only a vorpal blade has ever killed one."
+
+# Tolkien (Angband depth 75). Wingless. Later: his gaze makes you forget.
+[[unique]]
+id = "glaurung"
+name = "Glaurung, Father of the Dragons"
+mythology = "tolkien"
+alignment = -16
+intelligence = "genius"
+glyph = "D"
+depth = [36, 40]
+hp = 330
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#c0a020"
+body = { wings = 0 }
+attacks = [
+    { part = "head", verb = "bites", damage = "5d8" },
+    { part = "forelegs", verb = "claws", damage = "3d8" },
+    { part = "tail", verb = "lashes", damage = "3d6" },
+]
+description = "The first of the fire-drakes of Morgoth, wingless and vast, who brought Nargothrond to ruin and laid his spell on Turin and Nienor. Turin stabbed him from below."
+
+# Kojiki: eight heads and eight tails on a serpent's body.
+[[unique]]
+id = "yamata_no_orochi"
+name = "Yamata no Orochi"
+mythology = "asian"
+alignment = -12
+tags = ["dragon", "snake"]
+intelligence = "genius"
+glyph = "D"
+depth = [36, 39]
+hp = 330
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#802020"
+body = { heads = 8, tails = 8, forelegs = 0, hind_legs = 0, wings = 0, coils = 1 }
+attacks = [
+    { part = "head_1", verb = "bites", damage = "1d10" },
+    { part = "head_2", verb = "bites", damage = "1d10" },
+    { part = "head_3", verb = "bites", damage = "1d10" },
+    { part = "head_4", verb = "bites", damage = "1d10" },
+    { part = "head_5", verb = "bites", damage = "1d10" },
+    { part = "head_6", verb = "bites", damage = "1d10" },
+    { part = "head_7", verb = "bites", damage = "1d10" },
+    { part = "head_8", verb = "bites", damage = "1d10" },
+]
+description = "The eight-headed, eight-tailed serpent of Izumo, as long as eight valleys, which ate a daughter of the village every year. Susanoo got it drunk on eight vats of sake."
+
+# Norse: the root-gnawer. Later: collapses the floor.
+[[unique]]
+id = "nidhogg"
+name = "Nidhogg"
+mythology = "norse"
+alignment = -14
+intelligence = "genius"
+glyph = "D"
+depth = [39, 42]
+hp = 360
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#403020"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "forelegs", verb = "claws", damage = "3d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "The dragon that gnaws at the roots of Yggdrasil from below and sucks the blood of the dead in Nastrond. After Ragnarok it flies up out of the dark."
+
+# Tolkien (Angband depth 85): the greatest of the winged dragons.
+[[unique]]
+id = "ancalagon"
+name = "Ancalagon the Black"
+mythology = "tolkien"
+alignment = -16
+intelligence = "genius"
+glyph = "D"
+depth = [41, 44]
+hp = 400
+armour = 12
+size = "giant"
+footprint = [4, 4]
+color = "#181818"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "forelegs", verb = "claws", damage = "4d6" },
+    { part = "tail", verb = "lashes", damage = "3d6" },
+]
+description = "The mightiest of the winged dragons of Morgoth, whose fall broke the towers of Thangorodrim. Earendil slew him in the sky above the War of Wrath."
+
+# D&D: the lawful dragon god. Hostile for now, like all heroes; later he may fight Tiamat for you.
+[[unique]]
+id = "bahamut"
+name = "Bahamut, the Platinum Dragon"
+mythology = "dnd"
+alignment = 18
+tags = ["dragon", "holy"]
+intelligence = "genius"
+glyph = "D"
+depth = [44, 47]
+hp = 420
+armour = 12
+size = "giant"
+footprint = [4, 4]
+color = "#e0e8f0"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "forelegs", verb = "claws", damage = "4d8" },
+]
+description = "The king of the good dragons, platinum-scaled, who walks the world disguised as an old man with seven canaries. He is Tiamat's eternal enemy."
+
+# Avesta: three heads and six eyes. Later: wounds spill snakes and scorpions.
+[[unique]]
+id = "azhi_dahaka"
+name = "Azhi Dahaka"
+mythology = "persian"
+alignment = -18
+tags = ["dragon", "demon"]
+intelligence = "genius"
+glyph = "D"
+depth = [44, 47]
+hp = 430
+armour = 12
+size = "giant"
+footprint = [4, 4]
+color = "#504060"
+body = { heads = 3 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "3d10" },
+    { part = "left_head", verb = "bites", damage = "3d10" },
+    { part = "middle_head", verb = "bites", damage = "3d10" },
+]
+description = "The three-headed, six-eyed dragon of Zoroastrian lore, made by Ahriman to destroy the world. Wound him, they say, and snakes and scorpions pour out of the wound."
+
+# D&D: five heads, one per colour. Later: five breaths.
+[[unique]]
+id = "tiamat"
+name = "Tiamat, Queen of Dragons"
+mythology = "dnd"
+alignment = -20
+tags = ["dragon", "demon"]
+intelligence = "genius"
+glyph = "D"
+depth = [47, 49]
+hp = 470
+armour = 12
+size = "giant"
+footprint = [4, 4]
+color = "#a040a0"
+body = { heads = 5 }
+attacks = [
+    { part = "head_1", verb = "bites", damage = "2d10" },
+    { part = "head_2", verb = "bites", damage = "2d10" },
+    { part = "head_3", verb = "bites", damage = "2d10" },
+    { part = "head_4", verb = "bites", damage = "2d10" },
+    { part = "head_5", verb = "bites", damage = "2d10" },
+    { part = "tail", verb = "stings", damage = "1d8" },
+]
+description = "The five-headed queen of evil dragons, a head for each colour: white, black, green, blue and red. Her heads quarrel among themselves until she turns them all on you."

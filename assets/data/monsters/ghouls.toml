@@ -29,3 +29,25 @@ attacks = [
     { part = "head", verb = "bites", damage = "1d6" },
 ]
 description = "A hunched, grave-pale thing with long nails and a hungry grin. It smells of turned earth and old meat."
+
+# Algonquian: the wendigo, a starving giant of the winter woods. Later: it grows each time it
+# feeds.
+[[tier]]
+id = "wendigo"
+name = "wendigo"
+mythology = "american"
+alignment = -12
+tags = ["undead", "monstrous"]
+biomes = ["forest"]
+depth = [18, 26]
+frequency = 2
+hp = 80
+speed = 12
+size = "large"
+color = "#b0b0a8"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d6" },
+    { part = "left_arm", verb = "claws", damage = "2d6" },
+    { part = "head", verb = "bites", damage = "2d6" },
+]
+description = "A gaunt giant of the winter forests, ash-grey and starved to the bone, once a person who ate human flesh to survive. Each meal leaves it hungrier and taller."

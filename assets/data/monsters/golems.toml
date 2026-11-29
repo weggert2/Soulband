@@ -78,3 +78,92 @@ attacks = [
     { part = "left_arm", verb = "slams", damage = "3d10" },
 ]
 description = "A towering knight of black iron with no one inside. Green poison smoke leaks from the joints of its armour."
+
+# Angband's mithril golem (depth 30).
+[[tier]]
+id = "mithril_golem"
+name = "mithril golem"
+mythology = "common"
+depth = [13, 18]
+frequency = 2
+hp = 55
+armour = 10
+color = "#d0e0f0"
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "1d12" },
+    { part = "left_arm", verb = "slams", damage = "1d12" },
+]
+description = "A statue of gleaming mithril given motion, light on its feet and almost impossible to dent. It is worth a fortune, if anyone could ever break it up."
+
+# Angband's colossus (depth 36), after the Colossus of Rhodes.
+[[tier]]
+id = "colossus"
+name = "colossus"
+mythology = "greek"
+depth = [16, 21]
+frequency = 2
+hp = 75
+speed = 8
+armour = 8
+size = "giant"
+footprint = [3, 3]
+color = "#b08840"
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "2d8" },
+    { part = "left_arm", verb = "slams", damage = "2d8" },
+]
+description = "A bronze statue as tall as a temple, like the one that bestrode the harbour of Rhodes, walking at last. Each step shakes dust from the ceiling."
+
+# Assyrian: the lamassu, winged bull-guardians with men's heads.
+[[tier]]
+id = "lamassu"
+name = "lamassu"
+mythology = "mesopotamian"
+alignment = 8
+tags = ["construct", "holy"]
+depth = [22, 30]
+frequency = 2
+hp = 90
+armour = 7
+size = "huge"
+footprint = [2, 2]
+color = "#c0b8a0"
+body = "dragon"
+attacks = [
+    { part = "forelegs", verb = "tramples", damage = "3d8" },
+    { part = "wings", verb = "buffets", damage = "2d8" },
+]
+description = "A winged bull with a bearded man's head, carved in stone to guard the gates of Assyrian palaces, now awake. It lets no one through the door it keeps."
+
+# Prague: Rabbi Loew's golem. Later: erase the first letter on its brow and it falls.
+[[unique]]
+id = "golem_of_prague"
+name = "The Golem of Prague"
+mythology = "jewish"
+depth = [18, 22]
+hp = 160
+armour = 6
+color = "#906040"
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "2d8" },
+    { part = "left_arm", verb = "slams", damage = "2d8" },
+]
+description = "The clay giant Rabbi Loew shaped from the mud of the Vltava to guard the Jews of Prague, with emet, truth, written on its brow. Erase one letter and it reads met: dead."
+
+# Mary Shelley.
+[[unique]]
+id = "frankensteins_creature"
+name = "Frankenstein's Creature"
+mythology = "gothic"
+intelligence = "human"
+tags = ["construct", "humanoid"]
+depth = [18, 21]
+hp = 155
+speed = 11
+armour = 2
+color = "#708060"
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "2d8" },
+    { part = "left_arm", verb = "strikes", damage = "2d8" },
+]
+description = "The creature Victor Frankenstein stitched together from the dead and brought to life, then abandoned in horror. He is eloquent, lonely and very strong, and he hates his maker."

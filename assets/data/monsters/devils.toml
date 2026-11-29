@@ -1,0 +1,159 @@
+# Devils (D&D): the lawful fiends of the Nine Hells, on their ladder from the mindless lemure to
+# the ice devil (the pit fiend, the top rung, is with the demons). Most have a barbed tail; the
+# bone and horned devils fly. Later: Angband's devil spells.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "devil"
+name = "Devils"
+mythology = "dnd"
+glyph = "U"
+color = "#a03020"
+tile = 0
+body = { template = "humanoid", tails = 1 }
+size = "medium"
+uses_items = true
+intelligence = "genius"
+alignment = -12
+tags = ["demon", "devil"]
+biomes = ["dungeon", "cave"]
+
+# A lump of molten flesh with a torso: no legs, a mass instead.
+[[tier]]
+id = "lemure"
+name = "lemure"
+glyph = "u"
+alignment = -6
+intelligence = "brainless"
+uses_items = false
+depth = [6, 12]
+frequency = 3
+hp = 35
+speed = 8
+color = "#a06050"
+body = { legs = 0, tails = 0, mass = 1 }
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d6" },
+    { part = "left_arm", verb = "claws", damage = "1d6" },
+]
+description = "The lowest of the devils, a shapeless lump of molten flesh with a vaguely human torso, mindless and endlessly re-forming. Hell is full of them."
+
+[[tier]]
+id = "bearded_devil"
+name = "bearded devil"
+depth = [16, 22]
+frequency = 2
+hp = 65
+armour = 3
+attacks = [{ part = "head", verb = "stings", damage = "1d8" }]
+gear = [{ slot = "weapon", one_of = ["glaive"], chance = 100 }]
+description = "A devil of the first hell with a beard of writhing, barbed tendrils and a saw-toothed glaive, a shock trooper of the Nine Hells. Its beard stings as it closes."
+
+[[tier]]
+id = "barbed_devil"
+name = "barbed devil"
+uses_items = false
+depth = [20, 26]
+frequency = 2
+hp = 80
+armour = 4
+color = "#b04030"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "1d8" },
+]
+description = "A tall devil covered all over in sharp spines, a sentry of the Nine Hells that guards treasure and prisoners. It hugs the unwary close."
+
+[[tier]]
+id = "bone_devil"
+name = "bone devil"
+uses_items = false
+depth = [24, 30]
+frequency = 2
+hp = 90
+armour = 4
+size = "large"
+color = "#d0c8b0"
+body = { wings = 2 }
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "stings", damage = "2d8" },
+]
+description = "A gaunt, skeletal devil with dry skin stretched over its bones and a scorpion's tail, the taskmaster of hell's lesser servants. It enjoys its work."
+
+# Large, so Titan's Grip: the fork in one hand, a claw free.
+[[tier]]
+id = "horned_devil"
+name = "horned devil"
+depth = [28, 34]
+frequency = 2
+hp = 100
+armour = 5
+size = "large"
+color = "#802018"
+body = { wings = 2, horns = 2 }
+attacks = [
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "2d8" },
+]
+gear = [{ slot = "weapon", one_of = ["glaive"], chance = 100 }]
+description = "A winged devil with great horns and a barbed tail, wielding a heavy fork, an enforcer of the Nine Hells. It strikes from the air and never stops smiling."
+
+[[tier]]
+id = "ice_devil"
+name = "ice devil"
+depth = [32, 38]
+frequency = 2
+hp = 115
+armour = 6
+size = "large"
+color = "#a0c0e0"
+attacks = [
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "3d6" },
+]
+gear = [{ slot = "weapon", one_of = ["glaive"], chance = 100 }]
+description = "A towering, insect-like devil of Stygia, pale blue and freezing to the touch, with a long spiked tail. Only pit fiends rank above it in the Nine Hells."
+
+# D&D: the pit fiend who rules Avernus.
+[[unique]]
+id = "bel"
+name = "Bel, Lord of Avernus"
+alignment = -14
+depth = [30, 33]
+hp = 270
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#c02010"
+body = { wings = 2 }
+attacks = [
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "2d8" },
+]
+gear = [{ slot = "weapon", one_of = ["sword_of_flame"], chance = 100 }]
+description = "The pit fiend who rules Avernus, the first of the Nine Hells, and commands its armies in the Blood War. He took his throne from Zariel and fears she will take it back."
+
+# Dante's monster of fraud, by way of D&D: a man's face on a winged serpent with paws.
+[[unique]]
+id = "geryon"
+name = "Geryon"
+mythology = "dante"
+uses_items = false
+alignment = -14
+depth = [36, 39]
+hp = 320
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#806040"
+body = { template = "naga", wings = 2, tails = 1 }
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "stings", damage = "4d8" },
+]
+description = "The monster of fraud from Dante's Inferno, with an honest man's face, a serpent's body, hairy paws and a scorpion's sting. He carried Dante and Virgil down to the eighth circle."

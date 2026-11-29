@@ -31,3 +31,19 @@ attacks = [
     { part = "head", verb = "bites", damage = "1d6" },
 ]
 description = "A hulking, moss-grey brute twice the height of a man, the shadow-walker from the moors. No forged blade has ever bitten his hide."
+
+# Beowulf: Grendel's mother, killed with a giants' sword from her own hoard.
+[[unique]]
+id = "grendels_mother"
+name = "Grendel's Mother"
+alignment = -10
+depth = [9, 12]
+hp = 95
+armour = 4
+color = "#4a5a4a"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+description = "Grendel's mother, a monstrous water-hag of the mere, who came to Heorot to avenge her son. Only an ancient giants' sword from her own hoard could cut her hide."

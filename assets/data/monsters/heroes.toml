@@ -1,0 +1,387 @@
+# Heroes of legend from many lands: Greek, Norse, Celtic, Persian, Russian, Chinese, African and
+# American. Each sets its own mythology. They are enemies for now, since monsters don't yet care
+# about the player's alignment; later they are a friend to good characters and prey for evil
+# ones (docs/quests.md). Their tricks (Achilles's heel, Cu Chulainn's frenzy, Samson's hair)
+# come later; each already fights the way the stories tell. Great heroes carry a rune-etched
+# sword until their own swords are artifacts.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "hero"
+name = "Heroes of legend"
+mythology = "greek"
+glyph = "p"
+color = "#e0c080"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 6
+tags = ["human", "humanoid", "hero"]
+biomes = ["dungeon", "forest"]
+
+# Grimm: the huntsman who spared Snow White and freed Red Riding Hood.
+[[unique]]
+id = "the_huntsman"
+name = "The Huntsman"
+mythology = "fairy_tale"
+alignment = 4
+depth = [6, 10]
+hp = 65
+color = "#608040"
+gear = [
+    { slot = "weapon", one_of = ["hand_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "The huntsman of the Grimms' tales, who spared Snow White and cut the wolf open to free Little Red Riding Hood. He knows the woods, and the beasts in them know him."
+
+[[unique]]
+id = "davy_crockett"
+name = "Davy Crockett"
+mythology = "american"
+alignment = 4
+depth = [8, 12]
+hp = 80
+color = "#a08060"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "King of the Wild Frontier, a backwoodsman so tough he once grinned a bear out of a tree. He carries a hatchet and a hunting knife and fears nothing on four legs."
+
+# Beowulf killed Grendel with his bare hands, so he fights with them.
+[[unique]]
+id = "beowulf"
+name = "Beowulf"
+mythology = "norse"
+alignment = 8
+depth = [10, 14]
+hp = 105
+armour = 2
+color = "#d0b060"
+attacks = [
+    { part = "right_arm", verb = "grapples", damage = "2d6" },
+    { part = "left_arm", verb = "grapples", damage = "2d6" },
+]
+gear = [{ slot = "body", one_of = ["chain_mail"], chance = 100 }]
+description = "The Geatish hero who tore off Grendel's arm with his bare hands and dived into the mere to kill his mother. He has the strength of thirty men in his grip."
+
+[[unique]]
+id = "sinbad"
+name = "Sinbad the Sailor"
+mythology = "arabian"
+alignment = 4
+depth = [12, 16]
+hp = 120
+color = "#4080c0"
+gear = [
+    { slot = "weapon", one_of = ["cutlass"], chance = 100 },
+    { slot = "offhand", one_of = ["cutlass"], chance = 100 },
+]
+description = "The sailor of Baghdad who survived seven voyages, rocs, giants and the Old Man of the Sea. He has lost every ship he ever sailed in and never lost his life."
+
+[[unique]]
+id = "atalanta"
+name = "Atalanta"
+alignment = 4
+depth = [12, 16]
+hp = 100
+speed = 16
+color = "#c0a060"
+gear = [
+    { slot = "weapon", one_of = ["spear"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+]
+description = "The huntress of Arcadia who drew first blood on the Calydonian Boar and outran every man who courted her. Only golden apples ever slowed her down."
+
+[[unique]]
+id = "hua_mulan"
+name = "Hua Mulan"
+mythology = "asian"
+alignment = 7
+depth = [12, 16]
+hp = 120
+armour = 2
+color = "#c04040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The girl who took her old father's place in the army and fought for twelve years without her comrades knowing. She came home a general, and asked only for a fast horse."
+
+[[unique]]
+id = "john_henry"
+name = "John Henry"
+mythology = "american"
+depth = [12, 16]
+hp = 120
+color = "#604030"
+gear = [{ slot = "weapon", one_of = ["great_maul"], chance = 100 }]
+description = "The steel-driving man who raced a steam drill through a mountain with his twenty-pound hammer, and won, and died with the hammer in his hand."
+
+# Judges 13-16. Later: his strength goes when his hair is cut.
+[[unique]]
+id = "samson"
+name = "Samson"
+mythology = "abrahamic"
+depth = [14, 18]
+hp = 135
+color = "#a08050"
+attacks = [{ part = "left_arm", verb = "punches", damage = "2d6" }]
+gear = [{ slot = "weapon", one_of = ["club"], chance = 100 }]
+description = "The judge of Israel whose strength lies in his uncut hair, who tore a lion apart barehanded and killed a thousand Philistines with a jawbone. He fights with whatever lies to hand."
+
+[[unique]]
+id = "theseus"
+name = "Theseus"
+depth = [18, 22]
+hp = 160
+armour = 2
+color = "#c0a080"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "The hero of Athens who killed the Minotaur in the heart of the labyrinth and found his way out by Ariadne's thread. The bandits on the road to Athens learned to fear him."
+
+# Kalevala: the cursed son. His sword spoke to him before he fell on it.
+[[unique]]
+id = "kullervo"
+name = "Kullervo"
+mythology = "finnish"
+alignment = -6
+tags = ["human", "humanoid", "cursed"]
+depth = [18, 22]
+hp = 160
+color = "#303030"
+gear = [{ slot = "weapon", one_of = ["greatsword"], chance = 100 }]
+description = "The cursed son of the Kalevala, sold into slavery as a child, whose every deed turns to ruin. He fights in a black rage, and only his sword pities him."
+
+[[unique]]
+id = "sigurd"
+name = "Sigurd the Volsung"
+mythology = "norse"
+alignment = 4
+depth = [20, 24]
+hp = 180
+armour = 3
+color = "#e0c040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The Volsung who reforged his father's sword Gram, split an anvil with it and killed the dragon Fafnir. He bathed in the dragon's blood and understands the speech of birds."
+
+[[unique]]
+id = "hippolyta"
+name = "Hippolyta"
+alignment = 2
+tags = ["human", "humanoid"]
+depth = [20, 24]
+hp = 175
+armour = 2
+color = "#c08040"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["battle_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "The queen of the Amazons, who wears the war-belt her father Ares gave her. She fights with a double axe in either hand."
+
+[[unique]]
+id = "ilya_muromets"
+name = "Ilya Muromets"
+mythology = "slavic"
+alignment = 8
+depth = [20, 24]
+hp = 180
+armour = 3
+color = "#a0a0a0"
+gear = [
+    { slot = "weapon", one_of = ["greatclub"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The greatest of the bogatyrs of Kiev, who sat crippled on his stove for thirty-three years and then rose unstoppable. He fights with a club no other man can lift."
+
+[[unique]]
+id = "conan"
+name = "Conan the Cimmerian"
+mythology = "fantasy"
+alignment = 2
+depth = [20, 24]
+hp = 180
+speed = 12
+color = "#806040"
+gear = [
+    { slot = "weapon", one_of = ["longsword"], chance = 100 },
+    { slot = "offhand", one_of = ["battle_axe"], chance = 100 },
+]
+description = "Conan of Cimmeria, thief, reaver and slayer, who will tread the jewelled thrones of the earth under his sandalled feet. He trusts in steel and nothing else."
+
+# Iliad. Later: only his heel can be wounded.
+[[unique]]
+id = "achilles"
+name = "Achilles"
+alignment = 4
+tags = ["human", "holy"]
+depth = [23, 26]
+hp = 220
+speed = 12
+armour = 10
+color = "#e0c060"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The greatest of the Greeks at Troy, dipped by his mother in the river Styx so that weapons barely mark him, save at the heel by which she held him."
+
+[[unique]]
+id = "cu_chulainn"
+name = "Cu Chulainn"
+mythology = "celtic"
+alignment = 4
+tags = ["human", "holy"]
+depth = [24, 27]
+hp = 220
+speed = 12
+armour = 2
+color = "#c03030"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["spear"], chance = 100 },
+]
+description = "The Hound of Ulster, who held the ford alone against the armies of Connacht. In battle frenzy his body twists into something no longer quite human."
+
+[[unique]]
+id = "enkidu"
+name = "Enkidu"
+mythology = "mesopotamian"
+uses_items = false
+alignment = 4
+tags = ["human", "animal", "hero"]
+depth = [24, 28]
+hp = 230
+color = "#806040"
+attacks = [
+    { part = "right_arm", verb = "pummels", damage = "2d8" },
+    { part = "left_arm", verb = "pummels", damage = "2d8" },
+]
+description = "The wild man the gods made to be Gilgamesh's equal, raised among the gazelles. Gilgamesh made him his brother, and together they killed Humbaba and the Bull of Heaven."
+
+[[unique]]
+id = "sundiata"
+name = "Sundiata Keita"
+mythology = "african"
+alignment = 8
+depth = [24, 28]
+hp = 230
+armour = 3
+color = "#c0a040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The Lion King of Mali, who could not walk until he was seven and then pulled up a baobab tree. He broke the sorcerer-king Sumanguru and founded an empire."
+
+[[unique]]
+id = "macduff"
+name = "Macduff"
+mythology = "english"
+alignment = 8
+depth = [24, 28]
+hp = 230
+armour = 3
+color = "#506080"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The Thane of Fife, from his mother's womb untimely ripped, who comes for Macbeth with his murdered family on his mind."
+
+[[unique]]
+id = "dobrynya_nikitich"
+name = "Dobrynya Nikitich"
+mythology = "slavic"
+alignment = 8
+depth = [26, 30]
+hp = 250
+armour = 3
+color = "#a0a0c0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "A bogatyr of Kiev, nephew to the prince, who fought the three-headed dragon Zmey Gorynych for three days and set its captives free."
+
+[[unique]]
+id = "fionn_mac_cumhaill"
+name = "Fionn mac Cumhaill"
+mythology = "celtic"
+alignment = 7
+depth = [26, 30]
+hp = 250
+armour = 2
+color = "#c0a060"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["spear"], chance = 100 },
+]
+description = "The leader of the Fianna, who burned his thumb on the Salmon of Knowledge and gained all its wisdom. He sucks the thumb when he needs to know what to do."
+
+[[unique]]
+id = "guan_yu"
+name = "Guan Yu"
+mythology = "asian"
+alignment = 10
+depth = [26, 30]
+hp = 250
+armour = 3
+color = "#c02020"
+gear = [
+    { slot = "weapon", one_of = ["glaive"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The red-faced general of Shu, loyal unto death, whose Green Dragon Crescent Blade weighs as much as a man. In China he is worshipped as the god of war."
+
+[[unique]]
+id = "rostam"
+name = "Rostam"
+mythology = "persian"
+alignment = 8
+depth = [26, 30]
+hp = 250
+armour = 4
+color = "#a06030"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The champion of Iran in the Shahnameh, who slew the White Demon in the last of his seven labours. He rides Rakhsh and fears no man, demon or king."
+
+[[unique]]
+id = "fereydun"
+name = "Fereydun"
+mythology = "persian"
+alignment = 12
+depth = [34, 38]
+hp = 310
+armour = 5
+color = "#e0c080"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The king who rose against the serpent-shouldered tyrant Zahhak with an ox-headed mace forged by Kaveh the smith. He bound Zahhak under Mount Damavand rather than kill him."

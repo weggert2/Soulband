@@ -1,0 +1,124 @@
+# Tyrants of history and of Shakespeare's histories and tragedies (ancient to early modern only;
+# see docs/roster.md). Each sets its own mythology.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "tyrant"
+name = "Tyrants"
+mythology = "history"
+glyph = "p"
+color = "#a02030"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -10
+tags = ["human", "humanoid"]
+biomes = ["dungeon"]
+
+[[unique]]
+id = "richard_iii"
+name = "Richard III"
+mythology = "english"
+depth = [20, 23]
+hp = 170
+armour = 3
+color = "#602040"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The last Plantagenet king, as Shakespeare drew him: hunchbacked, witty and murderous, who killed his way to the crown. At Bosworth he would trade his kingdom for a horse."
+
+[[unique]]
+id = "gilles_de_rais"
+name = "Gilles de Rais"
+alignment = -12
+tags = ["human", "humanoid", "cursed"]
+depth = [20, 23]
+hp = 170
+armour = 2
+color = "#403050"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "A marshal of France who fought beside Joan of Arc, then spent his fortune on alchemy, demons and the murder of children. They hanged and burned him at Nantes."
+
+[[unique]]
+id = "vlad_the_impaler"
+name = "Vlad the Impaler"
+depth = [22, 25]
+hp = 180
+armour = 3
+color = "#801010"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["spear"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The voivode of Wallachia, who held off the Ottoman armies by planting forests of impaled men around his capital. Bram Stoker borrowed his name for Dracula."
+
+[[unique]]
+id = "macbeth"
+name = "Macbeth"
+mythology = "english"
+depth = [24, 27]
+hp = 225
+armour = 3
+color = "#405040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The thane who murdered his king on the word of three witches and could not stop murdering after. No man of woman born, they promised him, can harm him."
+
+[[unique]]
+id = "ivan_the_terrible"
+name = "Ivan the Terrible"
+depth = [26, 29]
+hp = 240
+armour = 3
+color = "#303030"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The first tsar of all Russia, pious, brilliant and murderous, who struck down his own son in a rage. His black-robed oprichniki rode with dogs' heads on their saddles."
+
+[[unique]]
+id = "attila"
+name = "Attila the Hun"
+depth = [28, 31]
+hp = 255
+speed = 12
+armour = 2
+color = "#806020"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["spear"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "The king of the Huns, the Scourge of God, who carried the sword of Mars and made both Romes pay him tribute. Where his horse has trodden, they say, no grass will grow."
+
+# Shahnameh: the king of Turan.
+[[unique]]
+id = "afrasiab"
+name = "Afrasiab"
+mythology = "persian"
+depth = [28, 31]
+hp = 255
+armour = 3
+color = "#604080"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The king of Turan and the great enemy of Iran in the Shahnameh, a warrior and a sorcerer who fought the Iranians for generations. In the end he hid in a cave beneath a lake."

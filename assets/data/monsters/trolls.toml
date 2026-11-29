@@ -105,3 +105,67 @@ attacks = [
     { part = "head", verb = "bites", damage = "2d10" },
 ]
 description = "A troll as big as a giant, slow-witted and terribly strong. It tears up the floor stones and throws them."
+
+# The Hobbit: the three stone-trolls of the Trollshaws (Angband's Bert, Bill and Tom, depth 33).
+# Later: they argue among themselves, and daylight turns them to stone.
+[[unique]]
+id = "bert"
+name = "Bert the Stone Troll"
+tier = "stone_troll"
+depth = [14, 17]
+hp = 110
+armour = 4
+color = "#707868"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d10" },
+]
+description = "One of the three stone-trolls who caught Bilbo and the dwarves and argued about how to cook them. Bert wants to roast you slowly; the others want to sit on you."
+
+[[unique]]
+id = "bill_the_stone_troll"
+name = "Bill the Stone Troll"
+tier = "stone_troll"
+depth = [14, 17]
+hp = 110
+armour = 4
+color = "#687060"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d10" },
+]
+description = "William Huggins, the troll who caught Bilbo picking his pocket and wanted to sit on the dwarves and squash them into jelly."
+
+[[unique]]
+id = "tom_the_stone_troll"
+name = "Tom the Stone Troll"
+tier = "stone_troll"
+depth = [14, 17]
+hp = 110
+armour = 4
+color = "#788070"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d10" },
+]
+description = "The third of the stone-trolls of the Trollshaws, who thinks a fight is the best part of any meal. They argued until dawn, and the sun turned them all to stone."
+
+# Angband's black troll chieftain (depth 37). Later: regenerates fast and must be burned.
+[[unique]]
+id = "rogrog"
+name = "Rogrog the Black Troll"
+tier = "olog_hai"
+alignment = -8
+depth = [20, 23]
+hp = 170
+armour = 6
+color = "#202820"
+attacks = [{ part = "head", verb = "bites", damage = "2d8" }]
+gear = [
+    { slot = "weapon", one_of = ["great_maul"], chance = 100 },
+    { slot = "body", one_of = ["troll_plate"], chance = 100 },
+]
+description = "A huge black troll of the Angband tales, chieftain of the olog-hai, who heals almost as fast as he is hurt. He leads his trolls from the front."

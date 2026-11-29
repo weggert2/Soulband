@@ -88,6 +88,23 @@ description = "A being of living fire with six wings: two cover its face, two it
 # The named archangels (Old Angband 3.0 had Uriel, Azriel and Gabriel). Each fights with a weapon
 # in its right hand; the free left hand and the wings strike too.
 
+# The second choir from the bottom, the chief messengers.
+[[tier]]
+id = "archangel"
+name = "archangel"
+alignment = 12
+depth = [24, 32]
+frequency = 2
+hp = 95
+armour = 4
+color = "#fff0c0"
+attacks = [
+    { part = "wings", verb = "buffets", damage = "2d8" },
+    { part = "left_arm", verb = "strikes", damage = "1d8" },
+]
+gear = [{ slot = "weapon", one_of = ["flame_sword"], chance = 100 }]
+description = "One of the chief messengers of heaven, armoured in light and armed with a burning sword, set over the ranks of ordinary angels. It does not ask questions before it judges."
+
 # Uriel (Jewish and Christian tradition, often named as the cherub with the flaming sword at
 # Eden's gate).
 [[unique]]
