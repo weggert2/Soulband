@@ -339,3 +339,23 @@ color = "#40a0c0"
 tile = 0
 damage = "5d8"
 two_handed = true
+
+# Zhu Bajie's iron rake from Journey to the West, until it is an artifact
+[[weapon]]
+id = "nine_tooth_rake"
+name = "nine-toothed rake"
+glyph = "/"
+color = "#a0a0a0"
+tile = 0
+damage = "3d6"
+two_handed = true
+
+# Pyramid Head's blade: a slab of iron as long as a man, dragged along the floor
+[[weapon]]
+id = "great_knife"
+name = "great knife"
+glyph = "|"
+color = "#806050"
+tile = 0
+damage = "4d8"
+two_handed = true

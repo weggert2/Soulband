@@ -11,9 +11,9 @@
 //!
 //! # Rules
 //!
-//! - The image is exactly `TILES_PER_ROW` x `TILE_ROWS` tiles of `TILE_SIZE_PX` pixels, so a
-//!   replacement image with a different layout fails a test instead of drawing the wrong tiles.
-//!   (test: `layout_matches_image`)
+//! - `layout_matches_image`  The image is exactly `TILES_PER_ROW` x `TILE_ROWS` tiles of
+//!                           `TILE_SIZE_PX` pixels, so a replacement image with a different layout
+//!                           fails a test instead of drawing the wrong tiles.
 
 /// Path of the tileset image, relative to the directory the game is started from
 pub const TILESET_PATH: &str = "assets/tiles.png";

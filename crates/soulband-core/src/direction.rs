@@ -1,3 +1,20 @@
+//! The eight compass directions on the grid and how to step in them.
+//!
+//! Directions are the one place movement geometry is defined, so the rest of the game steps and
+//! turns through `delta`/`opposite` instead of hand-writing `(dx, dy)` pairs. The y axis grows
+//! downwards, matching the tile grid. `CARDINALS` and `ALL` are fixed-order arrays because level
+//! generation iterates them, and keeping the order stable keeps generation deterministic.
+//!
+//! # Rules
+//!
+//! - `each_delta_is_one_step`                  Every direction's delta is a single Chebyshev step,
+//!                                             and all eight deltas are distinct.
+//! - `cardinals_are_axis_aligned_and_ordered`  The cardinals move along exactly one axis and are
+//!                                             listed in the order Up, Down, Left, Right.
+//! - `opposite_of_opposite_is_identity`        `opposite` is its own inverse and never maps a
+//!                                             direction to itself.
+//! - `opposite_delta_is_negated`               A direction's opposite has the negated delta.
+
 /// One of the eight compass directions on the grid (y grows downwards)
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Direction {

@@ -1,3 +1,56 @@
+//! The dungeon map: a flat grid of tiles plus the rooms carved into it.
+//!
+//! A `Level` owns its tiles in one row-major `Vec` (index `y * width + x`, computed only in
+//! `idx`) and a `Vec<Room>` whose indices are the room ids stored on floor tiles. Positions are
+//! `Pos` in tile coordinates; anything off the grid reads as absent rather than panicking, so
+//! callers can probe neighbours near the border freely. Writes (`set`) do panic off the map,
+//! because only generator code writes and an off-map write is a bug. `from_ascii`/`to_ascii`
+//! exist for hand-written test fixtures and debugging. Generation itself lives in `levelgen`;
+//! `generate` just delegates there, replacing the tiles and rooms in place.
+//!
+//! `Rect` is the shared axis-aligned rectangle used for room bounding boxes and iteration.
+//!
+//! # Rules
+//!
+//! - `test_default_size`                    A default-size level is `DEFAULT_WIDTH` by
+//!                                          `DEFAULT_HEIGHT`, all walls with no room ids, and has
+//!                                          no rooms.
+//! - `test_fill_walls_resets_level`         `fill_walls` resets every tile to a wall and removes
+//!                                          all rooms, keeping the size.
+//! - `test_tile_type_is_passable`           Floor and door tiles are passable; walls are not.
+//! - `test_generate`                        Generating a default-size level with a fixed seed does
+//!                                          not panic.
+//! - `test_in_bounds`                       The four corners are on the map and one step past any
+//!                                          edge is off it.
+//! - `test_idx`                             On-map positions map to row-major indices and off-map
+//!                                          positions give `None`.
+//! - `test_get_set`                         `get` returns what `set` wrote at the same slot, a wall
+//!                                          elsewhere, and `None` off the map.
+//! - `test_set_off_map_panics`              Writing a tile off the map panics.
+//! - `test_is_open`                         `is_passable` is false off the map and on walls, true
+//!                                          on floor and door.
+//! - `test_is_border`                       `is_border` is true exactly on the outermost ring and
+//!                                          false off the map.
+//! - `test_positions`                       `positions` visits `width * height` tiles in row-major
+//!                                          order, matching `idx`.
+//! - `test_ascii_round_trip`                A map of walls, floors and doors round-trips through
+//!                                          `from_ascii` and `to_ascii`, with no room ids.
+//! - `test_from_ascii_ragged_panics`        `from_ascii` panics when the rows are not all the same
+//!                                          length.
+//! - `test_from_ascii_unknown_char_panics`  `from_ascii` panics on any character other than `#`,
+//!                                          `.` or `+`.
+//! - `test_rect_contains`                   A rectangle contains its four corners and none of the
+//!                                          tiles one step outside them.
+//! - `test_rect_positions`                  `Rect::positions` visits exactly its `width * height`
+//!                                          tiles, all inside it, row by row.
+//! - `test_rect_center`                     `Rect::center` is the middle tile of an odd-sized side
+//!                                          and the lower/right of the two middle tiles of an
+//!                                          even-sized side.
+//! - `test_random_floor_pos_all_walls`      An all-wall level has no floor tile to pick, giving
+//!                                          `None`.
+//! - `test_random_floor_pos_skips_doors`    `random_floor_pos` never returns a door tile.
+//! - `test_random_floor_pos_deterministic`  The same RNG state picks the same floor tile.
+
 use crate::rng::GameRng;
 use rand::seq::IndexedRandom;
 
@@ -91,7 +144,8 @@ impl Rect {
         pos.x >= self.x && pos.x <= self.right() && pos.y >= self.y && pos.y <= self.bottom()
     }
 
-    /// Returns the centre tile, rounding towards the top-left when a side has even length
+    /// Returns the centre tile, picking the lower/right of the two middle tiles when a side has
+    /// even length (`x + width / 2` rounds towards the bottom-right)
     pub fn center(self) -> Pos {
         Pos::new(self.x + self.width / 2, self.y + self.height / 2)
     }
@@ -588,7 +642,8 @@ mod tests {
         assert_eq!(*positions.last().unwrap(), Pos::new(5, 7));
     }
 
-    /// The centre of an odd-sized rect is its middle tile
+    /// The centre of an odd-sized rect is its middle tile; an even-sized side picks the lower/right
+    /// of the two middle tiles
     #[test]
     fn test_rect_center() {
         let rect = Rect {
@@ -598,6 +653,16 @@ mod tests {
             height: 3,
         };
         assert_eq!(rect.center(), Pos::new(4, 4));
+
+        // Even width 4 (columns 2..=5) picks column 4, the right of the middle pair 3 and 4;
+        // even height 2 (rows 3..=4) picks row 4, the lower of the pair.
+        let even = Rect {
+            x: 2,
+            y: 3,
+            width: 4,
+            height: 2,
+        };
+        assert_eq!(even.center(), Pos::new(4, 4));
     }
 
     /// An all-wall level has no floor tile to pick

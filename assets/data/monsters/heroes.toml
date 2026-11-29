@@ -370,6 +370,36 @@ gear = [
 ]
 description = "The champion of Iran in the Shahnameh, who slew the White Demon in the last of his seven labours. He rides Rakhsh and fears no man, demon or king."
 
+# The Nemean lion's skin he wears can't be cut, hence the armour. Later: his labours are quests.
+[[unique]]
+id = "heracles"
+name = "Heracles"
+alignment = 8
+tags = ["human", "god", "hero"]
+depth = [26, 30]
+hp = 260
+armour = 6
+color = "#c09040"
+gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
+description = "The son of Zeus who strangled serpents in his cradle and completed twelve labours no mortal could. He wears the skin of the Nemean lion and swings a club of olive wood."
+
+# The Epic of Gilgamesh: the king of Uruk, who forged axes and swords to fight Humbaba.
+[[unique]]
+id = "gilgamesh"
+name = "Gilgamesh"
+mythology = "mesopotamian"
+tags = ["human", "god", "hero"]
+depth = [30, 34]
+hp = 300
+armour = 4
+color = "#c0a060"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["rune_sword"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The king of Uruk, two-thirds god and one-third man, who killed Humbaba and the Bull of Heaven and went to the ends of the earth to find the plant that keeps death away."
+
 [[unique]]
 id = "fereydun"
 name = "Fereydun"

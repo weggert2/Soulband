@@ -1,4 +1,38 @@
 //! Adding loops: knocking through walls whose two sides are far apart by walking distance.
+//!
+//! Accretion builds a tree of rooms with a single path between any two, which plays as a maze.
+//! Following Brogue's `addLoops`, this pass punches a few extra doorways to create loops: for each
+//! inner wall it measures the walking distance between the open tiles on opposite sides, and opens
+//! the wall when that detour is longer than `LOOP_MIN_DISTANCE` (or there is no path at all). The
+//! search is a breadth-first walk capped at the limit, so it never crosses the whole level, and
+//! `walking_distance` is reused on its own elsewhere. Openings take effect immediately and walls
+//! next to a new opening are rechecked, since an opening can only shorten distances.
+//!
+//! # Rules
+//!
+//! - `add_loops_long_u_gets_one_opening`               A long U-shaped corridor gets exactly one
+//!                                                     opening, in the part of the dividing wall
+//!                                                     that is more than `LOOP_MIN_DISTANCE` steps
+//!                                                     across.
+//! - `add_loops_short_u_gets_none`                     A U-shaped corridor whose longest crossing
+//!                                                     is exactly `LOOP_MIN_DISTANCE` gets no
+//!                                                     opening.
+//! - `add_loops_two_parallel_candidates_opens_one`     Of two parallel qualifying walls, only one
+//!                                                     is opened, because opening it brings the
+//!                                                     other within the limit.
+//! - `add_loops_rechecks_wall_whose_side_opens_later`  A wall whose far side only opens after it
+//!                                                     was first visited is rechecked and then
+//!                                                     opened.
+//! - `walking_distance_straight_corridor`              Along a straight corridor the distance
+//!                                                     equals the number of steps, and is zero to
+//!                                                     the tile itself.
+//! - `walking_distance_respects_limit`                 A path of exactly `max_distance` is found, a
+//!                                                     tighter limit finds nothing, and a tile
+//!                                                     reaches itself under any limit.
+//! - `walking_distance_corridor_with_bend`             Distance counts cardinal steps around a bend
+//!                                                     and through doors.
+//! - `walking_distance_unreachable_is_none`            Walled-off tiles, wall goals, and off-map
+//!                                                     goals all have no path.
 
 use std::collections::VecDeque;
 

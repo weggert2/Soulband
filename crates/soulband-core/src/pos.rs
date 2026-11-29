@@ -1,7 +1,22 @@
+//! A grid position in tile coordinates, and the arithmetic for moving between positions.
+//!
+//! `Pos` is the coordinate type threaded through the whole game. Keeping stepping and offset
+//! arithmetic here (rather than scattered `x + dx` expressions) means movement always goes
+//! through `Direction`'s deltas and stays consistent. `Pos` is `Copy` and cheap, so it is passed
+//! by value everywhere.
+//!
+//! # Rules
+//!
+//! - `step_zero_is_identity`                  Stepping zero times in any direction leaves the
+//!                                            position unchanged.
+//! - `step_n_moves_n_deltas`                  Stepping `n` times moves by `n` times the direction's
+//!                                            delta, for positive and negative `n`.
+//! - `offset_from_added_to_other_gives_self`  Adding `a.offset_from(b)` back onto `b` recovers `a`.
+
 use crate::direction::Direction;
 
 /// A position on the dungeon grid, in tile coordinates
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
 pub struct Pos {
     pub x: i32,
     pub y: i32,

@@ -17,20 +17,23 @@
 //!
 //! # Rules
 //!
-//! - The reference player's HP and damage per turn both grow with depth.
-//!   (test: `reference_curve_increases_with_depth`)
-//! - Expected damage per turn counts every natural attack on a part that never holds anything,
-//!   counts a hand's own attack only for the share of monsters whose hand is empty (a two-handed
-//!   weapon fills both hands), and adds wielded weapons weighted by their gear chance.
-//!   (test: `expected_damage_weighs_gear_chances`)
-//! - Every shipped species is inside its band. (test: `roster_fits_reference_curve`)
-//! - Every depth from 1 to `MAX_DEPTH` has at least one unique whose range covers it, so
-//!   placement can put a unique on every level. (test: `every_depth_has_a_unique`)
-//! - Every depth from 1 to `MAX_DEPTH` has at least `MIN_REGULAR_SPECIES` regular species, so
-//!   no level is short of ordinary monsters and an out-of-depth pick always finds one.
-//!   (test: `every_depth_has_regulars`)
+//! - `reference_curve_increases_with_depth`  The reference player's HP and damage per turn both
+//!                                           grow with depth.
+//! - `expected_damage_weighs_gear_chances`   Expected damage per turn counts every natural attack
+//!                                           on a part that never holds anything, counts a hand's
+//!                                           own attack only for the share of monsters whose hand
+//!                                           is empty (a two-handed weapon fills both hands), and
+//!                                           adds wielded weapons weighted by their gear chance.
+//! - `roster_fits_reference_curve`           Every shipped species is inside its band.
+//! - `every_depth_has_a_unique`              Every depth from 1 to `MAX_DEPTH` has at least one
+//!                                           unique whose range covers it, so placement can put a
+//!                                           unique on every level.
+//! - `every_depth_has_regulars`              Every depth from 1 to `MAX_DEPTH` has at least
+//!                                           `MIN_REGULAR_SPECIES` regular species, so no level is
+//!                                           short of ordinary monsters and an out-of-depth pick
+//!                                           always finds one.
 
-use crate::body::{GearSlot, PartRef};
+use crate::body::{GearSlot, PartRef, Slot};
 use crate::data::{Bestiary, ItemCatalogue, ItemKind, Species, SpeciesId};
 use crate::depth::MAX_DEPTH;
 use crate::populate::regulars_at;
@@ -166,14 +169,8 @@ pub fn expected_damage_per_turn(species: &Species, items: &ItemCatalogue) -> f64
             g.chance as f64 / 100.0 * count as f64 / g.one_of.len() as f64
         })
         .sum();
-    let weapon_part = species
-        .body
-        .holding_part(0)
-        .map(|part| PartRef::One(part.id));
-    let offhand_part = species
-        .body
-        .holding_part(1)
-        .map(|part| PartRef::One(part.id));
+    let weapon_part = species.body.slot_part(Slot::WEAPON).map(PartRef::One);
+    let offhand_part = species.body.slot_part(Slot::OFFHAND).map(PartRef::One);
     for attack in &species.attacks {
         // A hand's own attack is only used while it holds nothing; other hands (a marilith's
         // extra arms) never get gear, so their attacks always count.

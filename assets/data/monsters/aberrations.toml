@@ -1,0 +1,127 @@
+# Aberrations (Lovecraft and his circle): things from outside, below or before the world, and
+# Silent Hill's executioner, who belongs nowhere else. Their bodies follow no plan, so most set
+# their own. Later: ghasts flee light, deep ones come out of the water in groups, and Dagon rises
+# from the flooded part of the level.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "aberration"
+name = "Aberrations"
+mythology = "lovecraft"
+glyph = "X"
+color = "#608070"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = false
+intelligence = "human"
+alignment = -8
+tags = ["aberration"]
+biomes = ["cave", "dungeon"]
+
+# The Dream-Quest of Unknown Kadath: noseless hopping things of the vaults of Zin.
+[[tier]]
+id = "ghast"
+name = "ghast"
+body = "quadruped"
+intelligence = "animal"
+alignment = -6
+color = "#a0a080"
+depth = [10, 16]
+frequency = 3
+hp = 60
+attacks = [
+    { part = "head", verb = "bites", damage = "1d8" },
+    { part = "forelegs", verb = "rakes", damage = "1d6" },
+]
+description = "A noseless, hoofed thing the size of a horse that hops on its hind legs through the vaults below the world. Sunlight kills it, so it keeps to the deep places."
+
+# The Shadow over Innsmouth: the fish-frog folk who worship Dagon.
+[[tier]]
+id = "deep_one"
+name = "deep one"
+uses_items = true
+tags = ["aberration", "humanoid", "aquatic"]
+color = "#407060"
+depth = [12, 20]
+frequency = 3
+hp = 80
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d6" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+gear = [{ slot = "weapon", one_of = ["spear", "trident"], chance = 60 }]
+description = "A grey-green thing with a fish's bulging eyes, gills at its neck and webbed, clawed hands. Its kind never die of age, and the hybrids of Innsmouth slowly become them."
+
+# At the Mountains of Madness: the elder things' slave-beasts, which rose against them.
+[[tier]]
+id = "shoggoth"
+name = "shoggoth"
+body = "ooze"
+size = "huge"
+footprint = [3, 3]
+intelligence = "animal"
+alignment = -10
+tags = ["aberration", "ooze"]
+color = "#203028"
+depth = [30, 40]
+frequency = 2
+hp = 200
+attacks = [{ part = "mass", verb = "engulfs", damage = "6d8" }]
+description = "A shapeless mass of black, iridescent jelly as big as a subway train, forming and unforming eyes and mouths as it rolls forward. It pipes \"Tekeli-li!\" in its old masters' voices."
+
+# The Dunwich Horror and others: Shub-Niggurath's children, trees of ropy tentacles on hooves.
+[[tier]]
+id = "dark_young"
+name = "dark young"
+body = { template = "humanoid", heads = 0, arms = 0, tentacles = 4, legs = 3 }
+size = "huge"
+footprint = [2, 2]
+intelligence = "animal"
+alignment = -12
+tags = ["aberration", "plant"]
+color = "#302020"
+depth = [34, 42]
+frequency = 2
+hp = 230
+attacks = [
+    { part = "tentacles", verb = "lash", damage = "3d8" },
+    { part = "legs", verb = "trample", damage = "2d8" },
+]
+description = "A black, tree-sized thing of ropy tentacles and puckered, dripping mouths, which walks on short goatish hooves. It is a child of Shub-Niggurath, the Black Goat of the Woods."
+
+# The Shadow over Innsmouth: the god of the deep ones, risen from the sea.
+[[unique]]
+id = "dagon"
+name = "Dagon, Father of Deep Ones"
+alignment = -12
+tags = ["aberration", "god", "aquatic"]
+depth = [30, 33]
+hp = 400
+armour = 3
+size = "giant"
+footprint = [3, 3]
+color = "#305848"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "3d8" },
+    { part = "left_arm", verb = "claws", damage = "3d8" },
+    { part = "head", verb = "bites", damage = "2d10" },
+]
+description = "A vast, scaly, fish-eyed giant who rises out of the black water to wrap his arms around a monolith carved in his image. The deep ones have worshipped him for a million years."
+
+# Silent Hill 2. He is slow, but his knife hits like a falling door.
+[[unique]]
+id = "pyramid_head"
+name = "Pyramid Head"
+mythology = "video_game"
+uses_items = true
+alignment = -10
+tags = ["aberration", "humanoid"]
+depth = [28, 32]
+hp = 300
+armour = 3
+speed = 8
+color = "#804030"
+gear = [{ slot = "weapon", one_of = ["great_knife"], chance = 100 }]
+description = "A hulking executioner in a bloodstained butcher's smock, his head hidden inside a great rusted iron pyramid. He drags a knife as long as a man, and you hear it scrape long before you see him."

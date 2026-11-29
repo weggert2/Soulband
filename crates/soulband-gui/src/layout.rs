@@ -2,19 +2,32 @@
 //!
 //! # Rules
 //!
-//! - The map is drawn at the largest whole-pixel tile size at which all of it fits below the menu
-//!   bar, and it stays inside the window. (property test: `whole_map_fits_window`, over random
-//!   window and menu bar sizes)
-//! - The map must be at least 1x1 tiles; an empty or negative size panics, because it can only
-//!   come from a bug upstream. (tests: `test_fit_zero_cols_panics`, `test_fit_zero_rows_panics`,
-//!   `test_fit_negative_size_panics`)
-//! - `screen_to_tile` undoes `tile_to_screen`: every point inside a tile's square maps back to
-//!   that tile. (property test: `screen_to_tile_inverts_tile_to_screen`)
-//! - Points outside the map (left of, above, right of or below it) map to no tile.
-//!   (test: `off_map_is_none`)
-//! - An entity's glyph or tile is one square as big as its footprint's shorter side, centred in
-//!   the footprint: a 2x2 monster draws twice the normal size, a 3x1 one normal size over its
-//!   middle tile. (test: `sprite_square_fills_shorter_side`)
+//! - `whole_map_fits_window`                          The map is drawn at the largest whole-pixel
+//!                                                    tile size at which all of it fits below the
+//!                                                    menu bar, and it stays inside the window
+//!                                                    (property test, over random window and menu
+//!                                                    bar sizes).
+//! - `test_fit_default_window`                        The default window fits the default-size map
+//!                                                    at 20 px tiles, centred vertically below the
+//!                                                    menu bar (pins how the game looks at
+//!                                                    startup).
+//! - `test_fit_tiny_window_clamps_and_pins_top_left`  A window too small for 1 px tiles still gets
+//!                                                    1 px tiles, with the map pinned to the
+//!                                                    top-left below the menu bar.
+//! - `test_fit_zero_cols_panics`                      A map with no columns panics, because an
+//!                                                    empty map can only come from a bug upstream.
+//! - `test_fit_zero_rows_panics`                      A map with no rows panics too.
+//! - `test_fit_negative_size_panics`                  So does a map with a negative size.
+//! - `screen_to_tile_inverts_tile_to_screen`          `screen_to_tile` undoes `tile_to_screen`:
+//!                                                    every point inside a tile's square maps back
+//!                                                    to that tile (property test).
+//! - `off_map_is_none`                                Points outside the map (left of, above, right
+//!                                                    of or below it) map to no tile.
+//! - `sprite_square_fills_shorter_side`               An entity's glyph or tile is one square as
+//!                                                    big as its footprint's shorter side, centred
+//!                                                    in the footprint: a 2x2 monster draws twice
+//!                                                    the normal size, a 3x1 one normal size over
+//!                                                    its middle tile.
 
 use soulband_core::components::Footprint;
 use soulband_core::pos::Pos;
@@ -135,8 +148,9 @@ mod tests {
         );
         // These pin how the game looks at startup on purpose: if the window or level size
         // changes, this should fail and the numbers be redone. The width allows
-        // DEFAULT_WINDOW_WIDTH / DEFAULT_WIDTH px per tile and the height (DEFAULT_WINDOW_HEIGHT - 24) /
-        // DEFAULT_HEIGHT; the smaller one wins, and the leftover height is split above and below.
+        // DEFAULT_WINDOW_WIDTH / DEFAULT_WIDTH px per tile and the height
+        // (DEFAULT_WINDOW_HEIGHT - 24) / DEFAULT_HEIGHT; the smaller one wins, and the leftover
+        // height is split above and below.
         assert_eq!(layout.tile_size, 20.0);
         assert_eq!(layout.origin_x, 0.0);
         assert_eq!(layout.origin_y, 24.0 + 138.0);
