@@ -17,12 +17,30 @@ alignment = 0
 tags = ["animal", "bat"]
 biomes = ["cave"]
 
+# Wider than a man's arms, so small; the family stays tiny for ordinary bats.
 [[tier]]
 id = "giant_bat"
 name = "giant bat"
+size = "small"
 depth = [2, 7]
 frequency = 6
 hp = 7
 speed = 15
 attacks = [{ part = "head", verb = "bites", damage = "1d4" }]
 description = "A leathery bat with a wingspan wider than your arms, darting in to bite and away again before you can swing."
+
+# Angband's doombat (depth 28): a bat with fiery wings.
+[[tier]]
+id = "doombat"
+name = "doombat"
+depth = [14, 19]
+frequency = 3
+hp = 40
+speed = 15
+size = "small"
+color = "#d04010"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "wings", verb = "buffets", damage = "2d6" },
+]
+description = "A big black bat whose wings smoulder at the edges, leaving a trail of embers as it flits. Its bite is as hot as a coal."

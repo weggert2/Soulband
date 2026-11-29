@@ -1,0 +1,115 @@
+# Great beasts: the oliphaunt, and the giant beasts of myth (Behemoth, the Bull of Heaven,
+# Mokele-mbembe, the tarrasque). Huge or giant four-legged animals that trample and gore; tusks
+# and horns are horn parts. Later: charges and trampling through crowds.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "great_beast"
+name = "Great beasts"
+mythology = "common"
+glyph = "q"
+color = "#8a8a80"
+tile = 0
+body = { template = "quadruped", horns = 2 }
+size = "huge"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["cave", "forest"]
+footprint = [2, 2]
+
+# Tolkien: the mumakil of Harad, war-elephants with towers on their backs (Angband depth 35).
+[[tier]]
+id = "mumak"
+name = "mumak"
+mythology = "tolkien"
+depth = [16, 21]
+frequency = 2
+hp = 80
+armour = 4
+attacks = [
+    { part = "horns", verb = "gores", damage = "2d8" },
+    { part = "forelegs", verb = "tramples", damage = "2d6" },
+]
+description = "A great oliphaunt of the south, grey and wrinkled as a hill, with tusks like spears. The Haradrim strap war-towers to its back, and it tramples whatever stands in its way."
+
+# Mesopotamian: the bull Ishtar sent against Gilgamesh, killed by him and Enkidu.
+[[unique]]
+id = "bull_of_heaven"
+name = "The Bull of Heaven"
+mythology = "mesopotamian"
+tags = ["holy", "monstrous"]
+depth = [27, 30]
+hp = 250
+speed = 11
+armour = 6
+size = "giant"
+footprint = [3, 3]
+color = "#c0a060"
+attacks = [
+    { part = "horns", verb = "gores", damage = "4d8" },
+    { part = "forelegs", verb = "tramples", damage = "2d6" },
+]
+description = "The great bull Ishtar sent down to punish Gilgamesh, so heavy that the earth cracks under its hooves. It took Gilgamesh and Enkidu together to kill it."
+
+# Congo basin cryptid: a long-necked river beast, often drawn as a sauropod. No horns.
+[[unique]]
+id = "mokele_mbembe"
+name = "Mokele-mbembe"
+mythology = "african"
+depth = [26, 29]
+hp = 240
+speed = 9
+armour = 6
+size = "giant"
+footprint = [3, 3]
+color = "#5a6a50"
+body = { horns = 0 }
+attacks = [
+    { part = "tail", verb = "lashes", damage = "3d8" },
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "forelegs", verb = "tramples", damage = "1d6" },
+]
+description = "A river beast of the Congo with a long neck, a small head and a tail like a tree trunk. Its name means one who stops the flow of rivers."
+
+# The Book of Job: the first of God's works among the beasts.
+[[unique]]
+id = "behemoth"
+name = "Behemoth"
+mythology = "abrahamic"
+tags = ["monstrous"]
+depth = [42, 45]
+hp = 500
+speed = 10
+armour = 12
+size = "giant"
+footprint = [4, 4]
+color = "#6a5a48"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d8" },
+    { part = "forelegs", verb = "tramples", damage = "4d8" },
+]
+description = "The first of God's beasts in the Book of Job, with bones like bronze and limbs like bars of iron. It drinks rivers dry and fears nothing that walks."
+
+# D&D: the tarrasque, a walking extinction that sleeps for generations. Later: regenerates and
+# turns bolts back.
+[[unique]]
+id = "tarrasque"
+name = "The Tarrasque"
+mythology = "dnd"
+tags = ["monstrous"]
+depth = [44, 47]
+hp = 550
+speed = 10
+armour = 14
+size = "giant"
+footprint = [4, 4]
+color = "#5a4a30"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "horns", verb = "gores", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "1d8" },
+]
+description = "A walking mountain of scale, horn and appetite that wakes once a generation to devour everything in its path. Kingdoms have fallen trying to put it back to sleep."

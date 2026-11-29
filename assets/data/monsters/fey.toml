@@ -19,6 +19,7 @@ alignment = 0
 tags = ["fey", "humanoid"]
 biomes = ["forest"]
 
+# She fights with a club, as D&D's dryad does; the vine lash is for when she is disarmed.
 [[tier]]
 id = "dryad"
 name = "dryad"

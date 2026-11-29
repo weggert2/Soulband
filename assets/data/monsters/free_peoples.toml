@@ -1,0 +1,84 @@
+# The Free Peoples (Tolkien): heroes of the War of the Ring and before it. They are enemies for
+# now, since monsters don't yet care about the player's alignment; later they are a friend to
+# good characters and prey for evil ones (docs/quests.md). Gimli is with the dwarves and
+# Glorfindel with the elves.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "free_peoples"
+name = "The Free Peoples"
+mythology = "tolkien"
+glyph = "p"
+color = "#c0c0a0"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 6
+tags = ["human", "humanoid", "hero"]
+biomes = ["forest", "dungeon"]
+
+# Bandobras Took, who won the Battle of Greenfields (Angband depth 10).
+[[unique]]
+id = "bullroarer"
+name = "Bullroarer the Hobbit"
+alignment = 3
+tags = ["hobbit", "humanoid", "hero"]
+glyph = "h"
+depth = [2, 4]
+hp = 30
+size = "small"
+color = "#80c040"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["club"], chance = 100 },
+    { slot = "body", one_of = ["small_leather_armour"], chance = 100 },
+]
+description = "Bandobras Took, a hobbit so big he could ride a horse, who knocked the goblin chief's head clean off with a club. They say that is how golf was invented."
+
+[[unique]]
+id = "boromir"
+name = "Boromir of Gondor"
+alignment = 4
+depth = [12, 15]
+hp = 110
+armour = 3
+color = "#c0c0d0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The proud captain of Gondor, son of the Steward, who carries the great horn of his house. He would use the Enemy's own weapon against him, if he could."
+
+[[unique]]
+id = "eowyn"
+name = "Eowyn, Shieldmaiden of Rohan"
+depth = [16, 19]
+hp = 140
+armour = 3
+color = "#f0f0e0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "The White Lady of Rohan, who rode to war disguised as a man rather than be left behind to wait. She and a hobbit killed the Lord of the Nazgul together."
+
+[[unique]]
+id = "aragorn"
+name = "Aragorn, son of Arathorn"
+alignment = 10
+depth = [25, 29]
+hp = 240
+armour = 4
+color = "#508050"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The heir of Isildur, a ranger of the North who wields Anduril, the sword that was broken and forged anew. He is the rightful king, and he fights like one."

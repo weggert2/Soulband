@@ -41,3 +41,75 @@ attacks = [
     { part = "coils", verb = "constricts", damage = "1d8" },
 ]
 description = "A mottled python as long as a cart. It strikes to hold, not to kill; the coils do the killing."
+
+[[tier]]
+id = "black_mamba"
+name = "black mamba"
+depth = [4, 9]
+frequency = 4
+hp = 14
+speed = 14
+color = "#404040"
+attacks = [{ part = "head", verb = "bites", damage = "1d10" }]
+description = "A long, slate-grey snake with an inky black mouth, the fastest snake in Africa. It strikes again and again before you can step back."
+
+# The great serpents of myth, each the enemy of a god. Later: venom clouds, darkness, drought.
+[[unique]]
+id = "vritra"
+name = "Vritra"
+mythology = "asian"
+intelligence = "genius"
+alignment = -14
+tags = ["snake", "demon"]
+biomes = ["cave"]
+depth = [41, 44]
+hp = 450
+armour = 10
+size = "giant"
+footprint = [3, 3]
+color = "#506050"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "coils", verb = "crushes", damage = "3d6" },
+]
+description = "The great serpent of the Rigveda who coiled around the mountains and held back all the waters of the world, until Indra split him with a thunderbolt."
+
+[[unique]]
+id = "apep"
+name = "Apep, the Serpent of Chaos"
+mythology = "egyptian"
+intelligence = "genius"
+alignment = -18
+tags = ["snake", "demon"]
+biomes = ["cave"]
+depth = [44, 47]
+hp = 530
+armour = 11
+size = "giant"
+footprint = [4, 4]
+color = "#403050"
+attacks = [
+    { part = "head", verb = "bites", damage = "6d10" },
+    { part = "coils", verb = "crushes", damage = "2d6" },
+]
+description = "The serpent of chaos who lies in wait every night to swallow the sun boat of Ra. Each dawn means he has been beaten back once more."
+
+[[unique]]
+id = "jormungandr"
+name = "Jormungandr, the World Serpent"
+mythology = "norse"
+intelligence = "genius"
+alignment = -16
+tags = ["snake", "jotunn"]
+biomes = ["cave"]
+depth = [46, 49]
+hp = 560
+armour = 12
+size = "giant"
+footprint = [4, 4]
+color = "#30604a"
+attacks = [
+    { part = "head", verb = "bites", damage = "6d10" },
+    { part = "coils", verb = "crushes", damage = "2d8" },
+]
+description = "The World Serpent, Loki's child, so long that he circles the earth and bites his own tail. At Ragnarok he rises from the sea, and Thor dies of his venom."

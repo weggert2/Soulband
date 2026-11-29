@@ -1,4 +1,4 @@
-# Orcs (Tolkien). One family, several tiers, and uniques built on the tiers.
+# Orcs (Tolkien). One family, several tiers, and uniques that name the tier they are one of.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -59,15 +59,17 @@ depth = [9, 16]
 frequency = 3
 hp = 40
 armour = 5
+alignment = -6
 attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+# The heaviest one-handed weapon, so it can keep its shield.
 gear = [
-    { slot = "weapon", one_of = ["scimitar", "mace"], chance = 100 },
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
     { slot = "offhand", one_of = ["orcish_shield"], chance = 100 },
     { slot = "body", one_of = ["orcish_mail"], chance = 100 },
     { slot = "head", one_of = ["iron_helm"], chance = 100 },
 ]
 carry = [{ one_of = ["potion_of_healing"], chance = 30 }]
-description = "A hulking orc in black mail behind a battered shield. Lesser orcs keep out of its reach."
+description = "A hulking orc in black mail, swinging an axe from behind a battered shield. Lesser orcs keep out of its reach."
 
 # Saruman's fighting Uruk-hai: bigger than other orcs, and not afraid of the sun.
 [[tier]]
@@ -78,6 +80,7 @@ depth = [10, 18]
 frequency = 5
 hp = 42
 armour = 4
+alignment = -6
 attacks = [{ part = "right_arm", verb = "punches", damage = "1d6" }]
 gear = [
     { slot = "weapon", one_of = ["orcish_greataxe"], chance = 100 },
@@ -95,6 +98,7 @@ depth = [14, 22]
 frequency = 3
 hp = 52
 armour = 5
+alignment = -6
 attacks = [{ part = "right_arm", verb = "punches", damage = "1d6" }]
 gear = [
     { slot = "weapon", one_of = ["scimitar"], chance = 100 },
@@ -103,7 +107,24 @@ gear = [
     { slot = "head", one_of = ["iron_helm"], chance = 100 },
 ]
 carry = [{ one_of = ["potion_of_healing"], chance = 50 }]
-description = "A scarred orc officer with a blade in each fist and a whip-voice that keeps the others fighting."
+description = "A scarred orc officer with a blade in one fist and a mace in the other, and a whip-voice that keeps the others fighting."
+
+# Tolkien's snagas ("slaves"): the small orcs at the bottom of the heap.
+[[tier]]
+id = "snaga"
+name = "snaga"
+alignment = -4
+depth = [1, 5]
+frequency = 6
+hp = 8
+size = "small"
+color = "#7a8a50"
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d2" }]
+gear = [
+    { slot = "weapon", one_of = ["club", "dagger"], chance = 80 },
+    { slot = "body", one_of = ["small_leather_armour"], chance = 40 },
+]
+description = "A small, mean slave-orc, the lowest of the Dark Lord's soldiers. It is brave enough in a crowd and quick to run when the crowd thins."
 
 # Grishnakh (Tolkien): the sneaking Mordor orc who tried to steal the Ring from the hobbits.
 # Later: he steals from you, then runs.
@@ -113,6 +134,8 @@ name = "Grishnakh"
 tier = "orc_grunt"
 depth = [3, 6]
 hp = 35
+armour = 1
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
 speed = 12
 color = "#5a6a40"
 gear = [
@@ -132,6 +155,8 @@ name = "Azog the Defiler"
 tier = "orc_warlord"
 depth = [10, 14]
 hp = 90
+armour = 5
+alignment = -8
 color = "#e8e4d8"
 parts.right_arm.can_hold = false
 attacks = [{ part = "right_arm", verb = "slashes", damage = "2d5" }]
@@ -143,12 +168,138 @@ carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
 description = "A towering, scar-white orc chieftain. Where his right hand should be, a long iron blade is driven through the bone of his forearm."
 
 # Ugluk (Tolkien): captain of Saruman's Uruk-hai, who drove the orc band carrying Merry and
-# Pippin across Rohan. Later: he picks up weapons dropped near him.
+# Pippin across Rohan. Built on the uruk, with an axe and a scimitar instead of its greataxe, so
+# he hits harder than the uruks and warlords around him. Later: he picks up weapons dropped near
+# him.
 [[unique]]
 id = "ugluk"
 name = "Ugluk, the Uruk"
-tier = "orc_warlord"
+tier = "uruk"
 depth = [10, 13]
 hp = 85
+armour = 4
+alignment = -6
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d6" }]
 color = "#303030"
-description = "A big, black-skinned orc, broad as a door, with a white hand painted on his shield. He drives his troop at a run and kills the ones who fall behind."
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "A big, black-skinned orc, broad as a door, with a white hand painted on his helm and a weapon in each fist. He drives his troop at a run and kills the ones who fall behind."
+
+# Angband's orc uniques, shallowest first.
+[[unique]]
+id = "lagduf"
+name = "Lagduf, the Snaga"
+tier = "snaga"
+depth = [3, 5]
+hp = 32
+armour = 1
+size = "small"
+color = "#8a9a60"
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "body", one_of = ["small_leather_armour"], chance = 100 },
+]
+description = "A burly snaga who has fought his way to the top of the heap, and keeps there with his fists. The smaller orcs fear him more than they fear you."
+
+[[unique]]
+id = "golfimbul"
+name = "Golfimbul, the Hill Orc Chief"
+tier = "orc_warlord"
+alignment = -6
+depth = [5, 7]
+hp = 48
+armour = 3
+color = "#6a7a40"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["orcish_shield"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "The chief of the hill orcs of Mount Gram, who led the raid on the Shire in the days of Bullroarer Took. He fights at the head of his warband with a great axe."
+
+[[unique]]
+id = "ufthak"
+name = "Ufthak of Cirith Ungol"
+tier = "orc_veteran"
+depth = [6, 8]
+hp = 50
+armour = 3
+color = "#5a6a40"
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+]
+description = "A tough old orc of Cirith Ungol who was once wrapped up and hung in Shelob's larder, and lived. Very little hurts him now."
+
+[[unique]]
+id = "shagrat"
+name = "Shagrat, the Orc Captain"
+tier = "orc_captain"
+alignment = -6
+depth = [8, 11]
+hp = 75
+armour = 5
+color = "#4a5a38"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["orcish_shield"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "The captain of the tower of Cirith Ungol, a great orc with long arms and a short temper. He hates Gorbag of Minas Morgul nearly as much as he hates you."
+
+[[unique]]
+id = "gorbag"
+name = "Gorbag, the Orc Captain"
+tier = "orc_captain"
+alignment = -6
+depth = [8, 11]
+hp = 75
+armour = 4
+color = "#5a4a38"
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "The captain of the orcs of Minas Morgul, sly and greedy, forever quarrelling with Shagrat over loot. He would rather stab you in the back than face you."
+
+[[unique]]
+id = "bolg"
+name = "Bolg, Son of Azog"
+tier = "orc_warlord"
+alignment = -7
+depth = [9, 12]
+hp = 80
+speed = 14
+armour = 4
+color = "#d0ccc0"
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["mace"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+]
+description = "Azog's son, who led the goblins and wargs at the Battle of Five Armies. He is faster than any orc has a right to be, and he wants his father avenged."
+
+[[unique]]
+id = "lugdush"
+name = "Lugdush, the Uruk"
+tier = "uruk"
+alignment = -6
+depth = [10, 12]
+hp = 85
+armour = 4
+color = "#303828"
+gear = [
+    { slot = "weapon", one_of = ["great_maul"], chance = 100 },
+    { slot = "body", one_of = ["orcish_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "An Uruk-hai of the White Hand, broad and tireless, who runs for days without rest. He shrugs off wounds that would drop a lesser orc."

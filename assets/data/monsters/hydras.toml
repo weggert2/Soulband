@@ -1,0 +1,109 @@
+# Hydras: reptiles with many heads on long necks, after the Lernaean Hydra and Angband's 'M'
+# ladder (2-headed at depth 17 up to 11-headed at 50). Each head is a part with its own bite,
+# so the heads are the danger. Angband's 6-headed and bigger hydras breathe, so they wait for
+# breath; later, Crawl's rule that a severed head grows back as two unless burned.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "hydra"
+name = "Hydras"
+mythology = "greek"
+glyph = "M"
+color = "#608050"
+tile = 0
+body = { template = "quadruped", heads = 2 }
+size = "large"
+uses_items = false
+intelligence = "animal"
+alignment = -2
+tags = ["monstrous", "snake"]
+biomes = ["swamp", "cave"]
+
+[[tier]]
+id = "two_headed_hydra"
+name = "2-headed hydra"
+depth = [6, 11]
+frequency = 3
+hp = 28
+size = "medium"
+attacks = [
+    { part = "right_head", verb = "bites", damage = "1d6" },
+    { part = "left_head", verb = "bites", damage = "1d6" },
+]
+description = "A heavy, scaled reptile with two snake-headed necks that squabble over every meal. Both heads are hungry, and both go for you."
+
+[[tier]]
+id = "three_headed_hydra"
+name = "3-headed hydra"
+depth = [8, 13]
+frequency = 3
+hp = 35
+size = "medium"
+color = "#609050"
+body = { heads = 3 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "1d6" },
+    { part = "left_head", verb = "bites", damage = "1d6" },
+    { part = "middle_head", verb = "bites", damage = "1d6" },
+]
+description = "A hydra with three swaying heads on long necks, each with a mind of its own. It is hard to watch all three at once."
+
+[[tier]]
+id = "four_headed_hydra"
+name = "4-headed hydra"
+depth = [10, 15]
+frequency = 3
+hp = 45
+color = "#507848"
+body = { heads = 4 }
+attacks = [
+    { part = "head_1", verb = "bites", damage = "1d5" },
+    { part = "head_2", verb = "bites", damage = "1d5" },
+    { part = "head_3", verb = "bites", damage = "1d5" },
+    { part = "head_4", verb = "bites", damage = "1d5" },
+]
+description = "A long, scaled hydra with four heads that strike from four directions at once. Its necks knot and unknot as it comes."
+
+[[tier]]
+id = "five_headed_hydra"
+name = "5-headed hydra"
+depth = [12, 17]
+frequency = 2
+hp = 55
+armour = 2
+color = "#406840"
+body = { heads = 5 }
+attacks = [
+    { part = "head_1", verb = "bites", damage = "1d5" },
+    { part = "head_2", verb = "bites", damage = "1d5" },
+    { part = "head_3", verb = "bites", damage = "1d5" },
+    { part = "head_4", verb = "bites", damage = "1d5" },
+    { part = "head_5", verb = "bites", damage = "1d5" },
+]
+description = "A great green hydra with five heads on five long necks, each as big as a python's. The ground near its lair is littered with bones."
+
+# Greek: Heracles's second labour, the nine-headed water serpent of Lerna.
+[[unique]]
+id = "lernaean_hydra"
+name = "The Lernaean Hydra"
+alignment = -8
+depth = [25, 28]
+hp = 260
+armour = 5
+size = "huge"
+footprint = [2, 2]
+color = "#305838"
+body = { heads = 9 }
+attacks = [
+    { part = "head_1", verb = "bites", damage = "1d4" },
+    { part = "head_2", verb = "bites", damage = "1d4" },
+    { part = "head_3", verb = "bites", damage = "1d4" },
+    { part = "head_4", verb = "bites", damage = "1d4" },
+    { part = "head_5", verb = "bites", damage = "1d4" },
+    { part = "head_6", verb = "bites", damage = "1d4" },
+    { part = "head_7", verb = "bites", damage = "1d4" },
+    { part = "head_8", verb = "bites", damage = "1d4" },
+    { part = "head_9", verb = "bites", damage = "1d4" },
+]
+description = "The nine-headed water serpent of Lerna, Heracles's second labour, whose breath fouls the marsh around it. Its poisoned blood tipped his arrows ever after."

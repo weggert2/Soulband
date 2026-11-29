@@ -26,6 +26,7 @@ id = "vampire_spawn"
 name = "vampire spawn"
 glyph = "V"
 color = "#a06070"
+tags = ["undead", "vampire", "humanoid"]
 depth = [11, 17]
 frequency = 3
 hp = 42
@@ -38,17 +39,19 @@ attacks = [
 ]
 description = "A pale, hungry corpse in burial clothes, with a mouth full of needle teeth. It still obeys the one that made it."
 
-# The barrow-wights of the Barrow-downs (Tolkien). Later: their song puts you to sleep.
+# The barrow-wights of the Barrow-downs (Tolkien), with the cold blades of the kings they haunt.
+# Later: their song puts you to sleep.
 [[tier]]
 id = "barrow_wight"
 name = "barrow-wight"
+mythology = "tolkien"
 depth = [12, 18]
 frequency = 3
 hp = 45
 armour = 2
 attacks = [
     { part = "right_arm", verb = "touches", damage = "1d6" },
-    { part = "left_arm", verb = "touches", damage = "1d8" },
+    { part = "left_arm", verb = "touches", damage = "2d6" },
 ]
 gear = [{ slot = "weapon", one_of = ["short_sword"], chance = 80 }]
 description = "A tall dark shape with two cold eyes, wearing the gold and rusted mail of a dead king. Its hand is like ice, and its voice is a song."
@@ -72,6 +75,8 @@ id = "vampire"
 name = "vampire"
 glyph = "V"
 color = "#c03050"
+alignment = -12
+tags = ["undead", "vampire", "humanoid"]
 depth = [24, 31]
 frequency = 3
 hp = 90
@@ -84,10 +89,12 @@ attacks = [
 ]
 description = "A tall, courtly figure in old-fashioned black, red-lipped and casting no reflection. It speaks politely while it decides how to kill you."
 
-# Later: its curse rots wounds; destroy its heart in the canopic jar.
+# D&D's mummy lord, a pharaoh of Egyptian myth. Later: its curse rots wounds; destroy its heart in
+# the canopic jar.
 [[tier]]
 id = "mummy_lord"
 name = "mummy lord"
+mythology = "egyptian"
 glyph = "M"
 color = "#c0a070"
 depth = [28, 34]
@@ -96,8 +103,8 @@ hp = 102
 armour = 4
 speed = 8
 attacks = [
-    { part = "right_arm", verb = "smashes", damage = "3d6" },
-    { part = "left_arm", verb = "smashes", damage = "3d6" },
+    { part = "right_arm", verb = "smashes", damage = "3d8" },
+    { part = "left_arm", verb = "smashes", damage = "3d8" },
 ]
 description = "A dead king in gold-trimmed wrappings, with a dry, terrible dignity. Dust and the smell of spices follow it."
 
@@ -106,6 +113,8 @@ id = "vampire_lord"
 name = "vampire lord"
 glyph = "V"
 color = "#e02040"
+alignment = -12
+tags = ["undead", "vampire", "humanoid"]
 depth = [32, 39]
 frequency = 2
 hp = 114
@@ -123,6 +132,7 @@ id = "lich"
 name = "lich"
 glyph = "L"
 color = "#80c0a0"
+alignment = -14
 depth = [38, 48]
 frequency = 2
 hp = 115

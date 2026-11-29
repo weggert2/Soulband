@@ -1,4 +1,5 @@
-# Spiders. Later: webs, and poison buildup. The Mirkwood spiders and Shelob come deeper.
+# Spiders: eight legs (the spider body). Later: webs, and poison buildup. Tolkien's great spiders
+# are uniques here; the Mirkwood spiders are a tier for later (docs/roster.md, "Family ladders").
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -9,7 +10,7 @@ mythology = "common"
 glyph = "S"
 color = "#806060"
 tile = 0
-body = "arthropod"
+body = "spider"
 size = "small"
 uses_items = false
 intelligence = "animal"
@@ -38,47 +39,151 @@ color = "#604030"
 attacks = [{ part = "head", verb = "bites", damage = "1d8" }]
 description = "A bloated, black-and-ochre spider that waits above the path. Its webs hang between the trees like grey curtains."
 
-# Shelob (Tolkien): the great spider of Cirith Ungol, Ungoliant's last daughter.
+# Tolkien: the spiders of Mirkwood that caught Bilbo's companions. Later: webs.
+[[tier]]
+id = "mirkwood_spider"
+name = "Mirkwood spider"
+mythology = "tolkien"
+intelligence = "human"
+alignment = -6
+depth = [10, 18]
+frequency = 3
+hp = 50
+size = "medium"
+color = "#303040"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "legs", verb = "rakes", damage = "1d6" },
+]
+description = "One of the great black spiders of Mirkwood, Shelob's distant brood, that speak in hissing voices. They hunt in the dark under the trees and hate all that walk on two legs."
+
+# A scorpion is a spider body with two pincers and a tail. Later: poison.
+[[tier]]
+id = "giant_scorpion"
+name = "giant scorpion"
+depth = [10, 16]
+frequency = 3
+hp = 50
+armour = 5
+size = "medium"
+color = "#302820"
+body = { arms = 2, tails = 1 }
+attacks = [
+    { part = "right_arm", verb = "pinches", damage = "1d6" },
+    { part = "left_arm", verb = "pinches", damage = "1d6" },
+    { part = "tail", verb = "stings", damage = "1d10" },
+]
+description = "A black scorpion the size of a cart, with claws like shears and a sting it carries high over its back. It grips with the claws and strikes with the tail."
+
+# Mesopotamian: the scorpion men who guard Mount Mashu in the Epic of Gilgamesh. A man's torso
+# and arms on a scorpion's body, so it wields a weapon.
+[[tier]]
+id = "scorpion_man"
+name = "scorpion man"
+mythology = "mesopotamian"
+intelligence = "human"
+uses_items = true
+alignment = -4
+tags = ["monstrous"]
+depth = [18, 26]
+frequency = 2
+hp = 80
+armour = 5
+size = "large"
+color = "#806030"
+body = { arms = 2, tails = 1 }
+attacks = [
+    { part = "left_arm", verb = "strikes", damage = "1d6" },
+    { part = "tail", verb = "stings", damage = "3d6" },
+]
+gear = [{ slot = "weapon", one_of = ["battle_axe", "trident"], chance = 100 }]
+description = "A man from the waist up and a giant scorpion below, a keeper of the mountain gate of the rising sun in the Epic of Gilgamesh. It fights with an axe and its sting."
+
+# D&D: a drow cursed by Lolth into a spider from the waist down. Two blades and a bite.
+[[tier]]
+id = "drider"
+name = "drider"
+mythology = "dnd"
+intelligence = "human"
+uses_items = true
+alignment = -8
+tags = ["elf", "spider"]
+biomes = ["cave"]
+depth = [22, 30]
+frequency = 2
+hp = 90
+armour = 4
+size = "large"
+color = "#403850"
+body = { arms = 2 }
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "legs", verb = "stabs", damage = "2d8" },
+]
+gear = [
+    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "offhand", one_of = ["short_sword"], chance = 100 },
+]
+description = "A drow who failed Lolth's test, remade from the waist down as a giant black spider. It hates its old people almost as much as it hates you."
+
+# Shelob (Tolkien): the great spider of Cirith Ungol, Ungoliant's last daughter, an evil and
+# cunning spirit rather than an animal. She stung Frodo; a tail stands for the sting at the end of
+# her body.
 [[unique]]
 id = "shelob"
 name = "Shelob, Spider of Darkness"
-tier = "giant_forest_spider"
 mythology = "tolkien"
+intelligence = "human"
+alignment = -12
+tags = ["spider"]
 depth = [24, 28]
 hp = 320
 armour = 6
 size = "huge"
 footprint = [2, 2]
 color = "#504040"
-attacks = [{ part = "head", verb = "stings", damage = "4d8" }]
+body = { tails = 1 }
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "tail", verb = "stings", damage = "2d6" },
+]
 description = "A vast, bloated spider with clustered eyes like green lamps, older than the Dark Lord's tower. Her lair stinks of old meals."
 
-# Ungoliant (Tolkien): the spirit of darkness in spider form who drained the Two Trees. Later:
-# she eats light, and the level around her goes dark.
+# Ungoliant (Tolkien): the spirit of darkness in spider form who drained the Two Trees and once
+# bargained with Morgoth himself. Later: she eats light, and the level around her goes dark.
 [[unique]]
 id = "ungoliant"
 name = "Ungoliant, the Unlight"
-tier = "giant_forest_spider"
 mythology = "tolkien"
+intelligence = "genius"
+alignment = -18
+tags = ["spider", "monstrous"]
 depth = [36, 40]
 hp = 500
 armour = 8
 size = "giant"
 footprint = [3, 3]
 color = "#503050"
-attacks = [{ part = "head", verb = "bites", damage = "6d8" }]
+attacks = [
+    { part = "head", verb = "bites", damage = "6d8" },
+    { part = "legs", verb = "clutches", damage = "2d8" },
+]
 description = "Not a spider so much as a hunger wearing one, wrapped in a web of darkness that light cannot pierce."
 
 # Arachne (Greek, Ovid's Metamorphoses): the weaver who out-wove Athena and was turned into a
-# spider. Later: a woman's body on a spider's (a torso and arms on eight legs), and webs that show pictures.
+# spider. Ovid makes her all spider, as here; Crawl's Arachne is a woman's body on a spider's,
+# which would be `body = { arms = 2 }`. Later: webs that show pictures.
 [[unique]]
 id = "arachne"
 name = "Arachne, the Weaver"
-tier = "giant_forest_spider"
 mythology = "greek"
+intelligence = "human"
+alignment = -6
+tags = ["spider"]
 depth = [16, 19]
 hp = 140
+size = "medium"
 armour = 3
 color = "#c0a0e0"
-attacks = [{ part = "head", verb = "bites", damage = "2d6" }]
+attacks = [{ part = "head", verb = "bites", damage = "3d8" }]
 description = "A spider as big as a pony, with a woman's sorrowful face among its eyes. The webs around her are woven into pictures of the gods behaving badly."

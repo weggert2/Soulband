@@ -1,0 +1,64 @@
+# Kobolds (D&D, Angband's 'k'): small, scaly, dog-faced cave folk, cowards alone and bullies in
+# a crowd. Later: Angband's kobold shamans, once spells are in.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "kobold"
+name = "Kobolds"
+mythology = "dnd"
+glyph = "k"
+color = "#a06040"
+tile = 0
+body = "humanoid"
+size = "small"
+uses_items = true
+intelligence = "human"
+alignment = -3
+tags = ["humanoid"]
+biomes = ["cave", "dungeon"]
+
+# Angband's small kobold (depth 1).
+[[tier]]
+id = "small_kobold"
+name = "small kobold"
+depth = [1, 4]
+frequency = 6
+hp = 6
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
+gear = [{ slot = "weapon", one_of = ["spear", "dagger"], chance = 70 }]
+description = "A small, scaly, dog-faced creature with a yappy voice and a spear it has not quite learned to use. Kobolds are cowards alone and bullies in a crowd."
+
+# Angband's large kobold (depth 13), moved up the ladder.
+[[tier]]
+id = "large_kobold"
+name = "large kobold"
+depth = [3, 8]
+frequency = 5
+hp = 16
+size = "medium"
+color = "#905030"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["spear", "club", "hand_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+description = "A kobold as big as a man, heavy in the shoulders and proud of it. It bosses the smaller kobolds around and leads the charge."
+
+# Angband depth 15.
+[[unique]]
+id = "mughash"
+name = "Mughash the Kobold Lord"
+tier = "large_kobold"
+alignment = -4
+depth = [3, 6]
+hp = 35
+armour = 1
+size = "medium"
+color = "#c07040"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+    { slot = "head", one_of = ["leather_cap"], chance = 100 },
+]
+description = "The Kobold Lord, a hulking brute in a scavenged helmet who rules the warrens with an axe and a loud voice. The other kobolds do what he says."

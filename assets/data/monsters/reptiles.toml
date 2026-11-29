@@ -1,0 +1,70 @@
+# Reptiles: lizards and crocodiles. Angband's reptiles are 'R'. Later: Angband's basilisks and
+# salamanders, once gazes and fire are in.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "reptile"
+name = "Reptiles"
+mythology = "common"
+glyph = "R"
+color = "#507040"
+tile = 0
+body = "quadruped"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["cave", "swamp"]
+
+# Angband's night lizard (depth 6).
+[[tier]]
+id = "night_lizard"
+name = "night lizard"
+depth = [2, 7]
+frequency = 4
+hp = 15
+color = "#283028"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d6" },
+    { part = "forelegs", verb = "claws", damage = "1d3" },
+]
+description = "A black lizard the size of a dog that hunts in the dark of the caves. Its eyes catch your light long before you see the rest of it."
+
+# Hawaiian: the mo'o, giant lizard spirits that guard fishponds and freshwater pools.
+[[tier]]
+id = "moo"
+name = "mo'o"
+mythology = "polynesian"
+tags = ["animal", "monstrous"]
+depth = [18, 26]
+frequency = 2
+hp = 80
+armour = 5
+size = "huge"
+footprint = [2, 2]
+color = "#202820"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
+]
+description = "A giant black lizard of Hawaiian legend, long as a canoe, that guards fishponds and freshwater pools. It is a spirit as much as an animal, and it remembers every slight."
+
+# Peter Pan: the crocodile that ate Captain Hook's hand.
+[[unique]]
+id = "the_crocodile"
+name = "The Crocodile"
+mythology = "pirate"
+alignment = -3
+depth = [14, 18]
+hp = 135
+speed = 9
+armour = 6
+size = "large"
+color = "#406030"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d6" },
+    { part = "tail", verb = "lashes", damage = "1d8" },
+]
+description = "The great crocodile that ate Captain Hook's hand and liked it so much that it has followed him ever since. It swallowed a clock, which still ticks inside it."

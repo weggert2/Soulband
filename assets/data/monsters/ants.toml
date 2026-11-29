@@ -1,0 +1,46 @@
+# Giant ants (Angband's 'a'). Later: Angband's army ants come in packs and eat weaker monsters.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "ant"
+name = "Giant ants"
+mythology = "common"
+glyph = "a"
+color = "#704030"
+tile = 0
+body = "arthropod"
+size = "small"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal", "insect"]
+biomes = ["cave", "forest"]
+
+# Angband's soldier ant (depth 1).
+[[tier]]
+id = "soldier_ant"
+name = "soldier ant"
+depth = [1, 4]
+frequency = 5
+hp = 6
+color = "#603020"
+attacks = [{ part = "head", verb = "bites", damage = "1d4" }]
+description = "An ant the size of a cat, with mandibles that can take off a finger. Where there is one, the nest is never far away."
+
+# Angband's giant fire ant (depth 35). A sting in its tail.
+[[tier]]
+id = "giant_fire_ant"
+name = "giant fire ant"
+depth = [16, 21]
+frequency = 3
+hp = 50
+armour = 4
+size = "medium"
+color = "#d03010"
+body = { tails = 1 }
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "tail", verb = "stings", damage = "2d6" },
+]
+description = "A red ant as big as a pony, whose sting burns like a hot iron. Its nest is a maze of scorched tunnels."

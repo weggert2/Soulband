@@ -1,4 +1,5 @@
-# Centipedes. Later: Brogue's centipede bite causes weakness.
+# Centipedes: an arthropod with twenty legs (a real giant centipede has over forty, but a body
+# holds at most 27 parts of a kind). Later: Brogue's centipede bite causes weakness.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -9,7 +10,7 @@ mythology = "common"
 glyph = "c"
 color = "#c0a040"
 tile = 0
-body = "arthropod"
+body = { template = "arthropod", legs = 20 }
 size = "small"
 uses_items = false
 intelligence = "animal"
@@ -24,4 +25,22 @@ depth = [2, 6]
 frequency = 5
 hp = 12
 attacks = [{ part = "head", verb = "bites", damage = "1d4" }]
-description = "A yellow centipede as long as a man, rippling over the stones on a hundred legs."
+description = "A yellow centipede as long as a man, rippling over the stones on a score of legs."
+
+# Angband's stegocentipede (depth 13): fast, armoured, with a sting in the tail.
+[[tier]]
+id = "stegocentipede"
+name = "stegocentipede"
+depth = [4, 9]
+frequency = 3
+hp = 28
+speed = 12
+armour = 3
+size = "medium"
+color = "#a08040"
+body = { tails = 1 }
+attacks = [
+    { part = "head", verb = "bites", damage = "1d6" },
+    { part = "tail", verb = "stings", damage = "1d6" },
+]
+description = "A centipede longer than a man, armoured in plates like a stegosaur and fast for its size. It bites with its jaws and stings with its tail."

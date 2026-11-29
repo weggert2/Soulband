@@ -31,7 +31,7 @@ attacks = [
     { part = "right_arm", verb = "claws", damage = "1d6" },
     { part = "left_arm", verb = "claws", damage = "1d6" },
 ]
-description = "A wretched crone with weed-tangled hair and scaly skin, dripping pond water. She is so ugly that the sight of her can stop your heart."
+description = "A wretched crone with weed-tangled hair and scaly skin, dripping seawater. She is so ugly that the sight of her can stop your heart."
 
 [[tier]]
 id = "green_hag"
@@ -72,15 +72,21 @@ attacks = [
 ]
 description = "A tall, blue-skinned hag with iron teeth and iron nails, strong enough to crush you in a hug. She leads gangs of ogres and calls them her children."
 
-# Jenny Greenteeth (English folklore): the river hag who pulls children under the duckweed.
+# Jenny Greenteeth (English folklore): the river hag who pulls children under the duckweed. Her
+# green teeth bite as well as her claws tear.
 [[unique]]
 id = "jenny_greenteeth"
 name = "Jenny Greenteeth"
 tier = "sea_hag"
-mythology = "fairy_tale"
+mythology = "english"
 depth = [4, 7]
 hp = 50
 color = "#40a040"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d6" },
+    { part = "left_arm", verb = "claws", damage = "1d6" },
+    { part = "head", verb = "bites", damage = "1d4" },
+]
 description = "A hag with long green teeth and green skin, lurking under the duckweed of a still pond. Children are told never to go near the water, because she is waiting."
 
 # Black Annis (Leicestershire folklore): the blue-faced hag of the Dane Hills, who clawed her cave
@@ -89,7 +95,7 @@ description = "A hag with long green teeth and green skin, lurking under the duc
 id = "black_annis"
 name = "Black Annis"
 tier = "annis_hag"
-mythology = "fairy_tale"
+mythology = "english"
 depth = [12, 15]
 hp = 100
 color = "#3050a0"

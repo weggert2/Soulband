@@ -1,0 +1,53 @@
+# Dwarves (Tolkien): Angband's eastern clans, who have no love for Durin's folk, and Gimli of the
+# Fellowship. Stocky enough that they wear man-sized armour.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "dwarf"
+name = "Dwarves"
+mythology = "tolkien"
+glyph = "h"
+color = "#b08060"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 0
+tags = ["dwarf", "humanoid"]
+biomes = ["cave"]
+
+# Angband's stonefoot warrior (depth 10).
+[[tier]]
+id = "stonefoot_warrior"
+name = "stonefoot warrior"
+alignment = -4
+depth = [3, 8]
+frequency = 4
+hp = 20
+armour = 1
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["battle_axe", "hand_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour", "chain_mail"], chance = 60 },
+    { slot = "head", one_of = ["iron_helm"], chance = 40 },
+]
+description = "A dwarf of the eastern Stonefoot clan, who has no love for the folk of Durin and less for you. He swings his axe the way his father did, and his father before him."
+
+[[unique]]
+id = "gimli"
+name = "Gimli, son of Gloin"
+alignment = 5
+tags = ["dwarf", "humanoid", "hero"]
+depth = [15, 19]
+hp = 140
+armour = 3
+color = "#a06040"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["battle_axe"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "Gimli son of Gloin of the Lonely Mountain, a dwarf of the Fellowship who counts his kills against Legolas. He swings a heavy axe in each hand and never gives ground."

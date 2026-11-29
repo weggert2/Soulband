@@ -71,6 +71,7 @@ description = "A huge, flat-footed troll with a chain on its neck where the orcs
 [[tier]]
 id = "olog_hai"
 name = "olog-hai"
+alignment = -8
 depth = [20, 28]
 frequency = 3
 hp = 81

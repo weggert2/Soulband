@@ -1,13 +1,14 @@
 # Golems (D&D and Jewish folklore): mindless guardians of flesh, clay, stone and iron. Depths from
 # D&D challenge ratings (see "Depth from challenge rating" in docs/monsters.md). Brainless, so
-# they never flee. Later: each has a weakness and an immunity (fire, lightning, rust).
+# they never flee. All are large, as in D&D, so one tile each. Later: each has a weakness and an
+# immunity (fire, lightning, rust).
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
 [family]
 id = "golem"
 name = "Golems"
-mythology = "common"
+mythology = "dnd"
 glyph = "g"
 color = "#a08060"
 tile = 0
@@ -33,9 +34,11 @@ attacks = [
 ]
 description = "A hulking body stitched together from many dead ones, with mismatched eyes. Lightning makes it stronger."
 
+# The golem of Jewish folklore, brought to life by a holy word written on it.
 [[tier]]
 id = "clay_golem"
 name = "clay golem"
+mythology = "jewish"
 color = "#a07050"
 depth = [16, 23]
 frequency = 3
@@ -70,7 +73,6 @@ depth = [30, 38]
 frequency = 2
 hp = 148
 armour = 8
-size = "huge"
 attacks = [
     { part = "right_arm", verb = "slams", damage = "3d10" },
     { part = "left_arm", verb = "slams", damage = "3d10" },

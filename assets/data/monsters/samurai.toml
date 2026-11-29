@@ -1,4 +1,4 @@
-# Samurai and swordmasters (history and legend, Japan). For now only hand-made uniques.
+# Samurai and swordmasters (history and legend, Japan). For now only uniques.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -17,7 +17,7 @@ alignment = 0
 tags = ["human", "humanoid"]
 
 # Miyamoto Musashi fought with two swords at once. Both are items, so both can be disarmed
-# (a later spec), unlike Azog's blade arm; disarmed, he punches.
+# (a later spec), unlike the blade driven through Azog's arm; disarmed, he punches.
 [[unique]]
 id = "musashi"
 name = "Miyamoto Musashi"
@@ -31,3 +31,47 @@ gear = [
     { slot = "offhand", one_of = ["wakizashi"], chance = 100 },
 ]
 description = "A wandering swordsman in a plain, travel-worn robe, a long sword in one hand and a short one in the other. He has never lost a duel."
+
+# Musashi's rival, killed by him on Ganryu island in 1612. His nodachi is two-handed.
+[[unique]]
+id = "sasaki_kojiro"
+name = "Sasaki Kojiro"
+depth = [15, 18]
+hp = 135
+speed = 12
+armour = 1
+color = "#a0a0c0"
+gear = [{ slot = "weapon", one_of = ["greatsword"], chance = 100 }]
+description = "Musashi's great rival, master of the swallow cut, whose sword is so long that it is called the Drying Pole. They met on Ganryu island, and Kojiro lost."
+
+# A woman warrior of the Genpei War (Heike Monogatari). Her naginata is a glaive.
+[[unique]]
+id = "tomoe_gozen"
+name = "Tomoe Gozen"
+alignment = 2
+depth = [12, 15]
+hp = 110
+armour = 2
+color = "#c04040"
+gear = [
+    { slot = "weapon", one_of = ["glaive"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "A woman warrior of the Genpei War, a fine archer and a finer swordswoman, worth a thousand ordinary soldiers. She once took an enemy's head from his saddle."
+
+# The Heian warrior who killed the oni king Shuten-doji. Later: deadly to demons.
+[[unique]]
+id = "minamoto_no_raiko"
+name = "Minamoto no Raiko"
+alignment = 8
+tags = ["human", "humanoid", "hero"]
+depth = [22, 26]
+hp = 215
+armour = 3
+color = "#c0c0e0"
+gear = [
+    { slot = "weapon", one_of = ["katana"], chance = 100 },
+    { slot = "offhand", one_of = ["wakizashi"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The Heian warrior who led his four guardian kings against the demon Shuten-doji and took his head. Oni and spirits fear his sword Doji-giri."

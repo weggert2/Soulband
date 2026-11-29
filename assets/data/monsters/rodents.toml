@@ -16,9 +16,11 @@ alignment = 0
 tags = ["animal", "rodent"]
 biomes = ["cave", "dungeon"]
 
+# Dog-sized, so small; the family stays tiny for ordinary rats.
 [[tier]]
 id = "giant_rat"
 name = "giant rat"
+size = "small"
 depth = [1, 4]
 frequency = 10
 hp = 6

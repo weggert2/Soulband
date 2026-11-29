@@ -23,8 +23,11 @@ toml = { version = "=1.2.3", default-features = false, features = [
     "serde",
     "parse",
 ] }
-# Enum helpers: iterate over every variant, and variant names as strings
-strum = { version = "=0.28.0", features = ["derive"] }
+
+[workspace.lints.clippy]
+# A module's `# Rules` list lines its rules up in one column after the test names (see the
+# module docs), and this lint reads the wrapped lines of that column as over-indented.
+doc_overindented_list_items = "allow"
 
 [profile.dev]
 opt-level = 1

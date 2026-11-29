@@ -12,8 +12,10 @@ rand.workspace = true
 chacha20.workspace = true
 hecs.workspace = true
 serde.workspace = true
-strum.workspace = true
 toml.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints]
+workspace = true

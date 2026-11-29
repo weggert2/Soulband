@@ -1,4 +1,4 @@
-# Men who served the Enemy (Tolkien): Easterlings, corsairs and traitors. For now only hand-made
+# Men who served the Enemy (Tolkien): Easterlings, corsairs and traitors. For now only
 # uniques; Easterling and corsair tiers can join them later. Ulfang's sons, Ulfast and Ulwarth,
 # should come with him once uniques can bring an escort (see "Later: escorts" in
 # docs/monsters.md).
@@ -20,27 +20,62 @@ alignment = -6
 tags = ["human", "humanoid"]
 biomes = ["dungeon"]
 
+# Angband's Easterlings: the men of the East who came west at Morgoth's call.
+[[tier]]
+id = "easterling_warrior"
+name = "Easterling warrior"
+depth = [4, 9]
+frequency = 4
+hp = 20
+color = "#a07040"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["battle_axe", "scimitar", "spear"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 30 },
+    { slot = "body", one_of = ["leather_armour", "chain_mail"], chance = 50 },
+]
+description = "A swarthy warrior of the East in scale and leather, one of the many peoples who came west at Morgoth's call. They fight for plunder, and there are always more of them."
+
+[[tier]]
+id = "easterling_champion"
+name = "Easterling champion"
+depth = [10, 15]
+frequency = 3
+hp = 40
+armour = 1
+color = "#806030"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 100 },
+]
+description = "A veteran of the Easterling hosts, scarred and bearded, who has outlived three chieftains and served them all. He fights with an axe in one hand and a blade in the other."
+
 # Ulfang the Black: the Easterling chief who swore to the Elves and betrayed them at the Battle of
-# Unnumbered Tears.
+# Unnumbered Tears. Angband's Ulfang hits four times a turn; here he has a weapon in each hand.
 [[unique]]
 id = "ulfang"
 name = "Ulfang the Black"
+alignment = -7
 depth = [16, 19]
 hp = 150
 armour = 2
 color = "#404040"
 attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
 gear = [
-    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
-    { slot = "offhand", one_of = ["buckler"], chance = 100 },
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
     { slot = "body", one_of = ["leather_armour"], chance = 100 },
     { slot = "head", one_of = ["iron_helm"], chance = 100 },
 ]
 carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
-description = "A short, swarthy chieftain dressed all in black, with a curved sword and a friendly smile. He once swore loyalty to the Elves, and was paid by their enemy the whole time."
+description = "A short, swarthy chieftain dressed all in black, with an axe, a curved sword and a friendly smile. He once swore loyalty to the Elves, and was paid by their enemy the whole time."
 
 # Castamir the Usurper: he seized the crown of Gondor in the Kin-strife, and his sons fled to
-# Umbar and became the Corsairs. Later: he casts bolts and escapes by water.
+# Umbar and became the Corsairs. In Angband he casts frost, fire and lightning bolts; until
+# monster spells exist, a bolt is a natural attack on his free left hand (as the Engineer's guns
+# are). Later: real bolts, and he escapes by water.
 [[unique]]
 id = "castamir"
 name = "Castamir the Usurper"
@@ -48,11 +83,44 @@ depth = [18, 21]
 hp = 150
 armour = 2
 color = "#3060a0"
-attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+attacks = [
+    { part = "right_arm", verb = "punches", damage = "1d4" },
+    { part = "left_arm", verb = "hurls a bolt of lightning at", damage = "2d8" },
+]
 gear = [
     { slot = "weapon", one_of = ["scimitar"], chance = 100 },
-    { slot = "offhand", one_of = ["buckler"], chance = 100 },
     { slot = "body", one_of = ["leather_armour"], chance = 100 },
 ]
 carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
 description = "A tall, cold-eyed lord in the salt-stained finery of a sea captain, wearing a crown he took by force. He trusts no one and keeps a ship waiting."
+
+# Tolkien: Brodda, who took Hurin's lands and kin after the Nirnaeth (Angband depth 9).
+[[unique]]
+id = "brodda"
+name = "Brodda, the Easterling"
+tier = "easterling_warrior"
+depth = [3, 6]
+hp = 35
+armour = 1
+color = "#b08050"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 100 },
+]
+description = "An Easterling chieftain who seized the lands and the kin of Hurin's people after the Nirnaeth. He takes what he likes and dares anyone to object."
+
+# Tolkien: the last king of Numenor.
+[[unique]]
+id = "ar_pharazon"
+name = "Ar-Pharazon the Golden"
+depth = [27, 30]
+hp = 250
+armour = 4
+color = "#e0c040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "The last and proudest king of Numenor, who humbled Sauron and was corrupted by him in turn. He sailed to make war on the gods themselves, and the sea took his kingdom."

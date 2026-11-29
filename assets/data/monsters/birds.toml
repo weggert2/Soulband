@@ -37,3 +37,58 @@ speed = 15
 color = "#b08040"
 attacks = [{ part = "legs", verb = "rakes", damage = "1d5" }]
 description = "A red-brown hawk that drops from the canopy talons first, then is gone again."
+
+# Angband's blood falcon (depth 20): a raptor that hunts people.
+[[tier]]
+id = "blood_falcon"
+name = "blood falcon"
+depth = [8, 13]
+frequency = 3
+hp = 20
+speed = 17
+color = "#c02020"
+attacks = [
+    { part = "legs", verb = "rakes", damage = "2d4" },
+    { part = "head", verb = "tears", damage = "1d6" },
+]
+description = "A red-feathered falcon bred to hunt men rather than hares. It drops out of the dark with its talons open."
+
+# The Arabian Nights: Sindbad's roc, which feeds elephants to its young. Later: picks you up and
+# drops you.
+[[tier]]
+id = "roc"
+name = "roc"
+mythology = "arabian"
+depth = [28, 36]
+frequency = 2
+hp = 140
+speed = 12
+armour = 3
+size = "giant"
+footprint = [3, 3]
+color = "#b08850"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "legs", verb = "seizes", damage = "3d6" },
+]
+description = "A bird so vast it nests on mountains and feeds elephants to its young, as Sindbad found to his cost. Its wings fill the cavern from wall to wall."
+
+# Jewish legend: the king of birds, as Behemoth is king of beasts and Leviathan of the sea.
+[[unique]]
+id = "ziz"
+name = "The Ziz"
+mythology = "jewish"
+tags = ["bird", "monstrous"]
+biomes = ["cave"]
+depth = [40, 43]
+hp = 400
+speed = 12
+armour = 6
+size = "giant"
+footprint = [3, 3]
+color = "#d8d0b0"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d8" },
+    { part = "legs", verb = "rakes", damage = "4d6" },
+]
+description = "The king of birds from Jewish legend, so large that its feet rest on the earth while its head touches the sky. When it spreads its wings, the sun goes dark."

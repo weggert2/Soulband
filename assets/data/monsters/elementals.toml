@@ -8,7 +8,7 @@
 [family]
 id = "elemental"
 name = "Elementals"
-mythology = "common"
+mythology = "dnd"
 glyph = "E"
 color = "#c0c0c0"
 tile = 0
@@ -17,6 +17,7 @@ size = "large"
 uses_items = false
 intelligence = "animal"
 alignment = 0
+tags = ["elemental"]
 biomes = ["cave"]
 
 [[tier]]
@@ -40,7 +41,7 @@ hp = 63
 armour = 6
 speed = 8
 attacks = [{ part = "mass", verb = "pounds", damage = "2d10" }]
-description = "A shambling hulk of rock and soil with fists like boulders. It rises out of the floor and sinks back into the walls."
+description = "A shambling, faceless hulk of rock and soil that heaves itself up out of the floor. When it is done with you, it sinks back into the walls."
 
 [[tier]]
 id = "fire_elemental"

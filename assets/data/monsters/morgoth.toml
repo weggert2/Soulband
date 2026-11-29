@@ -15,7 +15,7 @@ size = "giant"
 uses_items = true
 intelligence = "genius"
 alignment = -20
-tags = ["giant", "humanoid"]
+tags = ["vala"]
 footprint = [3, 3]
 
 # In The Silmarillion he duels Fingolfin with Grond and a great black shield, under the Iron

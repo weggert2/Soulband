@@ -1,7 +1,7 @@
 # Angels (Christian and Abrahamic): four of the choirs and the named archangels. Depths from D&D
 # challenge ratings (deva, planetar, solar; see "Depth from challenge rating" in
 # docs/monsters.md). Lawful: killing them will cost lawful standing and please chaotic gods
-# (docs/quests.md).
+# (docs/quests.md), and the higher the choir, the more it costs (alignment +10 to +20).
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -17,12 +17,13 @@ size = "large"
 uses_items = true
 intelligence = "genius"
 alignment = 15
-tags = ["holy", "humanoid"]
+tags = ["holy", "angel"]
 
 # D&D's deva. Later: won't attack the righteous first.
 [[tier]]
 id = "angel"
 name = "angel"
+alignment = 10
 depth = [18, 26]
 frequency = 2
 hp = 62
@@ -35,20 +36,22 @@ description = "A tall, grave figure with white wings and a face too beautiful to
 [[tier]]
 id = "power"
 name = "power"
+alignment = 13
 depth = [28, 35]
 frequency = 2
 hp = 85
 armour = 4
 color = "#e0f0d0"
-attacks = [{ part = "wings", verb = "buffets", damage = "2d6" }]
+attacks = [{ part = "wings", verb = "buffets", damage = "3d6" }]
 gear = [{ slot = "weapon", one_of = ["flame_sword"], chance = 100 }]
 description = "A warrior angel in green-gold mail, one of the choir that holds back the demons. Its skin shines like polished emerald."
 
 # "He placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every
-# way" (Genesis 3:24).
+# way" (Genesis 3:24). Ezekiel's cherubim have four faces on one head, and four wings.
 [[tier]]
 id = "cherub"
 name = "cherub"
+alignment = 16
 depth = [35, 43]
 frequency = 2
 hp = 126
@@ -56,14 +59,17 @@ armour = 5
 size = "huge"
 footprint = [2, 2]
 color = "#f0e0a0"
-attacks = [{ part = "wings", verb = "buffets", damage = "3d6" }]
+body = { wings = 4 }
+attacks = [{ part = "wings", verb = "buffets", damage = "4d8" }]
 gear = [{ slot = "weapon", one_of = ["flame_sword"], chance = 100 }]
 description = "A great guardian with four faces (a man's, a lion's, an ox's and an eagle's) and four wings, holding a flaming sword that turns every way."
 
-# D&D's solar. Later: a fire aura.
+# D&D's solar, with Isaiah's six wings (Isaiah 6:2). No weapon: its hands and wings burn. Later: a
+# fire aura.
 [[tier]]
 id = "seraph"
 name = "seraph"
+alignment = 17
 depth = [42, 50]
 frequency = 2
 hp = 147
@@ -71,16 +77,23 @@ armour = 6
 size = "huge"
 footprint = [2, 2]
 color = "#ffe060"
+body = { wings = 6 }
 attacks = [
     { part = "wings", verb = "burns", damage = "4d8" },
-    { part = "right_arm", verb = "burns", damage = "4d8" },
-    { part = "left_arm", verb = "burns", damage = "4d8" },
+    { part = "right_arm", verb = "burns", damage = "3d8" },
+    { part = "left_arm", verb = "burns", damage = "3d8" },
 ]
 description = "A being of living fire with six wings: two cover its face, two its feet, and with two it flies. It burns to look at."
 
+# The named archangels (Old Angband 3.0 had Uriel, Azriel and Gabriel). Each fights with a weapon
+# in its right hand; the free left hand and the wings strike too.
+
+# Uriel (Jewish and Christian tradition, often named as the cherub with the flaming sword at
+# Eden's gate).
 [[unique]]
 id = "uriel"
 name = "Uriel, Angel of Fire"
+alignment = 17
 depth = [33, 37]
 hp = 420
 speed = 12
@@ -89,10 +102,13 @@ color = "#ffd040"
 attacks = [
     { part = "right_arm", verb = "strikes", damage = "1d6" },
     { part = "left_arm", verb = "strikes", damage = "1d6" },
+    { part = "wings", verb = "burns", damage = "3d6" },
 ]
 gear = [{ slot = "weapon", one_of = ["sword_of_flame"], chance = 100 }]
 description = "The archangel who stands at the gate of Eden with a flaming sword. He does not ask why you have come."
 
+# Azriel, Azrael (Jewish and Islamic tradition): the angel of death, who parts souls from bodies.
+# Being large, he swings the scythe in one hand (Titan's Grip) and keeps the other for his touch.
 [[unique]]
 id = "azriel"
 name = "Azriel, Angel of Death"
@@ -101,13 +117,19 @@ hp = 450
 speed = 12
 armour = 8
 color = "#a0a0b0"
-attacks = [{ part = "right_arm", verb = "touches", damage = "2d6" }]
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "2d6" },
+    { part = "left_arm", verb = "touches", damage = "4d6" },
+]
 gear = [{ slot = "weapon", one_of = ["black_scythe"], chance = 100 }]
 description = "A grey-winged angel with too many eyes, carrying a scythe. Everyone meets him eventually; you are early."
 
+# Gabriel (the Bible and the Quran): the messenger angel of the Annunciation, whose horn in later
+# tradition announces the end of the world. Later: one blast of it calls every angel on the level.
 [[unique]]
 id = "gabriel"
 name = "Gabriel, the Messenger"
+alignment = 18
 depth = [41, 45]
 hp = 520
 speed = 13
@@ -116,15 +138,18 @@ color = "#fff0c0"
 attacks = [
     { part = "right_arm", verb = "strikes", damage = "1d6" },
     { part = "left_arm", verb = "strikes", damage = "1d6" },
+    { part = "wings", verb = "buffets", damage = "3d6" },
 ]
 gear = [{ slot = "weapon", one_of = ["heavenly_spear"], chance = 100 }]
-description = "A radiant archangel with a horn at his belt. Later: one blast of it calls every angel on the level."
+description = "A radiant archangel with a golden horn at his belt, the herald of heaven. He brings news, and today the news is for you."
 
 # Michael is not in Angband (which had Uriel, Azriel and Gabriel); Soulband adds him as the
-# leader of the heavenly host and the great lawful sin to kill.
+# leader of the heavenly host (Revelation 12, where he casts down the dragon) and the great lawful
+# sin to kill. His shield takes his left hand, so only his sword and wings strike.
 [[unique]]
 id = "michael"
 name = "Michael, the Archangel"
+alignment = 20
 depth = [46, 49]
 hp = 700
 speed = 13
@@ -132,7 +157,10 @@ armour = 12
 size = "huge"
 footprint = [2, 2]
 color = "#ffffff"
-attacks = [{ part = "right_arm", verb = "strikes", damage = "2d6" }]
+attacks = [
+    { part = "right_arm", verb = "strikes", damage = "2d6" },
+    { part = "wings", verb = "buffets", damage = "4d8" },
+]
 gear = [
     { slot = "weapon", one_of = ["archangels_sword"], chance = 100 },
     { slot = "offhand", one_of = ["archangels_shield"], chance = 100 },

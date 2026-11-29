@@ -1,0 +1,118 @@
+# Warriors: the fighters among Angband's "people" (novice warrior to berserker) and Odin's
+# einherjar. Angband's mages, priests, archers and thieves wait for spells, shooting and
+# stealing.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "warrior"
+name = "Warriors"
+mythology = "common"
+glyph = "p"
+color = "#c08060"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 0
+tags = ["human", "humanoid"]
+biomes = ["dungeon"]
+
+[[tier]]
+id = "novice_warrior"
+name = "novice warrior"
+depth = [1, 6]
+frequency = 5
+hp = 10
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d2" }]
+gear = [
+    { slot = "weapon", one_of = ["short_sword", "club", "dagger"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 40 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+description = "A young sellsword with a cheap blade and a borrowed shield, come to make a name in the dungeon. Most of them never come back up."
+
+[[tier]]
+id = "swordsman"
+name = "swordsman"
+depth = [4, 9]
+frequency = 4
+hp = 20
+color = "#a0a0c0"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["longsword"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 50 },
+    { slot = "body", one_of = ["leather_armour"], chance = 70 },
+]
+description = "A trained swordsman who fights with his blade and his feet, always moving, always testing your guard. He has done this for money for years."
+
+[[tier]]
+id = "blackguard"
+name = "blackguard"
+alignment = -6
+depth = [7, 12]
+frequency = 3
+hp = 30
+armour = 1
+color = "#404048"
+gear = [
+    { slot = "weapon", one_of = ["iron_flail", "mace"], chance = 100 },
+    { slot = "offhand", one_of = ["buckler"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "A knight who swore his oaths to darkness, in black-lacquered mail with a spiked flail. Cruelty is the only virtue he still keeps."
+
+[[tier]]
+id = "hardened_warrior"
+name = "hardened warrior"
+alignment = -6
+depth = [10, 15]
+frequency = 3
+hp = 40
+armour = 1
+color = "#906040"
+gear = [
+    { slot = "weapon", one_of = ["battle_axe", "greatsword", "great_maul"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+    { slot = "head", one_of = ["iron_helm"], chance = 70 },
+]
+description = "A grizzled fighter who has survived more battles than he can count by being harder than everyone else in them. He carries his scars like medals."
+
+# Norse berserkers, who fought in a trance of rage (Angband's berserker, depth 40).
+[[tier]]
+id = "berserker"
+name = "berserker"
+mythology = "norse"
+depth = [20, 25]
+frequency = 2
+hp = 65
+speed = 12
+color = "#a04030"
+attacks = [{ part = "head", verb = "bites", damage = "1d6" }]
+gear = [
+    { slot = "weapon", one_of = ["battle_axe"], chance = 100 },
+    { slot = "offhand", one_of = ["battle_axe"], chance = 100 },
+]
+description = "A Norse warrior who works himself into a frenzy until he feels neither pain nor fear, howling and biting like a beast. He fights with an axe in each hand."
+
+# Norse: Odin's chosen dead, who fight all day and feast all night in Valhalla. Later: they rise
+# once more after falling.
+[[tier]]
+id = "einherjar"
+name = "einherjar"
+mythology = "norse"
+alignment = 4
+tags = ["human", "holy"]
+depth = [24, 30]
+frequency = 2
+hp = 80
+armour = 2
+color = "#c0b080"
+gear = [
+    { slot = "weapon", one_of = ["glaive"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+    { slot = "head", one_of = ["great_helm"], chance = 100 },
+]
+description = "One of Odin's chosen warriors, fallen in battle and carried to Valhalla, who fights all day and feasts all night. Death holds no fear for those who have already died."

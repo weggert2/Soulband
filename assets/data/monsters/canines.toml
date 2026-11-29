@@ -1,4 +1,4 @@
-# Dogs and wolves of the forest levels, and three uniques built on them.
+# Dogs and wolves of the forest levels, and named dogs and wolves.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -43,6 +43,8 @@ description = "A grey forest wolf, patient and clever. It circles before it clos
 [[tier]]
 id = "warg"
 name = "warg"
+mythology = "tolkien"
+alignment = -4
 depth = [8, 14]
 frequency = 4
 hp = 35
@@ -52,11 +54,91 @@ color = "#504838"
 attacks = [{ part = "head", verb = "bites", damage = "2d6" }]
 description = "A huge, dark-furred wolf with a cruel, knowing look. It hunts with orcs and understands their speech."
 
+# Aztec: a small water dog with a hand at the end of its tail, which drowns people and keeps
+# their eyes, teeth and nails. Later: grabs from water.
+[[tier]]
+id = "ahuizotl"
+name = "ahuizotl"
+mythology = "american"
+alignment = -3
+tags = ["animal", "canine", "monstrous"]
+depth = [12, 18]
+frequency = 3
+hp = 45
+speed = 12
+color = "#283040"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "tail", verb = "grabs", damage = "1d8" },
+]
+description = "A small, sleek black water dog with a clawed hand at the tip of its tail. It cries like a lost child to draw people to the water's edge."
+
+# Inuit: a giant lone wolf that hunts people foolish enough to hunt alone at night.
+[[tier]]
+id = "amarok"
+name = "amarok"
+mythology = "american"
+depth = [14, 20]
+frequency = 3
+hp = 70
+speed = 13
+size = "large"
+color = "#b0b0b8"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d6" },
+    { part = "forelegs", verb = "claws", damage = "2d4" },
+]
+description = "A giant grey wolf of the Inuit north, twice the size of any pack wolf and never seen in a pack. It hunts the hunters who go out by themselves."
+
+# The werewolf of European folklore, caught between man and wolf: a humanoid body with a wolf's
+# jaws and claws. Later: silver hurts it, and its bite passes on the curse.
+[[tier]]
+id = "werewolf"
+name = "werewolf"
+mythology = "gothic"
+intelligence = "human"
+alignment = -6
+tags = ["human", "humanoid", "canine", "cursed"]
+depth = [14, 22]
+frequency = 3
+hp = 65
+speed = 12
+size = "medium"
+color = "#6a5a48"
+body = "humanoid"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "right_arm", verb = "claws", damage = "1d6" },
+    { part = "left_arm", verb = "claws", damage = "1d6" },
+]
+description = "A man caught halfway into a wolf, all matted fur, long jaws and hooked claws. Somewhere behind the yellow eyes he still remembers his name, which makes it worse."
+
+# Tolkien's werewolves of Tol-in-Gaurhoth: fell spirits in wolf shape that served Sauron
+# (Angband's werewolf of Sauron, depth 60). Later: breath and howls.
+[[tier]]
+id = "werewolf_of_sauron"
+name = "werewolf of Sauron"
+mythology = "tolkien"
+intelligence = "human"
+alignment = -10
+tags = ["canine", "demon"]
+depth = [30, 35]
+frequency = 2
+hp = 120
+speed = 13
+armour = 4
+size = "large"
+color = "#3a3a44"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "3d6" },
+]
+description = "One of the great wolves of Sauron's isle, a fell spirit wearing a wolf's shape. The light goes out of its eyes only when it dies."
+
 # Farmer Maggot's dogs (Tolkien). In Angband they are among the first uniques you meet.
 [[unique]]
 id = "grip"
 name = "Grip, Farmer Maggot's Dog"
-tier = "jackal"
 mythology = "tolkien"
 depth = [1, 2]
 hp = 18
@@ -68,7 +150,6 @@ description = "A big, rough-coated farm dog. It thinks you have been stealing mu
 [[unique]]
 id = "fang"
 name = "Fang, Farmer Maggot's Dog"
-tier = "jackal"
 mythology = "tolkien"
 depth = [1, 3]
 hp = 22
@@ -77,14 +158,20 @@ color = "#c09030"
 attacks = [{ part = "head", verb = "bites", damage = "1d6" }]
 description = "Grip's kennel-mate, faster and meaner. It worries at your heels and will not let go."
 
-# From Grimm and Perrault. Later: huffs down doors and flimsy walls, and wears disguises.
+# From Grimm and Perrault: a wolf who talks, so he thinks like a person. Later: huffs down doors
+# and flimsy walls, and wears disguises.
 [[unique]]
 id = "big_bad_wolf"
 name = "The Big Bad Wolf"
 tier = "wolf"
 mythology = "fairy_tale"
+intelligence = "human"
+alignment = -6
+tags = ["canine"]
 depth = [2, 5]
 hp = 45
+speed = 12
+size = "medium"
 color = "#505050"
 attacks = [
     { part = "head", verb = "bites", damage = "1d8" },
@@ -92,15 +179,20 @@ attacks = [
 ]
 description = "An enormous black wolf with a sly, almost human grin. It knows these woods, and it knows you are lost in them."
 
-# Fenrir (Norse): the wolf bound by the gods, who will swallow Odin at Ragnarok. Later: bound by
-# a magic ribbon that breaks when he is hurt.
+# Fenrir (Norse): the wolf bound by the gods, who will swallow Odin at Ragnarok. A child of Loki,
+# so a jotunn, and he talked the gods into putting a hand in his mouth. Later: bound by a magic
+# ribbon that breaks when he is hurt.
 [[unique]]
 id = "fenrir"
 name = "Fenrir"
 tier = "wolf"
 mythology = "norse"
+intelligence = "human"
+alignment = -16
+tags = ["canine", "jotunn"]
 depth = [44, 48]
 hp = 650
+speed = 12
 armour = 10
 size = "giant"
 footprint = [3, 3]
@@ -116,8 +208,9 @@ description = "A wolf the size of a hill, with a broken fetter around his neck a
 [[unique]]
 id = "orthrus"
 name = "Orthrus"
-tier = "warg"
 mythology = "greek"
+alignment = -6
+tags = ["canine"]
 depth = [18, 21]
 hp = 170
 speed = 13
@@ -130,4 +223,150 @@ attacks = [
     { part = "left_head", verb = "bites", damage = "2d6" },
     { part = "forelegs", verb = "rakes", damage = "1d8" },
 ]
-description = "A huge red-brown hound with two heads and a snake for a tail, left behind when its master's cattle were stolen. One head always watches while the other sleeps."
+description = "A huge red-brown hound with two heads and a snake for a tail, the watchdog of Geryon's cattle and brother to Cerberus. One head always watches while the other sleeps."
+
+# Norfolk and Suffolk folklore: the black dog of the lanes and churchyards. Later: seeing him is
+# a death omen.
+[[unique]]
+id = "black_shuck"
+name = "Black Shuck"
+mythology = "english"
+alignment = -6
+tags = ["canine", "undead"]
+biomes = ["forest", "crypt"]
+depth = [10, 13]
+hp = 100
+speed = 13
+size = "large"
+color = "#202020"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "A black dog as big as a calf, with one burning red eye, padding the lanes and churchyards of East Anglia. To see him is to know that someone will die."
+
+# The Beast of Gevaudan: a wolf-like beast that killed dozens in southern France in 1764-67.
+[[unique]]
+id = "beast_of_gevaudan"
+name = "The Beast of Gevaudan"
+mythology = "cryptid"
+alignment = -6
+depth = [16, 19]
+hp = 140
+speed = 14
+size = "large"
+color = "#7a4a2a"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d6" },
+    { part = "forelegs", verb = "claws", damage = "2d4" },
+]
+description = "A wolf-like beast as big as a calf, with a reddish hide, a black stripe down its back and a huge mouth. It killed dozens in the hills of the Gevaudan before it was stopped."
+
+# Dark Souls: Sif guards her master Artorias's grave with his greatsword held in her jaws, so the
+# sword is a natural attack on her head, not an item.
+[[unique]]
+id = "sif"
+name = "Great Grey Wolf Sif"
+mythology = "video_game"
+alignment = 2
+depth = [26, 30]
+hp = 250
+speed = 12
+armour = 5
+size = "giant"
+footprint = [3, 3]
+color = "#9a9aa0"
+attacks = [
+    { part = "head", verb = "slashes", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+]
+description = "A wolf the size of a house, grey fur matted with old blood, gripping a greatsword in her jaws. She guards her master's grave and will not let you pass."
+
+# Greek: the three-headed hound at the gates of Hades, Orthrus's brother. Three heads, three
+# bites. Later: music puts him to sleep.
+[[unique]]
+id = "cerberus"
+name = "Cerberus"
+mythology = "greek"
+alignment = -10
+tags = ["canine", "demon"]
+biomes = ["crypt", "cave"]
+depth = [33, 36]
+hp = 340
+speed = 12
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#402020"
+body = { heads = 3 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "2d10" },
+    { part = "left_head", verb = "bites", damage = "2d10" },
+    { part = "middle_head", verb = "bites", damage = "2d10" },
+]
+description = "The three-headed hound at the gates of the underworld, with a serpent for a tail and a mane of snakes. He lets the dead in and none of them out."
+
+# Norse: the blood-chested hound at the cave of Hel, who breaks loose at Ragnarok.
+[[unique]]
+id = "garmr"
+name = "Garmr"
+mythology = "norse"
+alignment = -10
+tags = ["canine", "undead"]
+biomes = ["cave", "crypt"]
+depth = [34, 37]
+hp = 340
+speed = 12
+armour = 6
+size = "huge"
+footprint = [2, 2]
+color = "#6a1010"
+attacks = [
+    { part = "head", verb = "bites", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "3d8" },
+]
+description = "The blood-chested hound chained before the cave of Hel, whose baying will herald Ragnarok. When he breaks free, he and the god Tyr will kill each other."
+
+# Tolkien: the first of the werewolves, Sauron's hound on Tol-in-Gaurhoth (Angband depth 80).
+# Later: his pelt is a disguise item.
+[[unique]]
+id = "draugluin"
+name = "Draugluin, Sire of All Werewolves"
+mythology = "tolkien"
+intelligence = "human"
+alignment = -14
+tags = ["canine", "demon"]
+depth = [40, 43]
+hp = 400
+speed = 13
+armour = 8
+size = "huge"
+footprint = [2, 2]
+color = "#585060"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d8" },
+    { part = "forelegs", verb = "claws", damage = "4d6" },
+]
+description = "The sire of all werewolves, an ancient spirit of Morgoth's in the shape of a vast grey wolf. Huan wounded him at Sauron's tower, and Luthien wore his pelt."
+
+# Tolkien: the Red Maw, Morgoth's gate-wolf, who swallowed Beren's hand and the Silmaril in it
+# (Angband depth 90). Later: the Silmaril burns him into a berserk rage.
+[[unique]]
+id = "carcharoth"
+name = "Carcharoth, the Jaws of Thirst"
+mythology = "tolkien"
+intelligence = "human"
+alignment = -16
+tags = ["canine", "demon"]
+depth = [43, 46]
+hp = 430
+speed = 13
+armour = 8
+size = "huge"
+footprint = [2, 2]
+color = "#902818"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "forelegs", verb = "claws", damage = "4d6" },
+]
+description = "The greatest wolf that ever lived, raised by Morgoth on living flesh to guard the gates of Angband. He bit off Beren's hand with the Silmaril in it, and it burns him still."

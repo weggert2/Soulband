@@ -34,13 +34,14 @@ tile = 0
 damage = "2d6"
 two_handed = true
 
+# Angband's katana dice (3d5): the best one-handed sword, for Musashi.
 [[weapon]]
 id = "katana"
 name = "katana"
 glyph = "|"
 color = "#e0e0ff"
 tile = 0
-damage = "1d10"
+damage = "3d5"
 
 [[weapon]]
 id = "wakizashi"
@@ -90,15 +91,36 @@ color = "#e0e0e0"
 tile = 0
 damage = "1d6"
 
-# Heavy weapons for big regulars in the middle and deep levels: trolls, giants, angels.
+# The heaviest one-handed weapon: the orc warlord's, Ugluk's and Ulfang's. Two-handed weapons
+# hit harder (the greatsword is 3d6), so a free offhand is the trade-off for less damage.
+[[weapon]]
+id = "battle_axe"
+name = "battle axe"
+glyph = "/"
+color = "#a0a0a0"
+tile = 0
+damage = "2d6"
 
+# The marid's trident (Angband's dice, 1d10).
+[[weapon]]
+id = "trident"
+name = "trident"
+glyph = "/"
+color = "#60a0c0"
+tile = 0
+damage = "1d10"
+
+# Heavy weapons for big regulars in the middle and deep levels: trolls, giants, angels.
+# Medium creatures need both hands for these; large and bigger ones have Titan's Grip.
+
+# Angband's zweihander dice (3d6), so a two-handed sword beats any one-handed weapon.
 [[weapon]]
 id = "greatsword"
 name = "greatsword"
 glyph = "|"
 color = "#d8d8e8"
 tile = 0
-damage = "2d6"
+damage = "3d6"
 two_handed = true
 
 [[weapon]]
@@ -110,26 +132,9 @@ tile = 0
 damage = "3d6"
 two_handed = true
 
-[[weapon]]
-id = "giants_greatsword"
-name = "giant's greatsword"
-glyph = "|"
-color = "#c0a080"
-tile = 0
-damage = "4d6"
-two_handed = true
-
-# Talus's iron flail (Spenser, The Faerie Queene, Book V).
-[[weapon]]
-id = "iron_flail"
-name = "iron flail"
-glyph = "\\"
-color = "#707070"
-tile = 0
-damage = "2d10"
-
-# Weapons carried by deep uniques. Candidates to become artifacts once artifacts exist.
-
+# The giants' weapons, roughly in the order of the giant ranks: hill and stone giants (and the
+# ettin) club, frost giants chop, cloud giants swing morningstars (D&D's), and fire and storm
+# giants carry D&D's 6d6 greatsword.
 [[weapon]]
 id = "greatclub"
 name = "greatclub"
@@ -137,16 +142,6 @@ glyph = "\\"
 color = "#6b4a2b"
 tile = 0
 damage = "3d8"
-two_handed = true
-
-# Goliath's spear: "the staff of his spear was like a weaver's beam" (1 Samuel 17:7).
-[[weapon]]
-id = "goliaths_spear"
-name = "spear like a weaver's beam"
-glyph = "/"
-color = "#b08840"
-tile = 0
-damage = "2d8"
 two_handed = true
 
 [[weapon]]
@@ -159,6 +154,25 @@ damage = "3d10"
 two_handed = true
 
 [[weapon]]
+id = "giants_morningstar"
+name = "giant's morningstar"
+glyph = "\\"
+color = "#b0b0c0"
+tile = 0
+damage = "4d8"
+two_handed = true
+
+[[weapon]]
+id = "giants_greatsword"
+name = "giant's greatsword"
+glyph = "|"
+color = "#c0a080"
+tile = 0
+damage = "6d6"
+two_handed = true
+
+# The flaming swords of the powers and the cherubim (Genesis 3:24), and Durin's Bane's.
+[[weapon]]
 id = "flame_sword"
 name = "flame sword"
 glyph = "|"
@@ -166,6 +180,28 @@ color = "#ff6020"
 tile = 0
 damage = "3d6"
 
+# Weapons carried by uniques. Candidates to become artifacts once artifacts exist.
+
+# Talus's iron flail (Spenser, The Faerie Queene, Book V).
+[[weapon]]
+id = "iron_flail"
+name = "iron flail"
+glyph = "\\"
+color = "#707070"
+tile = 0
+damage = "2d10"
+
+# Goliath's spear: "the staff of his spear was like a weaver's beam" (1 Samuel 17:7).
+[[weapon]]
+id = "goliaths_spear"
+name = "spear like a weaver's beam"
+glyph = "/"
+color = "#b08840"
+tile = 0
+damage = "2d8"
+two_handed = true
+
+# Durin's Bane's whip ("a whip of many thongs", The Fellowship of the Ring).
 [[weapon]]
 id = "fire_whip"
 name = "whip of fire"
@@ -222,3 +258,48 @@ glyph = "\\"
 color = "#303040"
 tile = 0
 damage = "10d10"
+
+# The knight's and the hero's sword
+[[weapon]]
+id = "longsword"
+name = "longsword"
+glyph = "|"
+color = "#d0d0d8"
+tile = 0
+damage = "1d10"
+
+# A long, leaf-shaped elven blade
+[[weapon]]
+id = "elven_blade"
+name = "elven blade"
+glyph = "|"
+color = "#c0e0ff"
+tile = 0
+damage = "2d8"
+
+# For the great heroes of legend until their own swords are artifacts (Excalibur, Anduril, Gram)
+[[weapon]]
+id = "rune_sword"
+name = "rune-etched sword"
+glyph = "|"
+color = "#e0e0ff"
+tile = 0
+damage = "4d6"
+
+# A blade on a long pole: the naginata, the guandao
+[[weapon]]
+id = "glaive"
+name = "glaive"
+glyph = "/"
+color = "#c0c0c0"
+tile = 0
+damage = "3d8"
+two_handed = true
+
+[[weapon]]
+id = "cutlass"
+name = "cutlass"
+glyph = "|"
+color = "#b0b0b0"
+tile = 0
+damage = "1d8"

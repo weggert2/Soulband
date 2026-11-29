@@ -1,0 +1,201 @@
+# Monstrous beasts: hybrids and beasts of myth that are animals at heart, from the hippogriff to
+# the fell beasts of the Nazgul. Angband's hybrid monsters are 'H'. Fire breath (the chimera),
+# tail volleys (the manticore) and other tricks come later; each is a fighter on its own already.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "monstrous_beast"
+name = "Monstrous beasts"
+mythology = "greek"
+glyph = "H"
+color = "#a07850"
+tile = 0
+body = "quadruped"
+size = "large"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["monstrous"]
+
+# Ariosto's hippogriff: the foal of a griffon and a mare (Angband depth 8).
+[[tier]]
+id = "hippogriff"
+name = "hippogriff"
+mythology = "common"
+depth = [4, 9]
+frequency = 4
+hp = 22
+speed = 13
+color = "#c0b090"
+body = "dragon"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d6" },
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+]
+description = "Half eagle and half horse, the foal of a griffon and a mare. It is skittish and proud, and it strikes with its beak at anything that comes too close."
+
+# Greek and Persian: the gold-guarding griffon (Angband depth 12).
+[[tier]]
+id = "griffon"
+name = "griffon"
+depth = [6, 11]
+frequency = 4
+hp = 30
+speed = 13
+color = "#c09040"
+body = "dragon"
+attacks = [
+    { part = "head", verb = "bites", damage = "1d8" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "A lion with an eagle's head, wings and foreclaws, the guardian of gold in Greek and Persian tales. It nests high and hunts horses by choice."
+
+# D&D's owlbear. Later: grabs and crushes.
+[[tier]]
+id = "owlbear"
+name = "owlbear"
+mythology = "dnd"
+depth = [8, 14]
+frequency = 3
+hp = 45
+color = "#7a6040"
+attacks = [
+    { part = "head", verb = "pecks", damage = "1d8" },
+    { part = "forelegs", verb = "claws", damage = "2d4" },
+]
+description = "A great bear with the feathers, beak and staring eyes of an owl, some wizard's mistake left to breed in the wild. It hoots, it charges, and it is always hungry."
+
+# Australian: the bunyip of the billabongs.
+[[tier]]
+id = "bunyip"
+name = "bunyip"
+mythology = "australian"
+alignment = -3
+biomes = ["swamp", "cave"]
+depth = [14, 22]
+frequency = 2
+hp = 65
+color = "#3a3428"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+]
+description = "A dark, shaggy beast of the billabongs, part seal and part something worse, whose booming call carries over the water at night. It comes up for those who camp too close."
+
+# Egyptian: the ram-headed sphinx of the Karnak avenue. Unlike the true sphinx it asks no
+# riddles, so it needs nothing the game lacks.
+[[tier]]
+id = "criosphinx"
+name = "criosphinx"
+mythology = "egyptian"
+depth = [16, 22]
+frequency = 2
+hp = 66
+color = "#d0b070"
+body = { template = "dragon", horns = 2 }
+attacks = [
+    { part = "horns", verb = "gores", damage = "2d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+]
+description = "A winged lion with the curled horns and head of a ram, carved by the hundred along the temple roads of Thebes. It has no riddles, only horns."
+
+# Chinese: the nian, which comes down from the mountains each new year.
+[[tier]]
+id = "nian"
+name = "nian"
+mythology = "asian"
+alignment = -3
+depth = [16, 22]
+frequency = 2
+hp = 70
+speed = 11
+color = "#c03020"
+body = { template = "quadruped", horns = 1 }
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "horn", verb = "gores", damage = "1d8" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "A horned, lion-like beast that comes down from the mountains each new year to eat crops, cattle and children. Its fear of red and loud noise is why the new year is so bright and so loud."
+
+# Persian "man-eater", through Pliny and the bestiaries. Later: a volley of tail spikes.
+[[tier]]
+id = "manticore"
+name = "manticore"
+mythology = "persian"
+intelligence = "human"
+alignment = -6
+depth = [18, 26]
+frequency = 2
+hp = 75
+speed = 11
+color = "#b03020"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "forelegs", verb = "claws", damage = "2d4" },
+    { part = "tail", verb = "stings", damage = "2d6" },
+]
+description = "A red lion with a man's face, three rows of teeth and a tail of iron spines like a scorpion's. Its name is Persian for man-eater, and it lives up to it."
+
+# Greek: Typhon and Echidna's child. Two heads (lion and goat) and a snake for a tail. Later:
+# fire breath.
+[[tier]]
+id = "chimera"
+name = "chimera"
+alignment = -4
+depth = [20, 28]
+frequency = 2
+hp = 80
+speed = 11
+color = "#c06030"
+body = { heads = 2 }
+attacks = [
+    { part = "right_head", verb = "bites", damage = "2d8" },
+    { part = "left_head", verb = "butts", damage = "2d6" },
+    { part = "tail", verb = "bites", damage = "2d6" },
+]
+description = "A lion with a goat's head rising from its back and a serpent for a tail, a child of Typhon and Echidna. Each of its heads goes for you on its own."
+
+# Lewis Carroll's "frumious Bandersnatch" (Jabberwocky, The Hunting of the Snark). Its trick is
+# speed, which the game has.
+[[tier]]
+id = "bandersnatch"
+name = "bandersnatch"
+mythology = "wonderland"
+alignment = -4
+tags = ["monstrous", "wonderland"]
+depth = [20, 28]
+frequency = 2
+hp = 70
+speed = 16
+color = "#806040"
+attacks = [
+    { part = "head", verb = "snaps", damage = "3d6" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+]
+description = "The frumious Bandersnatch, all long neck and snapping jaws, from Carroll's Jabberwocky. It is faster than anything has a right to be, and nothing outruns it."
+
+# Tolkien: the fell beasts the Nazgul ride after their horses are lost. A dragon-like body.
+# Later: swoops, and carries a rider.
+[[tier]]
+id = "fell_beast"
+name = "fell beast"
+mythology = "tolkien"
+alignment = -10
+tags = ["monstrous", "rider"]
+depth = [30, 38]
+frequency = 2
+hp = 130
+speed = 13
+armour = 3
+size = "huge"
+footprint = [2, 2]
+color = "#303030"
+body = "dragon"
+attacks = [
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "forelegs", verb = "rends", damage = "3d8" },
+    { part = "wings", verb = "buffets", damage = "1d8" },
+]
+description = "A naked, leathery bird-thing older than the dragons, with wings to shadow a hall and a reek of carrion. The Nazgul ride them to war."

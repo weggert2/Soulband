@@ -135,3 +135,54 @@ tile = 0
 slot = "head"
 armour = 2
 size = "huge"
+
+[[armour]]
+id = "chain_mail"
+name = "chain mail"
+glyph = "["
+color = "#a0a0a8"
+tile = 0
+slot = "body"
+armour = 4
+size = "medium"
+
+[[armour]]
+id = "plate_armour"
+name = "plate armour"
+glyph = "["
+color = "#c8c8d0"
+tile = 0
+slot = "body"
+armour = 7
+size = "medium"
+
+[[armour]]
+id = "kite_shield"
+name = "kite shield"
+glyph = ")"
+color = "#a08040"
+tile = 0
+slot = "offhand"
+armour = 4
+size = "medium"
+
+[[armour]]
+id = "great_helm"
+name = "great helm"
+glyph = "]"
+color = "#b0b0b8"
+tile = 0
+slot = "head"
+armour = 3
+size = "medium"
+
+# Leather cut down for kobolds, goblins and hobbits
+[[armour]]
+id = "small_leather_armour"
+name = "small leather armour"
+glyph = "("
+color = "#8b5a2b"
+tile = 0
+slot = "body"
+armour = 2
+size = "small"

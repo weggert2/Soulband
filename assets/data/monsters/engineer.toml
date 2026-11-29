@@ -36,4 +36,4 @@ attacks = [
     { part = "left_arm", verb = "throws a grenade at", damage = "4d10" },
 ]
 gear = [{ slot = "body", one_of = ["power_armour_mk2"], chance = 100 }]
-description = "A figure in orange power armour, its visor dark, moving with the hum of exoskeletons. Behind it, belts and turrets are already going up. The factory must grow."
+description = "A figure in orange power armour, its visor dark, moving with the hum of exoskeletons. Behind it, belts and turrets are already going up: the factory must grow."

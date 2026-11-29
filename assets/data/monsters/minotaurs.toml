@@ -1,0 +1,43 @@
+# Minotaurs (Greek): bull-headed giants of men with horns and an axe. Later: they charge in
+# straight lines, and the Minotaur of Crete gets his labyrinth.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "minotaur"
+name = "Minotaurs"
+mythology = "greek"
+glyph = "H"
+color = "#804020"
+tile = 0
+body = { template = "humanoid", horns = 2 }
+size = "large"
+uses_items = true
+intelligence = "human"
+alignment = -6
+tags = ["monstrous"]
+biomes = ["dungeon", "cave"]
+
+[[tier]]
+id = "minotaur"
+name = "minotaur"
+depth = [16, 24]
+frequency = 2
+hp = 70
+armour = 3
+attacks = [{ part = "horns", verb = "gores", damage = "2d8" }]
+gear = [{ slot = "weapon", one_of = ["battle_axe"], chance = 100 }]
+description = "A bull-headed giant of a man who lives in the dark at the heart of a maze, eating whatever wanders in. It charges with its horns lowered and swings an axe."
+
+[[unique]]
+id = "minotaur_of_crete"
+name = "The Minotaur of Crete"
+tier = "minotaur"
+alignment = -8
+depth = [20, 23]
+hp = 170
+armour = 4
+color = "#602810"
+attacks = [{ part = "horns", verb = "gores", damage = "2d10" }]
+gear = [{ slot = "weapon", one_of = ["battle_axe"], chance = 100 }]
+description = "Asterion, the bull-headed son of Pasiphae, shut in Daedalus's labyrinth beneath Knossos and fed on Athenian youths. Theseus came for him with a ball of thread."

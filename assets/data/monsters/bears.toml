@@ -40,4 +40,22 @@ attacks = [
     { part = "forelegs", verb = "claws", damage = "1d8" },
     { part = "head", verb = "bites", damage = "1d8" },
 ]
-description = "A huge, brown bear with a heavy brow, broad enough to block a tunnel. The bones of its den are not all animal bones."
+description = "A huge brown bear with a heavy brow, broad enough to block a tunnel. The bones of its den are not all animal bones."
+
+# A man under a curse who becomes a great bear (Angband's werebear, depth 24).
+[[tier]]
+id = "werebear"
+name = "werebear"
+mythology = "gothic"
+intelligence = "human"
+alignment = -3
+tags = ["human", "cursed"]
+depth = [10, 15]
+frequency = 3
+hp = 45
+color = "#6a4a30"
+attacks = [
+    { part = "forelegs", verb = "claws", damage = "2d4" },
+    { part = "head", verb = "bites", damage = "1d8" },
+]
+description = "A huge brown bear with a man's eyes, and a man's cunning as it picks its way through a camp. By day it walks on two legs and wears a coat."

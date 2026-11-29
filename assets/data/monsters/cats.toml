@@ -45,15 +45,74 @@ attacks = [
 ]
 description = "A great striped cat, silent in the undergrowth until it is not. By the time you see it, it has been watching you for some time."
 
-# Tevildo, Prince of Cats (Tolkien's early legends; Angband depth 66). A Cat King candidate: one
-# day he will ask how many cats you killed (docs/quests.md).
+[[tier]]
+id = "sabre_tooth_tiger"
+name = "sabre-tooth tiger"
+depth = [8, 13]
+frequency = 3
+hp = 35
+speed = 12
+size = "large"
+color = "#c08840"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "A great tawny cat with fangs like daggers that reach below its jaw. It is built to bring down beasts far bigger than you."
+
+# Egyptian: the long-necked "serpent-leopards" carved on the Narmer Palette.
+[[tier]]
+id = "serpopard"
+name = "serpopard"
+mythology = "egyptian"
+depth = [8, 14]
+frequency = 3
+hp = 35
+speed = 12
+size = "medium"
+color = "#d0b060"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "claws", damage = "1d4" },
+]
+description = "A spotted leopard with a serpent's long, swaying neck, carved on the oldest palettes of Egypt. Its head weaves high above its body before it strikes."
+
+# Ojibwe: Mishipeshu, the underwater panther with copper scales and horns. Later: drowns you in
+# deep water.
+[[tier]]
+id = "water_panther"
+name = "water panther"
+mythology = "american"
+alignment = -4
+tags = ["animal", "feline", "monstrous"]
+biomes = ["cave", "swamp"]
+depth = [18, 24]
+frequency = 2
+hp = 75
+speed = 12
+armour = 5
+size = "large"
+color = "#b07040"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "1d4" },
+]
+description = "A great cat of the lakes with copper scales, a horned head and a long coiling tail. The Ojibwe call it Mishipeshu and leave it offerings so it lets their canoes pass."
+
+# Tevildo, Prince of Cats (Tolkien's early legends; Angband depth 66): an evil spirit in the shape
+# of a cat, Melkor's thane, so he is tagged demon and thinks like a person. A Cat King candidate:
+# one day he will ask how many cats you killed (docs/quests.md).
 [[unique]]
 id = "tevildo"
 name = "Tevildo, Prince of Cats"
-tier = "tiger"
 mythology = "tolkien"
+intelligence = "human"
+alignment = -8
+tags = ["feline", "demon"]
 depth = [30, 34]
 hp = 380
+size = "large"
 speed = 15
 armour = 6
 color = "#303030"
@@ -62,3 +121,44 @@ attacks = [
     { part = "head", verb = "bites", damage = "2d8" },
 ]
 description = "A huge black cat with a collar of gold and eyes like green fire, lord of every cat that walks. He is very interested in what you have done to his subjects."
+
+# Greek: the first labour of Heracles. Its hide is shown as heavy armour for now; later, blades
+# don't cut it at all and it has to be wrestled.
+[[unique]]
+id = "nemean_lion"
+name = "The Nemean Lion"
+mythology = "greek"
+alignment = -4
+depth = [10, 13]
+hp = 110
+speed = 12
+armour = 12
+size = "large"
+color = "#e0b040"
+attacks = [
+    { part = "head", verb = "bites", damage = "2d6" },
+    { part = "forelegs", verb = "claws", damage = "1d6" },
+]
+description = "A golden lion with a hide so tough that blades barely mark it, the first labour of Heracles. It has eaten every hunter sent after it."
+
+# Narnia: the great Lion. Hostile for now, since monsters don't yet care about the player's
+# alignment; later he dies and comes back, like Gandalf.
+[[unique]]
+id = "aslan"
+name = "Aslan"
+mythology = "fantasy"
+intelligence = "genius"
+alignment = 18
+tags = ["feline", "holy", "hero"]
+depth = [44, 48]
+hp = 500
+speed = 13
+armour = 10
+size = "huge"
+footprint = [2, 2]
+color = "#f0c040"
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "forelegs", verb = "claws", damage = "4d6" },
+]
+description = "The great Lion of Narnia, golden and terrible, whose roar shakes the stones of the dungeon. He is not safe, but he is good."

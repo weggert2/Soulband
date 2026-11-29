@@ -1,0 +1,164 @@
+# Elves: the dark elves of the caves (Tolkien's Moriquendi, D&D's drow), the oath-bound
+# Feanorians, and elven heroes and antiheroes from Tolkien, D&D, Moorcock and Zelda. Each sets
+# its own mythology and alignment. Later: drow darkness and crossbows, Elric's soul-drinking
+# Stormbringer.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "elf"
+name = "Elves"
+mythology = "tolkien"
+glyph = "h"
+color = "#a0b0d0"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = 0
+tags = ["elf", "humanoid"]
+biomes = ["forest", "cave"]
+
+# Angband's dark elven warrior (depth 10).
+[[tier]]
+id = "dark_elven_warrior"
+name = "dark elven warrior"
+alignment = -4
+biomes = ["cave"]
+depth = [3, 8]
+frequency = 4
+hp = 16
+color = "#606070"
+attacks = [{ part = "left_arm", verb = "strikes", damage = "1d3" }]
+gear = [
+    { slot = "weapon", one_of = ["short_sword", "scimitar"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+description = "A grey-skinned elf of the deep caves who has not seen the sun in a hundred years and hates those who have. It fights with a curved blade and an old grudge."
+
+# D&D's drow, servants of Lolth.
+[[tier]]
+id = "drow"
+name = "drow"
+mythology = "dnd"
+alignment = -8
+biomes = ["cave"]
+depth = [14, 22]
+frequency = 3
+hp = 55
+armour = 1
+color = "#403850"
+gear = [
+    { slot = "weapon", one_of = ["elven_blade"], chance = 100 },
+    { slot = "offhand", one_of = ["scimitar"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 50 },
+]
+description = "A dark elf of the Underdark, white-haired and black-skinned, a servant of Lolth who fights with two blades and no mercy. Behind every drow patrol is a priestess."
+
+# Angband's Feanorian raider (depth 64): followers of the sons of Feanor.
+[[tier]]
+id = "feanorian_raider"
+name = "Feanorian raider"
+alignment = -4
+depth = [30, 35]
+frequency = 2
+hp = 90
+armour = 2
+color = "#c0a060"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["elven_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "One of the followers of the sons of Feanor, sworn by the Oath to take back the Silmarils from anyone who holds them. They have killed their own kin for it before."
+
+[[unique]]
+id = "drizzt"
+name = "Drizzt Do'Urden"
+tier = "drow"
+mythology = "dnd"
+alignment = 8
+tags = ["elf", "humanoid", "hero"]
+depth = [18, 22]
+hp = 160
+speed = 12
+armour = 2
+color = "#504868"
+gear = [
+    { slot = "weapon", one_of = ["elven_blade"], chance = 100 },
+    { slot = "offhand", one_of = ["elven_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "A drow who turned his back on the Underdark and its spider goddess to walk under the sun. He fights with two curved blades at once, and almost no one can match him."
+
+# Tolkien: Eol, who forged Anguirel and the black metal galvorn. Later: galvorn armour and
+# poisoned javelins.
+[[unique]]
+id = "eol"
+name = "Eol, the Dark Elf"
+alignment = -5
+biomes = ["forest"]
+depth = [23, 26]
+hp = 190
+armour = 3
+color = "#303040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "The Dark Elf of Nan Elmoth, a smith of black galvorn who shunned the sun and its peoples. The javelin he threw at his own son killed his wife instead."
+
+# Tolkien: Glorfindel, who fell killing a Balrog and was sent back.
+[[unique]]
+id = "glorfindel"
+name = "Glorfindel"
+alignment = 10
+tags = ["elf", "humanoid", "hero"]
+depth = [30, 34]
+hp = 280
+armour = 4
+color = "#f0e0a0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["elven_blade"], chance = 100 },
+    { slot = "body", one_of = ["chain_mail"], chance = 100 },
+]
+description = "An elf-lord of Gondolin who died killing a Balrog and was sent back from the Halls of Mandos. The servants of the Shadow fear him above all elves."
+
+[[unique]]
+id = "link"
+name = "Link"
+mythology = "video_game"
+alignment = 10
+tags = ["elf", "humanoid", "hero"]
+depth = [30, 34]
+hp = 250
+speed = 12
+armour = 3
+color = "#40a040"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["kite_shield"], chance = 100 },
+]
+description = "The hero of Hyrule in green, who has saved the land over and over across the ages. His sword was made to seal away evil."
+
+# Moorcock: Elric of Melnibone. His power is all in Stormbringer, an artifact for later.
+[[unique]]
+id = "elric"
+name = "Elric of Melnibone"
+mythology = "fantasy"
+intelligence = "genius"
+alignment = -2
+tags = ["elf", "humanoid", "cursed"]
+depth = [32, 36]
+hp = 260
+armour = 4
+color = "#f0f0f0"
+gear = [
+    { slot = "weapon", one_of = ["rune_sword"], chance = 100 },
+    { slot = "offhand", one_of = ["dagger"], chance = 100 },
+    { slot = "body", one_of = ["plate_armour"], chance = 100 },
+]
+description = "The albino emperor of Melnibone, sickly without his black runesword, Stormbringer, and terrible with it. The sword drinks the souls of those it kills, and sometimes of those he loves."

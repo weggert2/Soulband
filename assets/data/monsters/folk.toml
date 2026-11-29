@@ -1,5 +1,7 @@
 # Named villains of stories and history: gothic novels, fairy tales, folklore and weird fiction.
-# For now only hand-made uniques. Each sets its own mythology.
+# For now only uniques. Each sets its own mythology.
+# One weapon hit a turn is too little at their depths, so each also fights with whatever else
+# they have: a second blade, a free hand, antlers, teeth.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -18,54 +20,70 @@ alignment = -8
 tags = ["human", "humanoid"]
 biomes = ["dungeon"]
 
-# Sweeney Todd, the demon barber of Fleet Street (penny dreadfuls, 1846). Later: a barber's
-# chair over a trapdoor.
+# Sweeney Todd, the demon barber of Fleet Street (penny dreadfuls, 1846), with a razor in each
+# hand. Later: a barber's chair over a trapdoor.
 [[unique]]
 id = "sweeney_todd"
 name = "Sweeney Todd"
+alignment = -10
 depth = [10, 13]
 hp = 70
 color = "#c03030"
 attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
 gear = [
     { slot = "weapon", one_of = ["razor"], chance = 100 },
+    { slot = "offhand", one_of = ["razor"], chance = 100 },
     { slot = "body", one_of = ["leather_armour"], chance = 100 },
 ]
 description = "A gaunt barber in a stained apron, stropping a razor and smiling. His customers come in through the front door and leave by another way."
 
 # Herne the Hunter (English folklore; Shakespeare's Merry Wives of Windsor): a royal huntsman who
-# hanged himself and haunts Windsor Forest, antlered and rattling a chain. Later: he leads a hunt
-# of hounds (see "Later: escorts" in docs/monsters.md).
+# hanged himself and haunts Windsor Forest, antlered and rattling a chain. The antlers are horns
+# on his body, and gore. Later: he leads a hunt of hounds (see "Later: escorts" in
+# docs/monsters.md).
 [[unique]]
 id = "herne"
 name = "Herne the Hunter"
-mythology = "fairy_tale"
+mythology = "english"
+alignment = -4
+tags = ["human", "undead", "humanoid"]
 depth = [12, 16]
 hp = 110
 speed = 12
 color = "#7a8a50"
-attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
+body = { horns = 2 }
+attacks = [
+    { part = "right_arm", verb = "punches", damage = "1d4" },
+    { part = "horns", verb = "gores", damage = "2d6" },
+]
 gear = [
     { slot = "weapon", one_of = ["spear"], chance = 100 },
     { slot = "body", one_of = ["leather_armour"], chance = 100 },
 ]
 description = "A pale huntsman in rotting green, with great ragged stag's antlers growing from his head and a rusty chain around his neck. Somewhere behind him, hounds are baying."
 
-# Mr. Hyde (Stevenson, 1886): Dr. Jekyll's other self. Later: he turns back into the harmless
-# doctor at random.
+# Mr. Hyde (Stevenson, 1886): Dr. Jekyll's other self, who clubbed a man to death with a heavy
+# cane and trampled a child in the street. Later: he turns back into the harmless doctor at
+# random.
 [[unique]]
 id = "mr_hyde"
 name = "Mr. Hyde"
+tags = ["human", "cursed", "humanoid"]
 depth = [13, 16]
 hp = 90
 speed = 12
 color = "#605040"
-attacks = [{ part = "right_arm", verb = "punches", damage = "1d6" }]
+attacks = [
+    { part = "right_arm", verb = "punches", damage = "1d6" },
+    { part = "left_arm", verb = "punches", damage = "1d6" },
+    { part = "legs", verb = "tramples", damage = "1d8" },
+]
 gear = [{ slot = "weapon", one_of = ["club"], chance = 100 }]
 description = "A small, stooped man who gives everyone who sees him a feeling of deformity they can't name. He laughs as he swings a heavy cane."
 
-# Herbert West (Lovecraft, "Herbert West - Reanimator", 1922). Later: he reanimates the corpses
-# you leave behind.
+# Herbert West (Lovecraft, "Herbert West - Reanimator", 1922). His syringe of reagent is a natural
+# attack on his left hand for now, like the Engineer's guns, so it can't be disarmed. Later: he
+# reanimates the corpses you leave behind.
 [[unique]]
 id = "herbert_west"
 name = "Herbert West, Reanimator"
@@ -73,7 +91,10 @@ mythology = "lovecraft"
 depth = [15, 18]
 hp = 95
 color = "#c0e0c0"
-attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
+attacks = [
+    { part = "right_arm", verb = "punches", damage = "1d3" },
+    { part = "left_arm", verb = "jabs a glowing syringe into", damage = "2d8" },
+]
 gear = [
     { slot = "weapon", one_of = ["dagger"], chance = 100 },
     { slot = "body", one_of = ["leather_armour"], chance = 100 },
@@ -81,33 +102,81 @@ gear = [
 carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
 description = "A slight, fair young doctor with spectacles and a soft voice, carrying a syringe of something that glows green. He looks at you as though measuring you for a slab."
 
-# Bluebeard (Perrault, 1697): the nobleman whose locked room holds the bodies of his wives.
-# Later: open the forbidden room on his level and he knows.
+# Bluebeard (Perrault, 1697): the nobleman whose locked room holds the bodies of his wives. He
+# comes at the last one with "a great cutlass" to cut off her head; a greatsword here. Later: open
+# the forbidden room on his level and he knows.
 [[unique]]
 id = "bluebeard"
 name = "Bluebeard"
 mythology = "fairy_tale"
+alignment = -10
 depth = [16, 19]
 hp = 130
 armour = 1
 color = "#3050c0"
 attacks = [{ part = "right_arm", verb = "punches", damage = "1d4" }]
 gear = [
-    { slot = "weapon", one_of = ["scimitar"], chance = 100 },
+    { slot = "weapon", one_of = ["greatsword"], chance = 100 },
     { slot = "body", one_of = ["leather_armour"], chance = 100 },
 ]
 description = "A rich, courteous nobleman whose beard is so blue it looks black. A ring of keys hangs from his belt, and one small key is stained with blood that won't wash off."
 
-# Countess Bathory (Hungary, 1560-1614): accused of killing hundreds of servant girls; legend
-# says she bathed in their blood to stay young. Later: blood heals her.
+# Countess Bathory (Hungary, 1560-1614): accused of killing hundreds of servant girls, and of
+# biting the flesh from some of them; legend says she bathed in their blood to stay young. Later:
+# blood heals her.
 [[unique]]
 id = "countess_bathory"
 name = "Countess Bathory"
+alignment = -10
+tags = ["human", "cursed", "humanoid"]
 depth = [19, 22]
 hp = 140
 armour = 1
 color = "#a01030"
-attacks = [{ part = "right_arm", verb = "claws", damage = "1d6" }]
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d6" },
+    { part = "left_arm", verb = "claws", damage = "1d6" },
+    { part = "head", verb = "bites", damage = "2d6" },
+]
 gear = [{ slot = "weapon", one_of = ["dagger"], chance = 100 }]
 carry = [{ one_of = ["potion_of_healing"], chance = 100 }]
 description = "A noblewoman of cold, unaging beauty in a dark velvet gown, her skin very white. The hem of her dress is wet, and it isn't water."
+
+# Hawaiian: Nanaue, son of the shark king, with a shark's mouth on his back. The mouth is a
+# second head.
+[[unique]]
+id = "nanaue"
+name = "Nanaue, the Shark-Man"
+mythology = "polynesian"
+uses_items = false
+alignment = -6
+tags = ["animal", "cursed"]
+depth = [15, 18]
+hp = 135
+armour = 2
+color = "#506070"
+body = { heads = 2 }
+attacks = [
+    { part = "left_head", verb = "bites", damage = "3d6" },
+    { part = "right_arm", verb = "punches", damage = "1d6" },
+    { part = "left_arm", verb = "punches", damage = "1d6" },
+]
+description = "The son of the shark king and a mortal woman, a man with a shark's mouth on his back that he hides under a cape. Those who swim near him in the bay do not come back."
+
+# Final Fantasy VII: the one-winged angel. One wing.
+[[unique]]
+id = "sephiroth"
+name = "Sephiroth"
+mythology = "video_game"
+intelligence = "genius"
+alignment = -14
+tags = ["human", "cursed"]
+depth = [42, 45]
+hp = 370
+speed = 12
+armour = 5
+color = "#c0c0d0"
+body = { wings = 1 }
+attacks = [{ part = "wing", verb = "buffets", damage = "3d8" }]
+gear = [{ slot = "weapon", one_of = ["rune_sword"], chance = 100 }]
+description = "The one-winged angel, a legendary soldier who learned what he was made from and went mad. His impossibly long sword cuts through anything that stands in his way."

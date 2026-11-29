@@ -1,0 +1,82 @@
+# Wild men: the great hairy man-apes of folklore and cryptozoology (Bigfoot, the yeti, the
+# yowie, the mapinguari). Angband's yeti and apes are 'Y'. They fight with their hands and
+# teeth; they don't use items. Later: stealth, so they are always just out of sight.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "wild_man"
+name = "Wild men"
+mythology = "cryptid"
+glyph = "Y"
+color = "#8a6040"
+tile = 0
+body = "humanoid"
+size = "large"
+uses_items = false
+intelligence = "animal"
+alignment = 0
+tags = ["animal"]
+biomes = ["forest", "cave"]
+
+# Australian: the yowie of the bush.
+[[tier]]
+id = "yowie"
+name = "yowie"
+mythology = "australian"
+depth = [12, 18]
+frequency = 3
+hp = 55
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "1d8" },
+    { part = "left_arm", verb = "claws", damage = "1d8" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+description = "A huge, shaggy ape-man of the Australian bush, taller than a door, with long arms and a smell like a wet dog. It tears into anyone who follows its tracks too far."
+
+# Brazilian Amazon: the mapinguari. Later: the mouth in its belly.
+[[tier]]
+id = "mapinguari"
+name = "mapinguari"
+mythology = "south_american"
+alignment = -3
+tags = ["animal", "monstrous"]
+depth = [20, 28]
+frequency = 2
+hp = 80
+armour = 5
+color = "#8a3020"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d6" },
+    { part = "left_arm", verb = "claws", damage = "2d6" },
+    { part = "head", verb = "bites", damage = "2d8" },
+]
+description = "A huge red-furred beast of the Amazon with one eye, a hide that turns arrows and a second, stinking mouth in its belly. It roars like a hunter to draw hunters in."
+
+# The Pacific Northwest's Sasquatch.
+[[unique]]
+id = "bigfoot"
+name = "Bigfoot"
+depth = [12, 15]
+hp = 110
+color = "#7a4a30"
+attacks = [
+    { part = "right_arm", verb = "pummels", damage = "2d6" },
+    { part = "left_arm", verb = "pummels", damage = "2d6" },
+]
+description = "A huge, man-shaped ape of the Pacific forests, covered in reddish-brown hair, with feet half a yard long. Everyone has seen his tracks, and almost no one has seen him."
+
+# The Himalayan yeti, the "abominable snowman".
+[[unique]]
+id = "yeti"
+name = "The Yeti"
+depth = [20, 24]
+hp = 180
+armour = 3
+color = "#e8e8f0"
+attacks = [
+    { part = "right_arm", verb = "claws", damage = "2d8" },
+    { part = "left_arm", verb = "claws", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "1d6" },
+]
+description = "A tall white ape of the high Himalaya, with long arms and a cone-shaped head. Its footprints in the snow are as long as your arm."

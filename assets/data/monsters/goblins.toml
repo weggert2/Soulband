@@ -40,3 +40,20 @@ attacks = [{ part = "right_arm", verb = "punches", damage = "1d3" }]
 gear = [{ slot = "weapon", one_of = ["mace"], chance = 100 }]
 carry = [{ one_of = ["potion_of_healing"], chance = 30 }]
 description = "A broad, scarred goblin in a necklace of teeth. The others do what it says, mostly."
+
+# D&D's bugbear: the biggest of the goblin-kin.
+[[tier]]
+id = "bugbear"
+name = "bugbear"
+mythology = "dnd"
+depth = [5, 10]
+frequency = 3
+hp = 28
+size = "medium"
+color = "#8a6030"
+attacks = [{ part = "left_arm", verb = "punches", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["mace", "club"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 50 },
+]
+description = "A huge, hairy goblin-kin with a bear's nose and long arms, that moves far more quietly than anything its size should. It likes to strike first."

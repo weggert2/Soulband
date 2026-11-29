@@ -1,8 +1,8 @@
 # Pentapods (Factorio: Space Age, Gleba): five-limbed creatures that hatch from egg rafts in
 # shallow water. Wrigglers hatch and swarm, strafers circle and shoot spines, stompers crush.
-# Depths are by feel. They use the arthropod body for now (a five-limbed plan later). Later: they
-# are drawn by spores (rot and spoilage: corpses, spoiled food), and their eggs hatch if carried
-# too long.
+# Depths are by feel. The body is an arthropod's with five legs, which they also claw and stomp
+# with. Later: they are drawn by spores (rot and spoilage: corpses, spoiled food), and their eggs
+# hatch if carried too long.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -13,7 +13,7 @@ mythology = "factorio"
 glyph = "X"
 color = "#a0a050"
 tile = 0
-body = "arthropod"
+body = { template = "arthropod", legs = 5 }
 size = "small"
 uses_items = false
 intelligence = "animal"

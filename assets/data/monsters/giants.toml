@@ -1,12 +1,16 @@
-# Giants of myth: the giant ranks (depths from D&D challenge ratings, see "Depth from challenge
-# rating" in docs/monsters.md) and named giants.
+# Giants of myth: the D&D giant ranks (depths from D&D challenge ratings, see "Depth from challenge
+# rating" in docs/monsters.md), the titans, and named giants. Frost and fire giants are the jotnar
+# of Norse myth, so they set that mythology and tag.
+# Giants are huge, so they have Titan's Grip: each swings a two-handed weapon in one hand, and
+# from the stone giant down the free hand pounds as well (a natural attack on the left arm, used
+# while the offhand is empty). The weapons and fists grow down the ranks.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
 [family]
 id = "giant"
 name = "Giants"
-mythology = "norse"
+mythology = "dnd"
 glyph = "P"
 color = "#a08870"
 tile = 0
@@ -30,6 +34,7 @@ attacks = [{ part = "right_arm", verb = "smashes", damage = "1d8" }]
 gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
 description = "A dull, filthy giant twice as tall as a man, dragging a tree trunk for a club. It eats anything, and it is always hungry."
 
+# D&D's stone giants hurl boulders; until throwing exists, the free hand pounds.
 [[tier]]
 id = "stone_giant"
 name = "stone giant"
@@ -38,16 +43,22 @@ frequency = 3
 hp = 80
 armour = 3
 color = "#909090"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "1d10" }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "1d10" },
+    { part = "left_arm", verb = "pounds", damage = "1d6" },
+]
 gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
 description = "A grey, hairless giant whose skin looks like weathered rock. It stands so still in the dark that you take it for a pillar."
 
 # Ettins (D&D, NetHack's ettin, Crawl's ettin and two-headed ogre, Umoria's Two-Headed Troll): a
-# two-headed giant. The right head is horned and gores; the left wears a helmet. Being huge, it
-# swings a greatclub in one hand (Titan's Grip) and a club in the other.
+# two-headed giant, counted among the trolls in Angband. The right head is horned and gores; the
+# left wears a helmet. Being huge, it swings a greatclub in one hand (Titan's Grip) and a club in
+# the other, so it has no free fist.
 [[tier]]
 id = "ettin"
 name = "ettin"
+alignment = -9
+tags = ["troll", "giant", "humanoid"]
 depth = [15, 21]
 frequency = 2
 hp = 84
@@ -63,29 +74,40 @@ gear = [
     { slot = "offhand", one_of = ["club"], chance = 100 },
     { slot = "head", part = "left_head", one_of = ["giants_helm"], chance = 75 },
 ]
-description = "A two-headed giant in stinking hides. The right head has ram's horns and a temper; the left wears a dented helm and does the talking. They argue about everything except you."
+description = "A two-headed giant in stinking hides: the right head has ram's horns and a temper, the left wears a dented helm and does the talking. They argue about everything except you."
 
 [[tier]]
 id = "frost_giant"
 name = "frost giant"
+mythology = "norse"
+tags = ["giant", "jotunn", "humanoid"]
 depth = [16, 23]
 frequency = 3
 hp = 88
 armour = 2
 color = "#a0c0e0"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "1d10" }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "1d10" },
+    { part = "left_arm", verb = "pounds", damage = "1d8" },
+]
 gear = [{ slot = "weapon", one_of = ["giants_axe"], chance = 100 }]
 description = "A blue-white giant in furs and mail, rime in its beard and an axe as long as a man on its shoulder."
 
+# The fire giants of Muspelheim, Surtr's people.
 [[tier]]
 id = "fire_giant"
 name = "fire giant"
+mythology = "norse"
+tags = ["giant", "jotunn", "humanoid"]
 depth = [18, 25]
 frequency = 3
 hp = 96
 armour = 4
 color = "#c04020"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "1d10" }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "1d10" },
+    { part = "left_arm", verb = "pounds", damage = "1d6" },
+]
 gear = [{ slot = "weapon", one_of = ["giants_greatsword"], chance = 100 }]
 description = "A coal-black giant with hair like flame, armoured in soot-dark iron. It forges its own blades in the lava."
 
@@ -97,8 +119,11 @@ frequency = 2
 hp = 104
 armour = 2
 color = "#d0d0f0"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "2d6" }]
-gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "2d6" },
+    { part = "left_arm", verb = "pounds", damage = "2d6" },
+]
+gear = [{ slot = "weapon", one_of = ["giants_morningstar"], chance = 100 }]
 description = "A pale, richly dressed giant with a proud face, who smells of rain. It looks down on everything, even other giants."
 
 [[tier]]
@@ -109,14 +134,20 @@ frequency = 2
 hp = 128
 armour = 3
 color = "#4080c0"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "2d6" }]
-gear = [{ slot = "weapon", one_of = ["giants_axe"], chance = 100 }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "2d6" },
+    { part = "left_arm", verb = "pounds", damage = "2d6" },
+]
+gear = [{ slot = "weapon", one_of = ["giants_greatsword"], chance = 100 }]
 description = "A giant with skin of grey-violet and eyes that flash like lightning, the tallest and wisest of its kind. The air crackles around it."
 
-# The Titans (Greek): the elder gods that Zeus overthrew. Deeper than the D&D ranks.
+# The Titans (Greek): the elder gods that Zeus overthrew. Deeper than the D&D ranks, and they fight
+# with their fists.
 [[tier]]
 id = "titan"
 name = "titan"
+mythology = "greek"
+tags = ["titan", "giant", "humanoid"]
 depth = [42, 50]
 frequency = 2
 hp = 196
@@ -130,8 +161,8 @@ attacks = [
 ]
 description = "A god of the old order, vast and golden, with the patience of mountains. It remembers the war with Olympus."
 
-# The Cyclops of the Odyssey. Later: blinding his one eye makes him grope for you, and he can be
-# fooled by giving your name as Nobody.
+# The Cyclops of the Odyssey, who snatched up Odysseus's men two at a time. Later: blinding his
+# one eye makes him grope for you, and he can be fooled by giving your name as Nobody.
 [[unique]]
 id = "polyphemus"
 name = "Polyphemus"
@@ -140,30 +171,43 @@ depth = [18, 22]
 hp = 200
 armour = 4
 color = "#b09070"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "2d6" }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "2d6" },
+    { part = "left_arm", verb = "grabs", damage = "2d6" },
+]
 gear = [{ slot = "weapon", one_of = ["greatclub"], chance = 100 }]
 description = "A one-eyed shepherd giant, filthy and enormous, who eats the travellers that shelter in his cave."
 
 # Thrym, King of the Frost Giants (Norse): he stole Thor's hammer and was fooled by a wedding
-# disguise.
+# disguise. A frost giant's axe, and a king's fist.
 [[unique]]
 id = "thrym"
 name = "Thrym, King of the Frost Giants"
+mythology = "norse"
+alignment = -8
+tags = ["giant", "jotunn", "humanoid"]
 depth = [27, 31]
 hp = 320
 armour = 6
 color = "#a0c0e0"
-attacks = [{ part = "right_arm", verb = "smashes", damage = "2d8" }]
+attacks = [
+    { part = "right_arm", verb = "smashes", damage = "2d8" },
+    { part = "left_arm", verb = "pounds", damage = "3d8" },
+]
 gear = [{ slot = "weapon", one_of = ["giants_axe"], chance = 100 }]
 description = "A blue-white giant with ice in his beard, lord of the frost-thurses. The air around him crackles with cold."
 
 # Goliath of Gath (1 Samuel 17): the Philistine champion, "six cubits and a span", killed by
-# David's sling stone. Much smaller than the jotnar: a large man, two tiles tall. Later: a sling
-# stone or other missile to the head is his weak spot.
+# David's sling stone and beheaded with his own sword. Much smaller than the jotnar: a large man,
+# two tiles tall, so the giant ranks' footprint and size don't fit him. Being large, he holds his
+# great spear in one hand and his sword in the other. Later: a sling stone or other missile to the
+# head is his weak spot.
 [[unique]]
 id = "goliath"
 name = "Goliath of Gath"
 mythology = "abrahamic"
+alignment = -4
+tags = ["giant", "human", "humanoid"]
 depth = [11, 14]
 hp = 130
 armour = 4
@@ -171,5 +215,8 @@ size = "large"
 footprint = [1, 2]
 color = "#c09050"
 attacks = [{ part = "right_arm", verb = "smashes", damage = "1d8" }]
-gear = [{ slot = "weapon", one_of = ["goliaths_spear"], chance = 100 }]
+gear = [
+    { slot = "weapon", one_of = ["goliaths_spear"], chance = 100 },
+    { slot = "offhand", one_of = ["short_sword"], chance = 100 },
+]
 description = "A champion twice the height of a man, in a helmet and a coat of bronze scales, with a spear shaft as thick as a loom beam. He calls for someone to come out and fight him."

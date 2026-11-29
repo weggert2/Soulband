@@ -1,6 +1,21 @@
-# Dragons (D&D): three colours at three ages. Depths from D&D challenge ratings (see "Depth from
-# challenge rating" in docs/monsters.md); they grow with age, 1x1 young, 2x2 adult, 3x3 ancient.
-# Four legs, wings and a tail; breath comes with the monster spells spec.
+# Dragons (D&D): three colours at four ages so far. Four legs, wings and a tail; breath comes with
+# the monster spells spec.
+#
+# Depths follow the dragon ladder in docs/roster.md ("Family ladders"), not D&D's challenge
+# ratings: six ages, wyrmling 6-12, young 12-20, adult 20-30, mature 28-38, ancient 36-46 and
+# great wyrm 44-50. D&D 5e has only four ages, so its spread (an ancient red is challenge rating
+# 24, which would be depth 48) would leave no room for mature dragons and great wyrms; the ladder
+# squeezes it instead. Inside each age the colours go in D&D's order, weakest first: white at the
+# start of the age, green one or two levels in, red two to four (black and blue fit between). So
+# one colour's ages hardly overlap: young red 16-21, adult red 24-30, ancient red 40-46, great red
+# wyrm 46-50, leaving mature red around 32-38 for later.
+#
+# The great wyrms are D&D's oldest age, named the way Angband names its top dragons. Angband's
+# own great wyrms (of law, chaos and balance, and the great hell wyrm) are defined by their
+# breath, so they wait for breath attacks.
+#
+# They grow with age: 1x1 and large when young, 2x2 and huge as adults, 3x3 and giant when
+# ancient and as great wyrms (the ladder's mature age is 2x2 too).
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster tiles are chosen.
 
@@ -23,7 +38,7 @@ biomes = ["cave"]
 id = "young_white_dragon"
 name = "young white dragon"
 color = "#e8f0ff"
-depth = [11, 17]
+depth = [12, 17]
 frequency = 2
 hp = 51
 armour = 4
@@ -37,7 +52,7 @@ description = "A white dragon the size of a horse, with a crest of frost-blue sp
 id = "young_green_dragon"
 name = "young green dragon"
 color = "#40a040"
-depth = [14, 21]
+depth = [14, 19]
 frequency = 2
 hp = 60
 armour = 4
@@ -51,9 +66,9 @@ description = "A lean green dragon that smells of chlorine and rot. It enjoys ly
 id = "young_red_dragon"
 name = "young red dragon"
 color = "#e04030"
-depth = [18, 25]
+depth = [16, 21]
 frequency = 2
-hp = 72
+hp = 68
 armour = 5
 attacks = [
     { part = "head", verb = "bites", damage = "2d10" },
@@ -66,15 +81,15 @@ id = "adult_white_dragon"
 name = "adult white dragon"
 glyph = "D"
 color = "#e8f0ff"
-depth = [24, 30]
+depth = [20, 26]
 frequency = 2
-hp = 105
+hp = 90
 armour = 6
 size = "huge"
 footprint = [2, 2]
 attacks = [
-    { part = "head", verb = "bites", damage = "2d10" },
-    { part = "forelegs", verb = "claws", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "2d8" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
     { part = "tail", verb = "lashes", damage = "2d6" },
 ]
 description = "A great white dragon, its wings hung with icicles. It hoards frozen trophies: adventurers in ice."
@@ -84,16 +99,16 @@ id = "adult_green_dragon"
 name = "adult green dragon"
 glyph = "D"
 color = "#40a040"
-depth = [30, 36]
+depth = [22, 28]
 frequency = 2
-hp = 126
+hp = 98
 armour = 6
 size = "huge"
 footprint = [2, 2]
 attacks = [
-    { part = "head", verb = "bites", damage = "3d8" },
-    { part = "forelegs", verb = "claws", damage = "2d8" },
-    { part = "tail", verb = "lashes", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "2d10" },
+    { part = "forelegs", verb = "claws", damage = "2d6" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
 ]
 description = "A vast green dragon wreathed in poison mist. It rules the creatures around it through fear and clever lies."
 
@@ -102,16 +117,16 @@ id = "adult_red_dragon"
 name = "adult red dragon"
 glyph = "D"
 color = "#e04030"
-depth = [32, 39]
+depth = [24, 30]
 frequency = 2
-hp = 133
+hp = 105
 armour = 7
 size = "huge"
 footprint = [2, 2]
 attacks = [
-    { part = "head", verb = "bites", damage = "3d10" },
-    { part = "forelegs", verb = "claws", damage = "2d10" },
-    { part = "tail", verb = "lashes", damage = "2d8" },
+    { part = "head", verb = "bites", damage = "3d8" },
+    { part = "forelegs", verb = "claws", damage = "2d8" },
+    { part = "tail", verb = "lashes", damage = "2d6" },
 ]
 description = "A huge red dragon on a bed of coins, its eyes like molten gold. It knows the worth of every piece of its hoard, and that you want it."
 
@@ -120,9 +135,9 @@ id = "ancient_green_dragon"
 name = "ancient green dragon"
 glyph = "D"
 color = "#208020"
-depth = [41, 48]
+depth = [38, 44]
 frequency = 2
-hp = 192
+hp = 176
 armour = 8
 size = "giant"
 footprint = [3, 3]
@@ -138,15 +153,69 @@ id = "ancient_red_dragon"
 name = "ancient red dragon"
 glyph = "D"
 color = "#c02010"
-depth = [45, 50]
+depth = [40, 46]
 frequency = 2
-hp = 200
+hp = 184
 armour = 9
 size = "giant"
 footprint = [3, 3]
 attacks = [
     { part = "head", verb = "bites", damage = "4d12" },
-    { part = "forelegs", verb = "claws", damage = "4d8" },
+    { part = "forelegs", verb = "claws", damage = "3d8" },
     { part = "tail", verb = "lashes", damage = "3d10" },
 ]
-description = "The most terrible of dragons, a mountain of red scale and greed. The heat of its body cracks the stone it lies on."
+description = "A mountain of red scale and greed, centuries old. The heat of its body cracks the stone it lies on."
+
+[[tier]]
+id = "great_white_wyrm"
+name = "great white wyrm"
+glyph = "D"
+color = "#f8fbff"
+depth = [44, 50]
+frequency = 1
+hp = 200
+armour = 10
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "4d12" },
+    { part = "forelegs", verb = "claws", damage = "3d10" },
+    { part = "tail", verb = "lashes", damage = "3d10" },
+]
+description = "The oldest of the white dragons, a glacier with teeth. Frost creeps across the stone wherever it lies, and its hoard is sealed in ice too thick to chip."
+
+[[tier]]
+id = "great_green_wyrm"
+name = "great green wyrm"
+glyph = "D"
+color = "#106810"
+depth = [45, 50]
+frequency = 1
+hp = 215
+armour = 10
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "5d10" },
+    { part = "forelegs", verb = "claws", damage = "3d10" },
+    { part = "tail", verb = "lashes", damage = "3d12" },
+]
+description = "A green dragon older than the oldest forest, its breath enough to blight a valley. It has outlived empires by betraying them, and enjoys telling you so."
+
+[[tier]]
+id = "great_red_wyrm"
+name = "great red wyrm"
+glyph = "D"
+color = "#a00808"
+depth = [46, 50]
+frequency = 1
+hp = 230
+armour = 11
+size = "giant"
+footprint = [3, 3]
+attacks = [
+    { part = "head", verb = "bites", damage = "5d12" },
+    { part = "forelegs", verb = "claws", damage = "4d8" },
+    { part = "tail", verb = "lashes", damage = "3d12" },
+]
+description = "The greatest and proudest of the red dragons, vast enough to darken a cavern. Its scales glow like coals, and it remembers every thief who ever touched its gold."

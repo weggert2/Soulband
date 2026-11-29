@@ -72,6 +72,8 @@ tier = "bandit"
 mythology = "tolkien"
 depth = [1, 3]
 hp = 28
+armour = 1
+attacks = [{ part = "right_arm", verb = "punches", damage = "1d2" }]
 color = "#c07040"
 gear = [
     { slot = "weapon", one_of = ["club"], chance = 100 },

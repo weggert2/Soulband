@@ -30,7 +30,7 @@ hp = 20
 armour = 4
 attacks = [
     { part = "right_arm", verb = "slams", damage = "1d6" },
-    { part = "left_arm", verb = "slams", damage = "1d6" },
+    { part = "left_arm", verb = "slams", damage = "1d4" },
 ]
 description = "An empty suit of plate armour that clanks to its feet as you pass. There is nothing inside but dust."
 
@@ -43,7 +43,7 @@ hp = 33
 armour = 4
 attacks = [
     { part = "right_arm", verb = "slams", damage = "1d4" },
-    { part = "left_arm", verb = "slams", damage = "1d6" },
+    { part = "left_arm", verb = "slams", damage = "1d8" },
 ]
 gear = [{ slot = "weapon", one_of = ["spear"], chance = 100 }]
 description = "A brass soldier with a key in its back, marching with a ratcheting tick. It repeats the same three moves, very fast and very well."
@@ -52,6 +52,7 @@ description = "A brass soldier with a key in its back, marching with a ratchetin
 [[tier]]
 id = "shield_guardian"
 name = "shield guardian"
+mythology = "dnd"
 color = "#8080a0"
 depth = [13, 19]
 frequency = 2
@@ -68,6 +69,7 @@ description = "A tall figure of stone and iron plates with a carved, empty face.
 [[tier]]
 id = "bronze_automaton"
 name = "bronze automaton"
+mythology = "greek"
 color = "#c08040"
 depth = [22, 30]
 frequency = 2
@@ -82,17 +84,21 @@ attacks = [
 description = "A giant man of polished bronze, warm to the touch, forged in Hephaestus's workshop. A single vein runs from its neck to its ankle, sealed with a nail."
 
 # The Mechanical Turk (Wolfgang von Kempelen, 1770): the chess-playing automaton that toured
-# Europe and beat Napoleon. In truth a chess master hid inside. Later: challenges you to a game.
+# Europe and beat Napoleon. In truth a chess master hid inside. It moved the pieces with its left
+# hand. Later: challenges you to a game.
 [[unique]]
 id = "mechanical_turk"
 name = "The Mechanical Turk"
-mythology = "gothic"
+mythology = "history"
 depth = [8, 11]
 hp = 70
 armour = 4
 size = "large"
 color = "#c06040"
-attacks = [{ part = "right_arm", verb = "slams", damage = "1d8" }]
+attacks = [
+    { part = "right_arm", verb = "slams", damage = "1d8" },
+    { part = "left_arm", verb = "sweeps", damage = "1d8" },
+]
 description = "A turbaned wooden figure seated behind a chess cabinet, its gears whirring as it reaches for a piece. The cabinet is just big enough for a man to hide in."
 
 # Talus, the iron man (Spenser, The Faerie Queene, Book V, 1596): Sir Artegall's tireless groom,
@@ -100,7 +106,7 @@ description = "A turbaned wooden figure seated behind a chess cabinet, its gears
 [[unique]]
 id = "talus"
 name = "Talus, the Iron Man"
-mythology = "gothic"
+mythology = "english"
 depth = [18, 21]
 hp = 150
 armour = 8
@@ -116,28 +122,32 @@ description = "A man of iron, immovable and tireless, who walks beside a knight 
 id = "false_maria"
 name = "The False Maria"
 mythology = "gothic"
+alignment = -6
 depth = [22, 25]
 hp = 140
 armour = 5
 color = "#e0d0a0"
 attacks = [
-    { part = "right_arm", verb = "strikes", damage = "2d6" },
-    { part = "left_arm", verb = "strikes", damage = "2d6" },
+    { part = "right_arm", verb = "strikes", damage = "2d8" },
+    { part = "left_arm", verb = "strikes", damage = "2d8" },
 ]
 description = "A woman with a saint's face and a dancer's movements, though the eyes are a fraction too still. Beneath the skin is a gleaming metal body, and the crowd around her is starting to riot."
 
 # Talos of Crete (Greek myth): the bronze giant who walked around Crete three times a day and threw
-# boulders at ships. Medea killed him by pulling the nail from his one vein. Later: the nail is his
-# weak spot, and he throws boulders.
+# boulders at ships. Medea killed him by pulling the nail from his one vein. Huge and 2x2 like the
+# bronze automatons he is the model for, and tagged giant. Later: the nail is his weak spot, and
+# he throws boulders.
 [[unique]]
 id = "talos"
 name = "Talos of Crete"
 tier = "bronze_automaton"
-mythology = "greek"
+tags = ["construct", "giant"]
 depth = [26, 29]
 hp = 220
+size = "huge"
+footprint = [2, 2]
+mythology = "greek"
 armour = 8
-size = "giant"
 color = "#e09040"
 attacks = [
     { part = "right_arm", verb = "slams", damage = "3d8" },

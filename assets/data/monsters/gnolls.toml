@@ -1,0 +1,31 @@
+# Gnolls (D&D): hyena-headed raiders, the people of the demon lord Yeenoghu. Later: packs.
+# Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
+# Tile ids are placeholders until monster tiles are chosen.
+
+[family]
+id = "gnoll"
+name = "Gnolls"
+mythology = "dnd"
+glyph = "h"
+color = "#b09050"
+tile = 0
+body = "humanoid"
+size = "medium"
+uses_items = true
+intelligence = "human"
+alignment = -4
+tags = ["humanoid", "canine"]
+biomes = ["forest", "cave"]
+
+[[tier]]
+id = "gnoll"
+name = "gnoll"
+depth = [3, 8]
+frequency = 5
+hp = 18
+attacks = [{ part = "head", verb = "bites", damage = "1d4" }]
+gear = [
+    { slot = "weapon", one_of = ["spear", "hand_axe", "club"], chance = 100 },
+    { slot = "body", one_of = ["leather_armour"], chance = 30 },
+]
+description = "A hyena-headed humanoid with a spotted pelt and a cackling laugh, always hungry and never alone. Gnolls eat what they kill and kill whatever they can."
