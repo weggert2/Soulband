@@ -64,17 +64,17 @@ own glyph, colour, size and footprint (a tiger is a large, orange cat; dragons g
 Angband has too much near-identical trash; the aim is Brogue's feel, where every fight means
 something, so tiers should differ in how they play, not just in numbers.
 
-A *unique* is a named individual. It is either:
+A *unique* is a named individual, written the same way as a tier: it starts from its family and
+lists its own depth, HP, attacks, gear and description (speed defaults to normal, 10, and armour
+to 0). It has no `frequency`, because each level picks among its eligible uniques separately.
 
-- based on a tier (`tier = "orc_warlord"`, a tier in the same file): it inherits the look, body
-  and stats and overrides what it lists (Azog has his own HP, colour, attacks, gear and an arm
-  that can't hold), or
-- hand-made: no `tier`. The family gives the look and body; the unique gives its own depth, HP
-  and description, plus whatever attacks and gear it has. Speed defaults to normal (10) and
-  armour to 0 (Musashi, Grendel). A family file may hold only uniques.
+A unique can name the tier it is a named one of, as a label: `tier = "orc_warlord"` makes Azog an
+orc warlord, and examining him shows "Azog the Defiler (unique orc warlord)". Nothing is copied
+from the tier, so every entry reads on its own. Uniques that aren't one of a tier (Grendel,
+Shelob, Farmer Maggot's dogs) leave it out. A family file may hold only uniques.
 
-Tiers and uniques can also override the family's footprint and size; uniques can override the
-glyph, colour and mythology too (Grip is Tolkien's, the dog family isn't).
+Tiers and uniques can also override the family's glyph, colour, size, footprint, mythology and
+other shared traits (Grip is Tolkien's, the dog family isn't).
 
 ### Shallow levels
 
@@ -161,19 +161,18 @@ legs, fins, tails, coils (a serpent's body) and mass (an ooze). Data writes it t
 ```toml
 body = "humanoid"                                     # a template from assets/data/bodies.toml
 body = { template = "humanoid", heads = 2 }           # a template with some counts changed
-body = { wings = 0 }                                  # change the body this entry inherits
+body = { wings = 0 }                                  # change the family's body
 ```
 
 Templates live in `assets/data/bodies.toml` and can build on each other: `winged_humanoid` is
 `humanoid` with `wings = 2`, `dragon` is `quadruped` with wings, `centaur` is `quadruped` with
 arms, `naga` is a torso and arms on coils. Counts set a number of parts (0 removes a kind); they
-don't add to it. A table without a template changes what the entry inherits: the family's body
-for a tier (the wingless hezrou is `{ wings = 0 }` in the winged demon family), the tier's body
-for a unique; a family's table is the whole body. Changing a count keeps part changes
-(`parts.<name>.can_hold`) on the kinds it doesn't touch. There are no fixed body plans, because
-they don't scale: some demons have wings and some don't, the glabrezu has four arms, the ettin two
-heads. Crawl's list of body shapes shows where fixed plans lead (`mon-enum.h`:
-`HUMANOID_WINGED_TAILED`, `QUADRUPED_WINGED`, ...).
+don't add to it. A table without a template changes the family's body (the wingless hezrou is
+`{ wings = 0 }` in the winged demon family); a family's table is the whole body. Part changes
+(`parts.<name>.can_hold`) come after the counts, since part names depend on them. There are no
+fixed body plans, because they don't scale: some demons have wings and some don't, the glabrezu
+has four arms, the ettin two heads. Crawl's list of body shapes shows where fixed plans lead
+(`mon-enum.h`: `HUMANOID_WINGED_TAILED`, `QUADRUPED_WINGED`, ...).
 
 Parts have names that follow how many of their kind the body has, so they read naturally:
 

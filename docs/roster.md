@@ -62,7 +62,7 @@ villain):
 
 | Hero | Villain |
 |---|---|
-| Beowulf | Grendel, Grendel's Mother |
+| Beowulf [in data] | Grendel, Grendel's Mother |
 | David | Goliath |
 | Eowyn, Merry | the Witch-King of Angmar |
 | Gandalf the Grey, Glorfindel | Durin's Bane, the balrogs |
@@ -75,36 +75,36 @@ villain):
 | Ra | Apep |
 | Saint George, Dobrynya Nikitich | dragons, Zmey Gorynych |
 | Michael | Lucifer |
-| Theseus | the Minotaur of Crete |
+| Theseus [in data] | the Minotaur of Crete |
 | Perseus | Medusa |
 | Heracles | the Lernaean Hydra, the Nemean Lion, Cerberus |
 | Odysseus | Polyphemus, Scylla and Charybdis |
 | Jason | the dragon of the Golden Fleece |
 | Rama | Ravana |
 | Durga | Mahishasura |
-| Minamoto no Raiko | Shuten-doji |
+| Minamoto no Raiko [in data] | Shuten-doji |
 | Van Helsing | Dracula |
 | Armitage | Wilbur Whateley |
 | Jack the Giant Killer | Blunderbore |
 | Vasilisa | Baba Yaga |
 | Marduk | Tiamat |
-| Rostam | Div-e Sepid, the White Demon |
+| Rostam [in data] | Div-e Sepid, the White Demon |
 | Fereydun, Kaveh the Blacksmith | Zahhak |
-| King Arthur | Mordred |
-| Sir Gawain | the Green Knight |
-| Ilya Muromets | Nightingale the Robber |
+| King Arthur [in data] | Mordred |
+| Sir Gawain [in data] | the Green Knight |
+| Ilya Muromets [in data] | Nightingale the Robber |
 | Alyosha Popovich | Tugarin Zmeyevich |
 | Vainamoinen | Louhi |
 | Kupe | Te Wheke-a-Muturangi |
-| Macduff | Macbeth |
+| Macduff [in data] | Macbeth |
 | Prospero, Ariel | Sycorax, Caliban |
 | Peter Pan | Captain Hook |
 | Morgiana | the Captain of the Forty Thieves |
 | Rabbi Loew | the Golem of Prague (he can unmake it) |
-| Aslan | Jadis, the White Witch |
+| Aslan [in data] | Jadis, the White Witch |
 | Ged | his Shadow |
 | Conan | Thulsa Doom |
-| Link | Ganon |
+| Link [in data] | Ganon |
 
 If both halves of a pair are alive, they fight each other when they meet.
 
@@ -132,39 +132,50 @@ Families where tiers make sense, like dragon ages: same look and body, each rung
 differently.
 
 - **Orcs** (Tolkien): snaga 1-5 -> orc grunt 2-7 [in data] -> cave orc 4-9 -> black orc 6-12 -> orc
-  veteran 5-11 [in data] -> uruk 10-18 -> orc warlord 9-16 [in data] -> orc captain 14-22. Cut the
-  Angband colours that only change numbers; give each rung a role (snagas flee in groups, uruks
-  don't fear sunlight, captains rally the others).
-- **Goblins** (Brogue, Tolkien): goblin 2-6 -> goblin archer 3-8 -> goblin conjurer 4-10 (summons
-  spectral blades) -> goblin mystic 4-10 (shields allies) -> goblin war chief 8-14. Brogue's war
-  band is the model: kill the support first.
+  veteran 5-11 [in data] -> uruk 10-18 [in data] -> orc warlord 9-16 [in data] -> orc captain 14-22
+  [in data]. Cut the Angband colours that only change numbers; give each rung a role (snagas flee
+  in groups, uruks don't fear sunlight, captains rally the others).
+- **Goblins** (Brogue, Tolkien): goblin 2-6 [in data] -> goblin archer 3-8 -> goblin conjurer 4-10
+  (summons spectral blades) -> goblin mystic 4-10 (shields allies) -> goblin war chief 8-14 (in
+  data as the goblin chieftain, 4-9). Brogue's war band is the model: kill the support first.
 - **Trolls** (Tolkien): forest troll 8-14 -> stone troll 12-20 (turns to stone in daylight) -> cave
-  troll 14-22 -> olog-hai 20-30 -> eldrak 28-36. All regenerate; corpses revive unless burned.
+  troll 14-22 -> olog-hai 20-30 -> eldrak 28-36, all [in data]. All regenerate; corpses revive
+  unless burned.
 - **Dragons by colour and age** (D&D, Angband): wyrmling 6-12 -> young 12-20 -> adult 20-30 ->
   mature 28-38 -> ancient 36-46 -> great wyrm 44-50, in red (fire), white (cold), blue
   (lightning), black (acid), green (poison), plus gold and silver as rare lawful ones. Each age
-  grows a footprint: 1x1, 1x1, 2x2, 2x2, 3x3, 3x3.
+  grows a footprint: 1x1, 1x1, 2x2, 2x2, 3x3, 3x3. In data: young, adult and ancient white, green
+  and red (ancient white is missing), and great white, green and red wyrms [in data] (44-50,
+  45-50, 46-50), with depths on this ladder; inside an age the colours go white, black, green,
+  blue, red, one level apart (young white 12-17, green 14-19, red 16-21). Angband's great wyrms of
+  law, chaos and balance and its great hell wyrm are defined by their breath, so they wait for
+  breath attacks.
 - **Undead ranks**: skeleton 3-10 -> zombie 4-10 -> ghoul 8-16 -> wight 14-22 -> wraith 18-28 ->
-  vampire 22-34 -> lich 30-42 -> dracolich 40-50. Draugr (Norse) and mummies (Egyptian) are
-  regional branches.
+  vampire 22-34 -> lich 30-42 -> dracolich 40-50; all but the dracolich are [in data] (the wight
+  as the barrow-wight), with vampire spawn, a vampire lord and a mummy lord. Draugr (Norse) and
+  mummies (Egyptian) are regional branches.
 - **Angel choirs** (Abrahamic, pseudo-Dionysius), lowest to highest: angel 20-28 -> archangel
   24-32 -> principality 26-34 -> power 28-36 -> virtue 30-38 -> dominion 32-40 -> throne (ophan)
-  36-44 -> cherub 38-46 -> seraph 42-50. Old Angband had Angel 26, Archangel 34, Cherub 39, Seraph
-  45 (scaled: 13, 17, 20, 23); Soulband puts them deeper because they are holy bosses. All are
-  lawful (+10 to +20); killing them costs lawful standing.
+  36-44 -> cherub 38-46 -> seraph 42-50 (angel, power, cherub and seraph [in data]). Old Angband
+  had Angel 26, Archangel 34, Cherub 39, Seraph 45 (scaled: 13, 17, 20, 23); Soulband puts them
+  deeper because they are holy bosses. All are lawful (+10 to +20); killing them costs lawful
+  standing.
 - **Demon ranks** (D&D, Angband 3.0, NetHack): imp 3-8 -> quasit 5-10 -> lemure 6-12 -> vrock 16-24
   -> hezrou 18-26 -> glabrezu 22-30 -> nalfeshnee 24-32 -> marilith 26-34 -> balor 34-44, and the
   devils of the Nine Hells (lemure, imp, bearded devil, barbed devil, bone devil, horned devil, ice
-  devil, pit fiend 36-46).
+  devil, pit fiend 36-46). Vrock to balor and the pit fiend are [in data], at their challenge
+  rating depths (12-18 to 39-50).
 - **Giants** (Norse, Greek, D&D): hill giant 10-16 -> stone giant 14-20 -> frost giant 18-26 ->
-  fire giant 22-30 -> storm giant 28-36 -> titan 38-46.
+  fire giant 22-30 -> storm giant 28-36 -> titan 38-46, all [in data] with the cloud giant and the
+  ettin, at their challenge rating depths (titan 42-50).
 - **Spiders** (Tolkien, Brogue): giant spider 6-12 -> phase spider 12-18 -> spider of Mirkwood
   10-18 -> great spider (child of Ungoliant) 24-34.
-- **Wolves** (Tolkien, Norse): wolf 2-6 -> warg 6-12 -> wolf of Sauron (werewolf) 14-22 -> hellhound
-  22-30 -> vargr of Fenrir's brood 30-40.
+- **Wolves** (Tolkien, Norse): wolf 2-6 [in data] -> warg 6-12 [in data] -> wolf of Sauron
+  (werewolf) 14-22 -> hellhound 22-30 -> vargr of Fenrir's brood 30-40.
 - **Hydras** (Greek): 2-headed 6-10, 3-headed 9-14, 5-headed 14-20, 7-headed 20-28, 9-headed 28-36
   (and the Lernaean Hydra unique). Heads are severable; fire cauterises the stumps.
-- **Elementals**: lesser 12-20, greater 22-32, prince or lord 34-44, in fire, water, earth, air.
+- **Elementals**: lesser 12-20 [in data, as D&D's four elementals], greater 22-32, prince or lord
+  34-44, in fire, water, earth, air.
 - **Jellies and oozes** (Brogue): green ooze 3-8 [in data] -> acid mound 5-12 -> pink jelly 8-14
   (splits) -> black pudding 16-26 -> ochre jelly, gelatinous cube 12-20 (engulfs items).
 
@@ -172,7 +183,7 @@ differently.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| snaga | tier (orcs) | 1-5 | humanoid | orc, humanoid | -4 | flees in groups when one dies | Angband d6 |
+| snaga [in data] | tier (orcs) | 1-5 | humanoid | orc, humanoid | -4 | flees in groups when one dies | Angband d6 |
 | cave orc | tier (orcs) | 4-9 | humanoid | orc, humanoid | -5 | comes in big packs | Angband d7 |
 | black orc | tier (orcs) | 6-12 | humanoid | orc, humanoid | -5 | archers among them | Angband d13 |
 | uruk [in data] | tier (orcs) | 10-18 | humanoid | orc, humanoid | -6 | ignores sunlight, never flees | Angband d18 |
@@ -182,12 +193,12 @@ differently.
 | warg [in data] | tier (wolves) | 8-14 | quadruped | animal, canine | -4 | packs surround you | Angband d16 |
 | wolf of Sauron | tier (wolves) | 14-22 | quadruped | canine, demon | -8 | werewolf: shifts to man form to open doors | Tolkien |
 | crebain | regular | 3-8 | avian | animal, bird | -2 | spies: wake monsters across the level | Tolkien |
-| fell beast | regular | 30-38 | dragon (new) | monstrous | -10 | Nazgul mount, swoops and grabs | Tolkien |
+| fell beast [in data] | regular | 30-38 | dragon (new) | monstrous | -10 | Nazgul mount, swoops and grabs | Tolkien |
 | barrow-wight [in data] | regular | 12-18 | humanoid | undead | -10 | sleep-song paralyses; cold blade | Angband d24 |
-| Mirkwood spider | tier (spiders) | 10-18 | arthropod | animal, spider | -6 | webs the corridor behind you | Angband d15 |
+| Mirkwood spider [in data] | tier (spiders) | 10-18 | arthropod | animal, spider | -6 | webs the corridor behind you | Angband d15 |
 | huorn | regular | 16-24 | tree (new) | plant | 0 | trees that move when you aren't looking | Tolkien |
-| ent | regular | 26-34 | tree (new), 2x2 | plant, giant | +5 | slow, hits like a siege ram; angry at axes and fire | Tolkien |
-| olog-hai [in data] | tier (trolls) | 20-28 | humanoid, 2x1 | troll, giant | -8 | regenerates, immune to sunlight | Angband d35 |
+| ent [in data] | regular | 26-34 | tree (new), 2x2 | plant, giant | +5 | slow, hits like a siege ram; angry at axes and fire | Tolkien |
+| olog-hai [in data] | tier (trolls) | 20-28 | humanoid | troll, giant | -8 | regenerates, immune to sunlight | Angband d35 |
 | stone troll [in data] | tier (trolls) | 12-19 | humanoid | troll, giant | -7 | turns to stone in daylight | Angband d25 |
 | watcher in the water | regular | 20-28 | tentacled (new), 3x3 | monstrous | -8 | grabs from deep water, many tentacles | Tolkien |
 | balrog (lesser) | regular | 34-42 | winged humanoid, 2x2 | demon, maia | -15 | whip pulls you in, fire aura | Angband 3.0 d49 |
@@ -196,53 +207,53 @@ differently.
 | Fang, Farmer Maggot's Dog [in data] | unique | 1-3 | quadruped | animal, canine | 0 | fast, bites and backs off | Angband d2 |
 | Smeagol | unique | 1-4 | humanoid | humanoid | -2 | invisible-ish, steals a ring and flees; spares you if pitied | Angband d3 |
 | Bill Ferny [in data] | unique | 1-3 | humanoid | human, humanoid | -3 | Saruman's spy in Bree: sells you out to the bandits nearby | Tolkien |
-| Bullroarer the Hobbit | unique | 2-4 | humanoid | humanoid | +3 | knocks heads off goblins (bonus vs goblins) | Angband d5 |
+| Bullroarer the Hobbit [in data] | unique | 2-4 | humanoid | humanoid | +3 | knocks heads off goblins (bonus vs goblins) | Angband d5 |
 | Wormtongue, Agent of Saruman | unique | 3-6 | humanoid | human, humanoid | -6 | slows and heals himself, flees, lies | Angband d8 |
-| Lagduf, the Snaga | unique | 3-5 | humanoid | orc, humanoid | -5 | leads a snaga pack | Angband d8 |
+| Lagduf, the Snaga [in data] | unique | 3-5 | humanoid | orc, humanoid | -5 | leads a snaga pack | Angband d8 |
 | Grishnakh, the Hill Orc [in data] | unique | 3-6 | humanoid | orc, humanoid | -5 | sneaks up and steals | Angband d10 |
-| Golfimbul, the Hill Orc Chief | unique | 5-7 | humanoid | orc, humanoid | -6 | rides a warg; Bullroarer's foe | Angband d12 |
-| Ufthak of Cirith Ungol | unique | 6-8 | humanoid | orc, humanoid | -5 | tough, shrugs off poison | Angband d14 |
-| Shagrat, the Orc Captain | unique | 8-11 | humanoid | orc, humanoid | -6 | feuds with Gorbag: meet both and they fight | Angband d19 |
-| Gorbag, the Orc Captain | unique | 8-11 | humanoid | orc, humanoid | -6 | feuds with Shagrat | Angband d19 |
+| Golfimbul, the Hill Orc Chief [in data] | unique | 5-7 | humanoid | orc, humanoid | -6 | rides a warg; Bullroarer's foe | Angband d12 |
+| Ufthak of Cirith Ungol [in data] | unique | 6-8 | humanoid | orc, humanoid | -5 | tough, shrugs off poison | Angband d14 |
+| Shagrat, the Orc Captain [in data] | unique | 8-11 | humanoid | orc, humanoid | -6 | feuds with Gorbag: meet both and they fight | Angband d19 |
+| Gorbag, the Orc Captain [in data] | unique | 8-11 | humanoid | orc, humanoid | -6 | feuds with Shagrat | Angband d19 |
 | Old Man Willow | unique | 8-11 | tree (new) | plant | -4 | rooted; sleep-song, swallows the unwary | Angband d19 |
-| Bolg, Son of Azog | unique | 9-12 | humanoid | orc, humanoid | -7 | very fast; enraged if Azog died | Angband d20 |
-| Lugdush, the Uruk | unique | 10-12 | humanoid | orc, humanoid | -6 | ignores pain, never flees | Angband d21 |
+| Bolg, Son of Azog [in data] | unique | 9-12 | humanoid | orc, humanoid | -7 | very fast; enraged if Azog died | Angband d20 |
+| Lugdush, the Uruk [in data] | unique | 10-12 | humanoid | orc, humanoid | -6 | ignores pain, never flees | Angband d21 |
 | Ugluk, the Uruk [in data] | unique | 10-13 | humanoid | orc, humanoid | -6 | captain of uruks, picks up dropped weapons | Angband d22 |
 | Ibun, Son of Mim | unique | 11-13 | humanoid | dwarf, humanoid | -2 | petty-dwarf: flees and hides | Angband d24 |
 | Khim, Son of Mim | unique | 11-13 | humanoid | dwarf, humanoid | -2 | petty-dwarf: steals | Angband d24 |
 | Mim, Betrayer of Turin | unique | 12-15 | humanoid | dwarf, humanoid | -4 | acid curse; sells you out to orcs | Angband d27 |
 | Beorn, the Shape-Changer | unique | 13-16 | humanoid / quadruped | human, animal | +3 | turns into a great bear when hurt; peaceful if you're kind to animals | Angband d28 |
-| Bert, Bill and Tom, the Stone Trolls | unique (three) | 14-17 | humanoid | troll, giant | -7 | argue among themselves; daylight turns them to stone | Angband d30 |
+| Bert, Bill and Tom, the Stone Trolls [in data] | unique (three) | 14-17 | humanoid | troll, giant | -7 | argue among themselves; daylight turns them to stone | Angband d30 |
 | Ulfang the Black [in data] | unique | 16-19 | humanoid | human, humanoid | -7 | Easterling traitor; his sons Ulfast and Ulwarth fight beside him (escorts, later) | Angband d34 |
-| Lokkak, the Ogre Chieftain | unique | 16-19 | humanoid, 2x1 | giant | -6 | knockback swings | Angband d35 |
+| Lokkak, the Ogre Chieftain [in data] | unique | 16-19 | humanoid, 2x1 | giant | -6 | knockback swings | Angband d35 |
 | Castamir the Usurper [in data] | unique | 18-21 | humanoid | human, humanoid | -6 | elemental bolts, escapes by ship (water) | Angband d38 |
 | Gorlim, Betrayer of Barahir | unique | 19-22 | humanoid | human, undead | -6 | mana bolts; pleads for mercy | Angband d41 |
-| Rogrog the Black Troll | unique | 20-23 | humanoid, 2x2 | troll, giant | -8 | regenerates fast; must be burned | Angband d42 |
-| Eol, the Dark Elf | unique | 23-26 | humanoid | elf, humanoid | -5 | galvorn armour; poisoned javelins | Angband d49 |
+| Rogrog the Black Troll [in data] | unique | 20-23 | humanoid, 2x2 | troll, giant | -8 | regenerates fast; must be burned | Angband d42 |
+| Eol, the Dark Elf [in data] | unique | 23-26 | humanoid | elf, humanoid | -5 | galvorn armour; poisoned javelins | Angband d49 |
 | Durin's Bane, the Balrog of Moria [in data] | unique | 23-27 | winged humanoid, 3x3 | demon, maia | -18 | breaks the bridge under you | Angband d50 |
 | Itangast the Fire Drake | unique | 25-28 | dragon (new), 2x2 | dragon | -10 | fire breath, sleeps on gold | Angband d52 |
 | Scatha the Worm | unique | 25-28 | dragon (new), 2x2 | dragon | -10 | cold-drake, constricts | Angband d53 |
-| Shelob, Spider of Darkness [in data] | unique | 24-28 | arthropod, 2x2 | spider | -12 | darkness, paralysing sting, hides in webs | Angband d55 |
-| Ar-Pharazon the Golden | unique | 27-30 | humanoid | human, humanoid | -6 | the king who attacked the gods; command aura | Angband d55 |
+| Shelob, Spider of Darkness [in data] | unique | 24-28 | spider with a tail (the sting), 2x2 | spider | -12 | darkness, paralysing sting, hides in webs | Angband d55 |
+| Ar-Pharazon the Golden [in data] | unique | 27-30 | humanoid | human, humanoid | -6 | the king who attacked the gods; command aura | Angband d55 |
 | Saruman of Many Colours | unique | 29-32 | humanoid | maia, humanoid | -12 | his voice charms; breaks his staff and he's mortal | Angband d60 |
 | Smaug the Golden | unique | 30-33 | dragon (new), 3x3 | dragon | -12 | one missing scale: a weak spot | Angband d62 |
 | The Mouth of Sauron | unique | 31-34 | humanoid | human, undead | -12 | parley: offers a bargain | Angband d65 |
 | Tevildo, Prince of Cats [in data] | unique | 30-34 | quadruped | feline, demon | -8 | the Cat King candidate: checks your feline kills | Angband d66 |
 | Thuringwethil, the Vampire Messenger | unique | 32-35 | winged humanoid | undead, bat | -12 | turns into a bat swarm | Angband d67 |
-| Ungoliant, the Unlight [in data] | unique | 36-40 | arthropod, 3x3 | spider, monstrous | -18 | eats light: her area goes dark | Angband d75 |
+| Ungoliant, the Unlight [in data] | unique | 36-40 | spider, 3x3 | spider, monstrous | -18 | eats light: her area goes dark | Angband d75 |
 | Glaurung, Father of the Dragons | unique | 36-40 | dragon (new), 3x3 | dragon | -16 | gaze curses with forgetting | Angband d75 |
-| Uvatha the Horseman | unique | 38-41 | humanoid | undead, nazgul | -14 | rides you down: charge attack | Angband d77 |
-| Adunaphel the Quiet | unique | 38-41 | humanoid | undead, nazgul | -14 | invisible until she strikes | Angband d78 |
-| Akhorahil the Blind | unique | 39-42 | humanoid | undead, nazgul | -14 | blind but hears everything: stealth doesn't work | Angband d79 |
-| Ren the Unclean | unique | 39-42 | humanoid | undead, nazgul | -14 | fire and plague | Angband d80 |
-| Dwar, Dog Lord of Waw | unique | 40-43 | humanoid | undead, nazgul | -14 | brings hellhounds | Angband d82 |
-| Hoarmurath of Dir | unique | 41-44 | humanoid | undead, nazgul | -14 | cold aura | Angband d83 |
-| Khamul, the Black Easterling | unique | 41-44 | humanoid | undead, nazgul | -15 | second of the Nine; drains | Angband d84 |
-| Draugluin, Sire of All Werewolves | unique | 40-43 | quadruped, 2x2 | canine, demon | -14 | his pelt is a disguise item | Angband d83 |
-| The Witch-King of Angmar | unique | 42-45 | humanoid | undead, nazgul | -16 | "no man can kill him" (needs a non-man finisher) | Angband d85 |
+| Uvatha the Horseman [in data] | unique | 38-41 | humanoid | undead, nazgul | -14 | rides you down: charge attack | Angband d77 |
+| Adunaphel the Quiet [in data] | unique | 38-41 | humanoid | undead, nazgul | -14 | invisible until she strikes | Angband d78 |
+| Akhorahil the Blind [in data] | unique | 39-42 | humanoid | undead, nazgul | -14 | blind but hears everything: stealth doesn't work | Angband d79 |
+| Ren the Unclean [in data] | unique | 39-42 | humanoid | undead, nazgul | -14 | fire and plague | Angband d80 |
+| Dwar, Dog Lord of Waw [in data] | unique | 40-43 | humanoid | undead, nazgul | -14 | brings hellhounds | Angband d82 |
+| Hoarmurath of Dir [in data] | unique | 41-44 | humanoid | undead, nazgul | -14 | cold aura | Angband d83 |
+| Khamul, the Black Easterling [in data] | unique | 41-44 | humanoid | undead, nazgul | -15 | second of the Nine; drains | Angband d84 |
+| Draugluin, Sire of All Werewolves [in data] | unique | 40-43 | quadruped, 2x2 | canine, demon | -14 | his pelt is a disguise item | Angband d83 |
+| The Witch-King of Angmar [in data] | unique | 42-45 | humanoid | undead, nazgul | -16 | "no man can kill him" (needs a non-man finisher) | Angband d85 |
 | Ancalagon the Black | unique | 41-44 | dragon (new), 4x4 | dragon | -16 | the greatest winged dragon; landslides | Angband d85 |
 | Huan, Wolfhound of the Valar | unique | 43-46 | quadruped, 2x2 | canine, holy | +12 | may join you; kill him and the Valar remember | Angband d90 |
-| Carcharoth, the Jaws of Thirst | unique | 43-46 | quadruped, 2x2 | canine, demon | -16 | poisoned bite drives him berserk | Angband d90 |
+| Carcharoth, the Jaws of Thirst [in data] | unique | 43-46 | quadruped, 2x2 | canine, demon | -16 | poisoned bite drives him berserk | Angband d90 |
 | Gothmog, the High Captain of Balrogs | unique | 46-48 | winged humanoid, 3x3 | demon, maia | -18 | commands lesser balrogs | Angband d95 |
 | Sauron, the Sorcerer | unique | 49-50 | humanoid, 2x2 | maia | -20 | changes form as he is hurt (wolf, serpent, vampire) | Angband d99 |
 | Morgoth, Lord of Darkness [in data] | unique | 50-50 | humanoid, 3x3 | vala | -20 | the final boss; Grond, the hammer of the underworld | Angband d100 |
@@ -250,16 +261,16 @@ differently.
 | Merry and Pippin | unique (two) | 3-7 | humanoid | hobbit, humanoid, hero | +4 | Merry's barrow-blade breaks the Witch-king's protection | Tolkien |
 | Frodo Baggins | unique | 4-8 | humanoid | hobbit, humanoid, hero | +6 | mithril shirt; carries the Ring, which tempts whoever kills him | Tolkien |
 | Samwise Gamgee | unique | 4-8 | humanoid | hobbit, humanoid, hero | +6 | fights hardest when Frodo is hurt; carries the cooking pots | Tolkien |
-| Boromir of Gondor | unique | 12-15 | humanoid | human, humanoid, hero | +4 | his horn calls help; the Ring may turn him against a good player | Tolkien |
+| Boromir of Gondor [in data] | unique | 12-15 | humanoid | human, humanoid, hero | +4 | his horn calls help; the Ring may turn him against a good player | Tolkien |
 | Faramir | unique | 14-17 | humanoid | human, humanoid, hero | +7 | ranger archer who won't take the Ring | Tolkien |
-| Gimli, son of Gloin | unique | 15-19 | humanoid | dwarf, humanoid, hero | +5 | axe; counts his kills against Legolas | Tolkien |
+| Gimli, son of Gloin [in data] | unique | 15-19 | humanoid | dwarf, humanoid, hero | +5 | axe; counts his kills against Legolas | Tolkien |
 | Legolas Greenleaf | unique | 15-19 | humanoid | elf, humanoid, hero | +6 | archer who never misses twice; light-footed on snow | Tolkien |
-| Eowyn, Shieldmaiden of Rohan | unique | 16-19 | humanoid | human, humanoid, hero | +6 | "I am no man": she can kill the Witch-king | Tolkien |
+| Eowyn, Shieldmaiden of Rohan [in data] | unique | 16-19 | humanoid | human, humanoid, hero | +6 | "I am no man": she can kill the Witch-king | Tolkien |
 | Radagast the Brown | unique | 18-22 | humanoid | maia, humanoid, hero | +6 | animals and birds fight for him | Tolkien |
 | Tom Bombadil | unique | 20-24 | humanoid | fey, hero | +5 | nothing has power over him: can't be killed, only sung away | Tolkien |
-| Treebeard | unique | 22-26 | tree (new), 2x2 | plant, giant, hero | +8 | slow to rouse; once roused, breaks walls | Tolkien |
-| Aragorn, son of Arathorn | unique | 25-29 | humanoid | human, humanoid, hero | +10 | Anduril; heals with athelas; calls the army of the dead | Tolkien |
-| Glorfindel | unique | 30-34 | humanoid | elf, humanoid, hero | +10 | slew a balrog: deadly to demons | Tolkien |
+| Treebeard [in data] | unique | 22-26 | tree (new), 2x2 | plant, giant, hero | +8 | slow to rouse; once roused, breaks walls | Tolkien |
+| Aragorn, son of Arathorn [in data] | unique | 25-29 | humanoid | human, humanoid, hero | +10 | Anduril; heals with athelas; calls the army of the dead | Tolkien |
+| Glorfindel [in data] | unique | 30-34 | humanoid | elf, humanoid, hero | +10 | slew a balrog: deadly to demons | Tolkien |
 | Elrond Half-elven | unique | 34-38 | humanoid | elf, humanoid, hero | +12 | Vilya, ring of air; floods the river against his foes | Tolkien |
 | Gandalf the Grey | unique | 36-40 | humanoid | maia, humanoid, hero | +12 | Glamdring and staff; "You shall not pass": holds a doorway | Tolkien |
 | Galadriel | unique | 41-45 | humanoid | elf, humanoid, hero | +14 | her mirror shows your next turn; Nenya; tempted by power | Tolkien |
@@ -271,9 +282,9 @@ differently.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | kobold (cut?) | regular | 1-3 | humanoid | humanoid | -2 | none: generic fodder | Angband, D&D |
-| gnoll | regular | 3-8 | humanoid | humanoid, canine | -4 | packs; Yeenoghu's people | D&D |
-| bugbear | regular | 5-10 | humanoid | goblin, humanoid | -4 | ambusher: always gets surprise | D&D |
-| owlbear | regular | 8-14 | quadruped | monstrous | 0 | hugs: grabs and crushes | D&D |
+| gnoll [in data] | regular | 3-8 | humanoid | humanoid, canine | -4 | packs; Yeenoghu's people | D&D |
+| bugbear [in data] | regular | 5-10 | humanoid | goblin, humanoid | -4 | ambusher: always gets surprise | D&D |
+| owlbear [in data] | regular | 8-14 | quadruped | monstrous | 0 | hugs: grabs and crushes | D&D |
 | rust monster | regular | 6-12 | quadruped | monstrous | 0 | eats metal armour and weapons | D&D, NetHack |
 | gelatinous cube | tier (jellies) | 12-20 | ooze, 2x2 | ooze | 0 | engulfs you and floor items, transparent | D&D, NetHack |
 | mimic | regular | 6-16 | ooze | monstrous | 0 | poses as a chest, door or bonfire | D&D, NetHack |
@@ -286,12 +297,12 @@ differently.
 | bulette | regular | 12-18 | quadruped, 2x2 | monstrous | 0 | burrows under the floor and erupts | D&D |
 | purple worm | regular | 28-36 | serpent, 3x1 | monstrous | 0 | swallows you whole (a countdown) | D&D, NetHack |
 | roper | regular | 16-24 | tentacled (new) | aberration | -4 | looks like a stalagmite; reels you in | D&D |
-| drider | regular | 22-30 | taur (new) | elf, spider | -10 | drow cursed by Lolth | D&D |
-| drow | regular | 14-22 | humanoid | elf, humanoid | -8 | darkness globes, poisoned crossbows | D&D |
+| drider [in data] | regular | 22-30 | taur (new) | elf, spider | -10 | drow cursed by Lolth | D&D |
+| drow [in data] | regular | 14-22 | humanoid | elf, humanoid | -8 | darkness globes, poisoned crossbows | D&D |
 | yuan-ti | regular | 16-24 | serpent | snake, humanoid | -8 | charms; part snake | D&D |
 | lich [in data] | tier (undead) | 38-48 | humanoid | undead | -14 | kill the phylactery or it returns (Brogue) | D&D, Brogue |
-| death knight | regular | 30-40 | humanoid | undead | -14 | fireball, cursed blade | D&D |
-| tarrasque | unique | 44-47 | quadruped, 4x4 | monstrous | 0 | reflects bolts; regenerates; eats everything | Angband d86 |
+| death knight [in data] | regular | 30-40 | humanoid | undead | -14 | fireball, cursed blade | D&D |
+| tarrasque [in data] | unique | 44-47 | quadruped, 4x4 | monstrous | 0 | reflects bolts; regenerates; eats everything | Angband d86 |
 | Vecna, the Emperor Lich | unique | 45-48 | humanoid | undead | -18 | his hand and eye are artifacts you can take | Angband d92 |
 | Tiamat, Queen of Dragons | unique | 47-49 | many-headed (new), 4x4 | dragon, demon | -20 | five heads, five breaths | D&D, myth (Babylonian) |
 | Bahamut, the Platinum Dragon | unique | 44-47 | dragon (new), 4x4 | dragon, holy | +18 | lawful; may fight Tiamat for you | D&D |
@@ -309,13 +320,13 @@ differently.
 | Juiblex, the Faceless Lord | unique | 34-37 | ooze, 3x3 | demon, ooze | -16 | engulfs; splits off oozes | D&D, NetHack |
 | Graz'zt | unique | 40-43 | humanoid | demon | -16 | charms and duels; six fingers | D&D |
 | Lolth, Queen of Spiders | unique | 45-48 | arthropod, 3x3 | demon, spider | -18 | drow and spider swarms | D&D |
-| Strahd von Zarovich | unique | 30-33 | humanoid | undead, vampire | -14 | castle level; mist form | D&D |
+| Strahd von Zarovich [in data] | unique | 30-33 | humanoid | undead, vampire | -14 | castle level; mist form | D&D |
 | Acererak | unique | 38-41 | humanoid | undead | -16 | Tomb of Horrors traps around him | D&D |
-| Drizzt Do'Urden | unique | 18-22 | humanoid | elf, humanoid | +8 | two scimitars (disarmable); his panther Guenhwyvar | D&D |
+| Drizzt Do'Urden [in data] | unique | 18-22 | humanoid | elf, humanoid | +8 | two scimitars (disarmable); his panther Guenhwyvar | D&D |
 | Xanathar | unique | 26-29 | eye (new), 2x2 | aberration | -10 | a beholder crime lord with a pet goldfish | D&D |
 | Tasslehoff Burrfoot | unique | 6-10 | humanoid | humanoid, hero | +2 | kender: "borrows" from your pack, can't be frightened | D&D (Dragonlance) |
 | Minsc and Boo | unique (two) | 10-14 | humanoid | human, humanoid, hero | +6 | "Go for the eyes, Boo!": his hamster blinds you | D&D (Baldur's Gate) |
-| Sturm Brightblade | unique | 20-24 | humanoid | human, humanoid, hero | +10 | Solamnic knight: never flees, never yields | D&D (Dragonlance) |
+| Sturm Brightblade [in data] | unique | 20-24 | humanoid | human, humanoid, hero | +10 | Solamnic knight: never flees, never yields | D&D (Dragonlance) |
 | Mordenkainen | unique | 32-36 | humanoid | human, humanoid | +2 | archmage; his disjunction strips your enchantments | D&D (Greyhawk) |
 | Elminster | unique | 36-40 | humanoid | human, humanoid, hero | +8 | Chosen of Mystra: shields himself and teleports out | D&D (Forgotten Realms) |
 
@@ -323,34 +334,34 @@ differently.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| draugr | tier (undead) | 8-16 | humanoid | undead | -8 | rises from its barrow; grows to giant size | myth |
+| draugr [in data] | tier (undead) | 8-16 | humanoid | undead | -8 | rises from its barrow; grows to giant size | myth |
 | haugbui (barrow-dweller) | regular | 6-12 | humanoid | undead | -6 | never leaves its mound; guards treasure | myth |
 | svartalf (dark dwarf) | regular | 8-14 | humanoid | dwarf, fey | -4 | smith: its gear is always good | myth |
 | nisse / tomte (cut?) | regular | 1-4 | humanoid | fey | 0 | mostly harmless trickster | myth |
 | troll of the north | tier (trolls) | 10-18 | humanoid | troll, giant | -6 | daylight: stone; church bells hurt | myth |
-| frost jotunn | tier (giants) | 18-26 | humanoid, 2x2 | giant, jotunn | -6 | cold aura freezes water | myth |
-| fire jotunn (Muspel) | tier (giants) | 22-30 | humanoid, 2x2 | giant, jotunn | -8 | burning sword sets the floor alight | myth |
+| frost jotunn (cut?: in data as the frost giant) | tier (giants) | 18-26 | humanoid, 2x2 | giant, jotunn | -6 | cold aura freezes water | myth |
+| fire jotunn (Muspel) (cut?: in data as the fire giant) | tier (giants) | 22-30 | humanoid, 2x2 | giant, jotunn | -8 | burning sword sets the floor alight | myth |
 | valkyrie | regular | 26-34 | winged humanoid | holy, aesir | +6 | chooses the slain: takes a dead monster's soul | myth, NetHack role |
-| einherjar | regular | 24-30 | humanoid | human, holy | +4 | rises after death once per fight | myth |
+| einherjar [in data] | regular | 24-30 | humanoid | human, holy | +4 | rises after death once per fight | myth |
 | lindworm | regular | 14-22 | serpent, 2x1 | dragon | -6 | two legs, poison; must be cut in two | myth |
 | kraken | regular | 30-38 | tentacled (new), 4x4 | monstrous | 0 | drags boats (and you) under | myth, Crawl |
 | mare (mara) | regular | 6-12 | incorporeal (new) | undead, fey | -6 | rides sleepers: drains while you rest | myth |
 | fossegrim | regular | 8-12 | humanoid | fey | 0 | fiddles; dancing charms you into water | myth |
-| Grendel's Mother | unique | 9-12 | humanoid, 2x2 | giant, humanoid | -10 | fights in a flooded hall; only her own sword can cut her | myth (Beowulf) |
+| Grendel's Mother [in data] | unique | 9-12 | humanoid, 2x2 | giant, humanoid | -10 | fights in a flooded hall; only her own sword can cut her | myth (Beowulf) |
 | Beowulf's Dragon | unique | 24-27 | dragon (new), 3x3 | dragon | -10 | wakes when a cup is stolen from its hoard | myth (Beowulf) |
 | Fafnir | unique | 22-25 | dragon (new), 2x2 | dragon | -10 | bathe in his blood for a skin boon | myth (Volsunga) |
-| Sigurd the Volsung | unique | 20-24 | humanoid | human, humanoid | +4 | Gram, a disarmable sword that cut an anvil | myth (Volsunga) |
-| Hrungnir | unique | 28-31 | humanoid, 2x2 | giant, jotunn | -8 | stone head and heart; whetstone shards | myth |
+| Sigurd the Volsung [in data] | unique | 20-24 | humanoid | human, humanoid | +4 | Gram, a disarmable sword that cut an anvil | myth (Volsunga) |
+| Hrungnir [in data] | unique | 28-31 | humanoid, 2x2 | giant, jotunn | -8 | stone head and heart; whetstone shards | myth |
 | Thrym, King of the Frost Giants [in data] | unique | 27-31 | humanoid, 2x2 | giant, jotunn | -8 | stole a hammer; fooled by a disguise | myth |
 | Utgard-Loki | unique | 30-33 | humanoid, 3x3 | giant, jotunn | -8 | illusions: fights are not what they seem | myth |
 | Hel, Queen of the Dead | unique | 40-43 | humanoid | undead, jotunn | -14 | half living, half dead; commands draugr | myth |
 | Nidhogg | unique | 39-42 | dragon (new), 3x3 | dragon | -14 | gnaws roots: collapses the floor | myth |
 | Fenrir [in data] | unique | 44-48 | quadruped, 3x3 | canine, jotunn | -16 | bound by Gleipnir: breaks free when hurt | myth |
-| Jormungandr, the World Serpent | unique | 46-49 | serpent, 4x4 | snake, jotunn | -16 | venom cloud; too long to fit on screen | myth |
-| Surtr | unique | 47-50 | humanoid, 3x3 | giant, jotunn, demon | -18 | flaming sword ends the world: the level burns | myth |
+| Jormungandr, the World Serpent [in data] | unique | 46-49 | serpent, 4x4 | snake, jotunn | -16 | venom cloud; too long to fit on screen | myth |
+| Surtr [in data] | unique | 47-50 | humanoid, 3x3 | giant, jotunn, demon | -18 | flaming sword ends the world: the level burns | myth |
 | Loki | unique | 36-39 | humanoid | jotunn, aesir | -12 | shapeshifts into other monsters on the level | myth |
-| Garmr | unique | 34-37 | quadruped, 2x2 | canine, undead | -12 | guards Hel's gate; howl wakes everything | myth |
-| Beowulf | unique | 10-14 | humanoid | human, humanoid, hero | +8 | wrestler who tears off arms (severs a part); Grendel's killer | myth (Beowulf) |
+| Garmr [in data] | unique | 34-37 | quadruped, 2x2 | canine, undead | -12 | guards Hel's gate; howl wakes everything | myth |
+| Beowulf [in data] | unique | 10-14 | humanoid | human, humanoid, hero | +8 | wrestler who tears off arms (severs a part); Grendel's killer | myth (Beowulf) |
 | Brynhild the Valkyrie | unique | 24-28 | winged humanoid | holy, aesir, hero | +5 | sleeps inside a ring of fire | myth (Volsunga) |
 | Freyja | unique | 36-40 | humanoid | god, aesir | +4 | cats pull her chariot: felines fight for her (the Cat King's friend) | myth |
 | Tyr | unique | 38-42 | humanoid | god, aesir, hero | +10 | one hand (Fenrir took the other): holds only one item | myth |
@@ -364,15 +375,15 @@ differently.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | scarab swarm | regular | 6-12 | swarm (new) | animal, insect | 0 | burrows into flesh; fire scatters it | myth (film) |
-| mummy | tier (undead) | 12-20 | humanoid | undead | -6 | rotting curse; burns easily | myth, Angband |
+| mummy [in data] | tier (undead) | 12-20 | humanoid | undead | -6 | rotting curse; burns easily | myth, Angband |
 | greater mummy | tier (undead) | 20-28 | humanoid | undead | -8 | its canopic jars must be broken first | myth |
-| ushabti | regular | 10-16 | humanoid | construct | 0 | servant statues wake when the tomb is robbed | myth |
+| ushabti [in data] | regular | 10-16 | humanoid | construct | 0 | servant statues wake when the tomb is robbed | myth |
 | sphinx | regular | 22-30 | quadruped, 2x2 | monstrous, holy | +4 | riddle: answer it and pass | myth |
-| criosphinx | regular | 16-22 | quadruped, 2x1 | monstrous | 0 | ram-headed, charges | myth, D&D |
-| serpopard | regular | 8-14 | quadruped | animal, feline | 0 | long-necked cat; counts as feline | myth |
+| criosphinx [in data] | regular | 16-22 | quadruped, 2x1 | monstrous | 0 | ram-headed, charges | myth, D&D |
+| serpopard [in data] | regular | 8-14 | quadruped | animal, feline | 0 | long-necked cat; counts as feline | myth |
 | bennu | regular | 26-32 | avian | holy | +6 | reborn from its ashes (like the phoenix) | myth |
 | Ammit, Devourer of the Dead | unique | 28-31 | quadruped, 2x2 | demon, monstrous | 0 | weighs your heart: hits harder the lower your alignment | myth |
-| Apep, the Serpent of Chaos | unique | 44-47 | serpent, 4x4 | snake, demon | -18 | swallows the light; level darkens | myth |
+| Apep, the Serpent of Chaos [in data] | unique | 44-47 | serpent, 4x4 | snake, demon | -18 | swallows the light; level darkens | myth |
 | Set, Lord of the Red Desert | unique | 41-44 | humanoid | god, monstrous | -14 | sandstorms; kills his brother and cuts him up | myth |
 | Sekhmet | unique | 35-38 | humanoid | god, feline | +2 | rage: drinks blood-red beer and sleeps | myth |
 | Bastet | unique | 26-29 | humanoid | god, feline | +6 | alternative Cat Queen; protects cats | myth |
@@ -396,13 +407,13 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | angel [in data] | tier (angels) | 18-26 | winged humanoid | holy, angel | +10 | flaming sword; won't attack the righteous first | Angband 3.0 d26 |
 | archangel | tier (angels) | 24-32 | winged humanoid | holy, angel | +12 | commands angels | Angband 3.0 d34 |
 | principality | tier (angels) | 26-34 | winged humanoid | holy, angel | +12 | guards a nation: buffs nearby allies | myth |
-| power | tier (angels) | 28-36 | winged humanoid | holy, angel | +13 | warrior angel, hunts demons first | myth |
+| power [in data] | tier (angels) | 28-35 | winged humanoid | holy, angel | +13 | warrior angel, hunts demons first | myth |
 | virtue | tier (angels) | 30-38 | winged humanoid | holy, angel | +13 | miracles: heals allies | myth |
 | dominion | tier (angels) | 32-40 | winged humanoid | holy, angel | +14 | orders lesser angels | myth |
 | throne (ophan) | tier (angels) | 36-44 | eye (new), 2x2 | holy, angel | +15 | wheels within wheels covered in eyes: sees invisible | myth |
-| cherub [in data] | tier (angels) | 35-43 | winged humanoid, 2x2 | holy, angel | +16 | four faces, guards a gate with a turning sword | Angband 3.0 d39 |
-| seraph [in data] | tier (angels) | 42-50 | winged humanoid, 2x2 | holy, angel | +17 | burning: six wings, fire aura | Angband 3.0 d45 |
-| nephilim | regular | 22-30 | humanoid, 2x2 | giant, holy | -4 | giants born of angels; fallen pride | myth |
+| cherub [in data] | tier (angels) | 35-43 | winged humanoid with four wings, 2x2 | holy, angel | +16 | four faces, guards a gate with a turning sword | Angband 3.0 d39 |
+| seraph [in data] | tier (angels) | 42-50 | winged humanoid with six wings, 2x2 | holy, angel | +17 | burning: six wings, fire aura | Angband 3.0 d45 |
+| nephilim [in data] | regular | 22-30 | humanoid, 2x2 | giant, holy | -4 | giants born of angels; fallen pride | myth |
 | fallen angel | regular | 26-34 | winged humanoid | demon, angel | -12 | holy and unholy at once | myth |
 | imp | tier (demons) | 3-8 | winged humanoid | demon | -4 | steals and blinks away (Brogue) | Angband 3.0, Brogue |
 | succubus / incubus | regular | 18-26 | winged humanoid | demon | -10 | drains levels; seduces like a nymph | NetHack, myth |
@@ -421,17 +432,17 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Mammon | unique | 34-37 | humanoid | demon | -14 | (same as D&D's Mammon; pick one) | myth |
 | Abaddon, the Destroyer | unique | 42-45 | winged humanoid | demon | -18 | king of the locusts: summons them | myth (Revelation) |
 | Leviathan | unique | 43-46 | serpent, 4x4 | monstrous, demon | -12 | sea monster: fills the level with water | myth (Job) |
-| Behemoth | unique | 42-45 | quadruped, 4x4 | monstrous | 0 | unstoppable charge | myth (Job) |
-| Ziz | unique | 40-43 | avian, 3x3 | monstrous | 0 | wings block out the sun | myth |
+| Behemoth [in data] | unique | 42-45 | quadruped, 4x4 | monstrous | 0 | unstoppable charge | myth (Job) |
+| Ziz [in data] | unique | 40-43 | avian, 3x3 | monstrous | 0 | wings block out the sun | myth |
 | Goliath of Gath [in data] | unique | 11-14 | humanoid, 1x2 | giant, human | -4 | huge but one weak spot (a sling stone to the head) | myth |
 | Cain, the First Murderer | unique | 16-19 | humanoid | human, cursed | -10 | marked: killing him brings sevenfold vengeance | myth |
 | Lilith | unique | 32-35 | winged humanoid | demon | -14 | mother of demons; spawns lilin | myth |
 | The Four Horsemen | unique (four) | 47-50 | humanoid | rider | -16 | War, Famine, Pestilence, Death; revive unless all four die (NetHack's Riders) | myth, NetHack |
 | The Antichrist | unique | 48-50 | humanoid | human, demon | -20 | (probably too much; listed for completeness) | myth |
 | David | unique | 6-10 | humanoid | human, humanoid, hero | +8 | a sling stone to the head: fells giants in one shot | myth |
-| Samson | unique | 14-18 | humanoid | human, humanoid, hero | +6 | strength in his hair: cut it and he's weak; brings the roof down | myth |
-| Joan of Arc | unique | 18-22 | humanoid | human, humanoid, hero | +10 | her banner rallies allies; burned, she returns holy | history |
-| Saint George | unique | 24-28 | humanoid | human, humanoid, hero | +12 | dragon slayer: his lance hits dragons hard | myth |
+| Samson [in data] | unique | 14-18 | humanoid | human, humanoid, hero | +6 | strength in his hair: cut it and he's weak; brings the roof down | myth |
+| Joan of Arc [in data] | unique | 18-22 | humanoid | human, humanoid, hero | +10 | her banner rallies allies; burned, she returns holy | history |
+| Saint George [in data] | unique | 24-28 | humanoid | human, humanoid, hero | +12 | dragon slayer: his lance hits dragons hard | myth |
 | Moses | unique | 30-34 | humanoid | human, hero | +12 | parts water (crosses lakes); calls down plagues | myth |
 | Solomon | unique | 36-40 | humanoid | human, hero | +10 | his ring commands demons: they fight for him | myth |
 
@@ -439,13 +450,13 @@ Uriel d61, Azriel d62 and Gabriel d64.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| jiangshi (hopping vampire) | tier (undead) | 8-16 | humanoid | undead | -6 | hops; blind, finds you by breath: hold your breath (stay still) | myth (China) |
+| jiangshi (hopping vampire) [in data] | tier (undead) | 8-16 | humanoid | undead | -6 | hops; blind, finds you by breath: hold your breath (stay still) | myth (China) |
 | huli jing (fox spirit) | regular | 12-20 | quadruped | fey, canine | -2 | more tails with age; disguises as a human | myth (China) |
 | fenghuang | regular | 28-34 | avian | holy | +8 | only appears in times of peace: flees if you fight | myth (China) |
 | qilin | regular | 26-32 | quadruped | holy | +10 | won't step on grass; judges the guilty | myth (China) |
-| terracotta warrior | regular | 14-22 | humanoid | construct | 0 | ranks of statues; one is real | history (China) |
+| terracotta warrior [in data] | regular | 14-22 | humanoid | construct | 0 | ranks of statues; one is real | history (China) |
 | yaoguai | regular | 10-18 | humanoid | demon | -6 | wants to eat a monk's flesh | myth (Journey to the West) |
-| nian | regular | 16-22 | quadruped, 2x1 | monstrous | -4 | afraid of red, fire and loud noise | myth (China) |
+| nian [in data] | regular | 16-22 | quadruped, 2x1 | monstrous | -4 | afraid of red, fire and loud noise | myth (China) |
 | Sun Wukong, the Monkey King | unique | 30-33 | humanoid | fey, animal | 0 | clones himself from his hairs; staff grows | myth (Journey to the West) |
 | Zhu Bajie (Pigsy) | unique | 18-21 | humanoid | fey | 0 | rake; easily bribed with food | myth (Journey to the West) |
 | Bull Demon King | unique | 34-37 | humanoid, 2x2 | demon | -12 | turns into a giant white bull | myth (Journey to the West) |
@@ -455,24 +466,24 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Yinglong, the Responding Dragon | unique | 39-42 | dragon (new), 3x3 | dragon, holy | +8 | brings rain: floods the level | myth (China) |
 | kitsune | regular | 12-20 | quadruped | fey, canine | 0 | foxfire illusions; nine tails at most | myth (Japan) |
 | tengu | regular | 14-20 | winged humanoid | fey | 0 | swordmaster: parries and disarms you | myth (Japan), Crawl |
-| oni | regular | 14-22 | humanoid, 2x1 | demon, giant | -8 | iron club; afraid of beans | myth (Japan) |
+| oni [in data] | regular | 14-22 | humanoid, 2x1 | demon, giant | -8 | iron club; afraid of beans | myth (Japan) |
 | kappa | regular | 5-10 | humanoid | fey | -2 | bow to it: it bows back and spills its water | myth (Japan) |
 | yurei | regular | 10-18 | incorporeal (new) | undead | -6 | bound to a place; leaves when its grudge is settled | myth (Japan) |
-| gashadokuro | regular | 24-30 | humanoid, 3x3 | undead, giant | -10 | made of the bones of the starved | myth (Japan) |
+| gashadokuro [in data] | regular | 24-30 | humanoid, 3x3 | undead, giant | -10 | made of the bones of the starved | myth (Japan) |
 | jorogumo | regular | 16-24 | taur (new) | spider, fey | -8 | spider-woman: lures with a lute | myth (Japan) |
 | nue | regular | 18-24 | quadruped | monstrous | -6 | brings sickness; heard before seen | myth (Japan) |
 | bakeneko / nekomata | regular | 8-14 | quadruped | feline, fey | -4 | two-tailed cat; raises the dead; counts as feline | myth (Japan) |
 | Yamata no Orochi | unique | 36-39 | many-headed (new), 4x4 | dragon, snake | -12 | eight heads; get it drunk first | myth (Japan) |
-| Shuten-doji, King of the Oni | unique | 26-29 | humanoid, 2x1 | demon, giant | -10 | drunk and dangerous; poisoned sake beats him | myth (Japan) |
+| Shuten-doji, King of the Oni [in data] | unique | 26-29 | humanoid, 2x1 | demon, giant | -10 | drunk and dangerous; poisoned sake beats him | myth (Japan) |
 | Tamamo-no-Mae | unique | 31-34 | quadruped | fey, canine | -10 | nine-tailed fox; turns to a killing stone | myth (Japan) |
 | Ryujin, the Dragon King | unique | 40-43 | dragon (new), 3x3 | dragon, god | +6 | tide jewels raise and lower water | myth (Japan) |
 | Miyamoto Musashi | unique | 13-17 | humanoid | human, humanoid | 0 | see the test entries | history (Japan) |
-| Sasaki Kojiro | unique | 15-18 | humanoid | human, humanoid | 0 | very long sword: hits from two tiles | history (Japan) |
-| Tomoe Gozen | unique | 12-15 | humanoid | human, humanoid | +2 | mounted archer; disarmable naginata | history (Japan) |
+| Sasaki Kojiro [in data] | unique | 15-18 | humanoid | human, humanoid | 0 | very long sword: hits from two tiles | history (Japan) |
+| Tomoe Gozen [in data] | unique | 12-15 | humanoid | human, humanoid | +2 | mounted archer; disarmable naginata | history (Japan) |
 | dokkaebi | regular | 6-12 | humanoid | fey | 0 | wrestles you; club grants wishes | myth (Korea) |
 | gumiho | regular | 16-22 | quadruped | fey, canine | -6 | eats livers; nine tails | myth (Korea) |
 | imugi | regular | 18-26 | serpent, 2x1 | dragon, snake | 0 | wants to become a dragon: grows if it survives | myth (Korea) |
-| naga | regular | 14-22 | serpent | snake, humanoid | 0 | guards treasure; constricts | myth (India), Crawl, Brogue |
+| naga [in data] | regular | 14-22 | serpent | snake, humanoid | 0 | guards treasure; constricts | myth (India), Crawl, Brogue |
 | rakshasa | regular | 20-30 | humanoid | demon | -10 | illusions; reversed hands | myth (India), Crawl |
 | asura | regular | 24-32 | humanoid | demon | -8 | many arms: one attack per arm | myth (India) |
 | vetala | regular | 14-20 | incorporeal (new) | undead | -6 | possesses corpses; tells riddles | myth (India) |
@@ -480,15 +491,15 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Ravana | unique | 37-40 | many-headed (new), 2x2 | demon | -14 | ten heads, twenty arms; heads regrow | myth (Ramayana) |
 | Kumbhakarna | unique | 32-35 | humanoid, 3x3 | demon, giant | -8 | asleep most of the time; waking him is hard and bad | myth (Ramayana) |
 | Mahishasura | unique | 35-38 | humanoid / quadruped | demon | -14 | buffalo demon: changes form when hit | myth (India) |
-| Vritra | unique | 41-44 | serpent, 4x4 | snake, demon | -14 | dams the rivers: no water on the level | myth (India) |
+| Vritra [in data] | unique | 41-44 | serpent, 4x4 | snake, demon | -14 | dams the rivers: no water on the level | myth (India) |
 | penanggalan | regular | 12-18 | incorporeal (new) | undead | -8 | flying head with trailing guts; thorns catch it | myth (Malaysia) |
 | aswang | regular | 10-16 | humanoid | undead, demon | -8 | shapeshifter; looks normal by day | myth (Philippines) |
 | manananggal | regular | 14-20 | winged humanoid | undead | -8 | splits in half; salt on the lower half kills it | myth (Philippines) |
 | Rangda, Queen of the Leyaks | unique | 29-32 | humanoid | demon | -12 | turns your weapon against you | myth (Bali) |
 | Momotaro, the Peach Boy | unique | 4-8 | humanoid | human, humanoid, hero | +6 | comes with a dog, a monkey and a pheasant | myth (Japan) |
-| Hua Mulan | unique | 12-16 | humanoid | human, humanoid, hero | +7 | disguised as a common soldier until she is hurt | myth (China) |
-| Minamoto no Raiko | unique | 22-26 | humanoid | human, humanoid, hero | +8 | oni slayer: deadly to demons; Shuten-doji's killer | myth (Japan) |
-| Guan Yu | unique | 26-30 | humanoid | human, humanoid, hero | +10 | Green Dragon Crescent Blade: hits from two tiles | history (Three Kingdoms) |
+| Hua Mulan [in data] | unique | 12-16 | humanoid | human, humanoid, hero | +7 | disguised as a common soldier until she is hurt | myth (China) |
+| Minamoto no Raiko [in data] | unique | 22-26 | humanoid | human, humanoid, hero | +8 | oni slayer: deadly to demons; Shuten-doji's killer | myth (Japan) |
+| Guan Yu [in data] | unique | 26-30 | humanoid | human, humanoid, hero | +10 | Green Dragon Crescent Blade: hits from two tiles | history (Three Kingdoms) |
 | Hanuman | unique | 30-34 | humanoid | god, animal, hero | +10 | grows to giant size; leaps across the level | myth (Ramayana) |
 | Arjuna | unique | 32-36 | humanoid | human, humanoid, hero | +10 | the archer who never misses | myth (Mahabharata) |
 | Erlang Shen | unique | 34-38 | humanoid | god, hero | +10 | third eye sees through disguises; his hound bites | myth (China) |
@@ -499,17 +510,17 @@ Uriel d61, Azriel d62 and Gabriel d64.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| wendigo | regular | 18-26 | humanoid, 2x1 | undead, monstrous | -12 | hunger: grows each time it feeds; cold | myth (Algonquian) |
+| wendigo [in data] | regular | 18-26 | humanoid, 2x1 | undead, monstrous | -12 | hunger: grows each time it feeds; cold | myth (Algonquian) |
 | skinwalker | regular | 16-24 | humanoid / quadruped | human, cursed | -10 | wears animal skins: mimics other monsters | folklore (Navajo) |
 | thunderbird | regular | 30-38 | avian, 2x2 | holy, bird | +4 | lightning from its eyes, thunder from its wings | myth (many nations) |
 | uktena | regular | 22-30 | serpent, 2x1 | snake, dragon | -6 | horned serpent with a crystal: take it for power | myth (Cherokee) |
 | piasa | regular | 20-26 | dragon (new) | monstrous | -6 | man-eating bird-dragon | myth (Illini) |
 | stick-person / tall man (cut?) | regular | 8-14 | humanoid | fey | -4 | overlaps with skinwalker | folklore |
-| water panther (mishipeshu) | regular | 18-24 | quadruped | feline, monstrous | -6 | copper scales; drowns you; counts as feline | myth (Anishinaabe) |
+| water panther (mishipeshu) [in data] | regular | 18-24 | quadruped | feline, monstrous | -6 | copper scales; drowns you; counts as feline | myth (Anishinaabe) |
 | qalupalik | regular | 6-12 | humanoid | fey | -4 | drags children under the ice | myth (Inuit) |
-| amarok | regular | 14-20 | quadruped, 2x1 | canine | 0 | giant lone wolf; hunts those who hunt alone | myth (Inuit) |
+| amarok [in data] | regular | 14-20 | quadruped, 2x1 | canine | 0 | giant lone wolf; hunts those who hunt alone | myth (Inuit) |
 | tupilaq | regular | 10-16 | construct | construct, cursed | -6 | made to kill one person; turn it back on its maker | myth (Inuit) |
-| ahuizotl | regular | 12-18 | quadruped | animal, monstrous | -4 | hand on its tail grabs you into water | myth (Aztec) |
+| ahuizotl [in data] | regular | 12-18 | quadruped | animal, monstrous | -4 | hand on its tail grabs you into water | myth (Aztec) |
 | tzitzimitl | regular | 26-34 | humanoid | demon | -10 | skeletal star demons; strike during eclipses | myth (Aztec) |
 | cipactli | regular | 30-36 | quadruped, 3x3 | monstrous | 0 | mouth at every joint | myth (Aztec) |
 | Quetzalcoatl, the Feathered Serpent | unique | 42-45 | serpent (winged), 3x3 | god, dragon | +12 | wind and learning; may teach a spell | myth (Aztec) |
@@ -523,16 +534,16 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Coyote | unique | 7-10 | quadruped | fey, canine | 0 | trickster: steals, dies and returns | myth (many nations) |
 | Jersey Devil | unique | 6-9 | winged humanoid | demon | -6 | hooves and bat wings; screams wake the level | folklore (US) |
 | Mothman | unique | 9-12 | winged humanoid | monstrous | -4 | red eyes: seeing him is a bad omen (next fight is harder) | folklore (US) |
-| Headless Horseman | unique | 21-24 | humanoid | undead | -10 | throws his head; can't cross a bridge | folklore (US, Irving) |
-| Bigfoot (Sasquatch) | unique | 12-15 | humanoid, 2x1 | giant, animal | 0 | always just out of sight; very stealthy | folklore (US) |
+| Headless Horseman [in data] | unique | 21-24 | humanoid | undead | -10 | throws his head; can't cross a bridge | folklore (US, Irving) |
+| Bigfoot (Sasquatch) [in data] | unique | 12-15 | humanoid, 2x1 | giant, animal | 0 | always just out of sight; very stealthy | folklore (US) |
 | Bell Witch | unique | 14-17 | incorporeal (new) | undead | -8 | invisible poltergeist; throws your items | folklore (US) |
 | La Llorona | unique | 15-18 | incorporeal (new) | undead | -8 | wails; lures to water | folklore (Mexico) |
 | El Chupacabra | unique | 4-7 | quadruped | monstrous | -4 | drains blood from animals and allies | folklore (Puerto Rico) |
 | Johnny Appleseed | unique | 2-5 | humanoid | human, hero | +6 | harmless: plants apple trees whose fruit heals | folklore (US) |
-| Davy Crockett | unique | 8-12 | humanoid | human, humanoid, hero | +4 | grins bears into giving up (calms animals) | folklore (US) |
-| John Henry | unique | 12-16 | humanoid | human, humanoid, hero | +6 | steel-driving hammer breaks walls | folklore (US) |
+| Davy Crockett [in data] | unique | 8-12 | humanoid | human, humanoid, hero | +4 | grins bears into giving up (calms animals) | folklore (US) |
+| John Henry [in data] | unique | 12-16 | humanoid | human, humanoid, hero | +6 | steel-driving hammer breaks walls | folklore (US) |
 | Pecos Bill | unique | 14-18 | humanoid | human, humanoid, hero | +3 | lassos you and pulls you in | folklore (US) |
-| Paul Bunyan | unique | 20-24 | humanoid, 3x3 | giant, human, hero | +5 | fells trees, clearing the forest; Babe the blue ox charges | folklore (US) |
+| Paul Bunyan [in data] | unique | 20-24 | humanoid, 3x3 | giant, human, hero | +5 | fells trees, clearing the forest; Babe the blue ox charges | folklore (US) |
 | Glooscap | unique | 30-34 | humanoid | god, hero | +10 | shrinks monsters down to size | myth (Wabanaki) |
 
 ## Greek
@@ -542,36 +553,36 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | harpy | regular | 6-12 | winged humanoid | monstrous, bird | -4 | snatches food and items and flies off | myth, Crawl |
 | satyr [in data] | regular | 3-7 | humanoid | fey | 0 | pipes make monsters dance (confused) | myth, Crawl |
 | centaur | regular | 12-20 | taur (new) | humanoid, animal | 0 | fast archer that keeps its distance (Brogue) | myth, Brogue |
-| minotaur | regular | 16-24 | humanoid, 2x1 | monstrous, giant | -6 | lives in a maze; charges in straight lines | myth, Angband |
-| cyclops | regular | 18-26 | humanoid, 2x2 | giant | -6 | one eye: blind it and it gropes | myth |
+| minotaur [in data] | regular | 16-24 | humanoid, 2x1 | monstrous, giant | -6 | lives in a maze; charges in straight lines | myth, Angband |
+| cyclops [in data] | regular | 18-26 | humanoid, 2x2 | giant | -6 | one eye: blind it and it gropes | myth |
 | gorgon | regular | 22-30 | serpent | monstrous | -8 | petrifying gaze: reflect it or look away | myth |
-| chimera | regular | 20-28 | many-headed (new), 2x2 | monstrous | -6 | lion, goat and snake heads, fire breath | myth, Crawl |
-| manticore | regular | 18-26 | quadruped, 2x1 | monstrous | -6 | tail spikes as a ranged volley | myth, Crawl |
+| chimera [in data] | regular | 20-28 | many-headed (new), 2x2 | monstrous | -6 | lion, goat and snake heads, fire breath | myth, Crawl |
+| manticore [in data] | regular | 18-26 | quadruped, 2x1 | monstrous | -6 | tail spikes as a ranged volley | myth, Crawl |
 | empusa | regular | 14-20 | humanoid | demon | -8 | one bronze leg; fades when insulted | myth |
 | lamia | regular | 16-24 | serpent | monstrous | -8 | lures and drains | myth |
 | siren | regular | 14-20 | winged humanoid | monstrous, bird | -6 | song pulls you toward her across hazards | myth |
 | stymphalian bird | regular | 12-18 | avian | animal, bird | -4 | bronze feathers fired like arrows; rattles scare them | myth |
 | bronze automaton (Talos type) [in data] | regular | 22-30 | humanoid, 2x2 | construct | 0 | one vein: pull the bronze nail | myth |
-| skeleton warrior (spartoi) | tier (undead) | 6-12 | humanoid | undead | -4 | sprout from dragon teeth: more when you sow them | myth |
+| skeleton warrior (spartoi) [in data] | tier (undead) | 6-12 | humanoid | undead | -4 | sprout from dragon teeth: more when you sow them | myth |
 | hydra | tier (hydras) | 6-36 | many-headed (new) | monstrous | -4 | heads regrow as two unless burned (Crawl) | myth, Crawl |
-| Lernaean Hydra | unique | 25-28 | many-headed (new), 3x3 | monstrous | -8 | nine heads, one immortal: bury it under a rock | myth |
-| Nemean Lion | unique | 10-13 | quadruped, 2x1 | animal, feline | 0 | weapons don't cut it: strangle it (grapple); counts as feline | myth |
+| Lernaean Hydra [in data] | unique | 25-28 | many-headed (new), 3x3 | monstrous | -8 | nine heads, one immortal: bury it under a rock | myth |
+| Nemean Lion [in data] | unique | 10-13 | quadruped, 2x1 | animal, feline | 0 | weapons don't cut it: strangle it (grapple); counts as feline | myth |
 | Medusa | unique | 27-30 | serpent | monstrous | -10 | gaze petrifies; her head is an item | myth, NetHack |
-| Cerberus | unique | 33-36 | many-headed (new), 2x2 | canine, demon | -10 | three heads; music puts him to sleep | myth, NetHack |
+| Cerberus [in data] | unique | 33-36 | many-headed (new), 2x2 | canine, demon | -10 | three heads; music puts him to sleep | myth, NetHack |
 | Orthrus [in data] | unique | 18-21 | quadruped, two heads | canine | -6 | two-headed dog, Cerberus's brother | myth |
 | Polyphemus [in data] | unique | 18-22 | humanoid, 2x2 | giant | -6 | hide under a sheep; tell him your name is Nobody | myth |
-| the Minotaur of Crete | unique | 20-23 | humanoid, 2x1 | monstrous | -8 | the labyrinth level; follow the thread out | myth |
+| the Minotaur of Crete [in data] | unique | 20-23 | humanoid, 2x1 | monstrous | -8 | the labyrinth level; follow the thread out | myth |
 | Scylla | unique | 34-37 | many-headed (new), 3x3 | monstrous | -10 | six heads each take an ally | myth |
 | Charybdis | unique | 35-38 | tentacled (new), 3x3 | monstrous | 0 | whirlpool pulls everything in | myth |
 | Typhon, Father of Monsters | unique | 47-50 | many-headed (new), 4x4 | monstrous, giant | -18 | a hundred serpent heads; summons his children | myth |
 | Echidna, Mother of Monsters | unique | 40-43 | serpent, 2x2 | monstrous | -12 | spawns hydras, chimeras and dogs | myth |
-| Kronos, Lord of the Titans | unique | 45-48 | humanoid, 3x3 | titan, giant | -12 | eats his children; scythe | Angband 3.0 d87 |
+| Kronos, Lord of the Titans [in data] | unique | 45-48 | humanoid, 3x3 | titan, giant | -12 | eats his children; scythe | Angband 3.0 d87 |
 | Atlas | unique | 37-40 | humanoid, 3x3 | titan, giant | 0 | holds up the sky: if he drops it, the ceiling falls | Angband 3.0 d76 |
 | Prometheus | unique | 32-35 | humanoid, 2x2 | titan | +6 | chained; free him for fire | myth |
 | Hades | unique | 42-45 | humanoid | god, undead | -2 | helm of darkness: invisible | myth |
 | Thanatos | unique | 39-42 | winged humanoid | god, undead | 0 | gentle death: instant kill if you sleep near him | myth |
-| Arachne [in data] | unique | 16-19 | taur (new; arthropod in data for now) | spider | -6 | weaves webs that show pictures (and trap you) | myth, Crawl |
-| Achilles | unique | 23-26 | humanoid | human, holy | +4 | only his heel can be hurt (a body part target) | myth |
+| Arachne [in data] | unique | 16-19 | spider (Ovid's; Crawl's half-woman would be `arms = 2`) | spider | -6 | weaves webs that show pictures (and trap you) | myth, Crawl |
+| Achilles [in data] | unique | 23-26 | humanoid | human, holy | +4 | only his heel can be hurt (a body part target) | myth |
 | Talos of Crete [in data] | unique | 26-29 | humanoid, 2x2 | construct, giant | 0 | bronze giant throws boulders | myth |
 | Hermes, the Messenger | unique | 29-32 | humanoid | god, olympian | +2 | winged sandals: moves three times a turn; steals and is gone | myth |
 | Dionysus | unique | 24-27 | humanoid | god, olympian | -4 | wine madness: monsters near him fight each other | myth |
@@ -585,11 +596,11 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Poseidon, Lord of the Sea | unique | 43-46 | humanoid, 2x2 | god, olympian | 0 | trident quakes; floods the level and calls sea monsters | myth |
 | Hera, Queen of the Gods | unique | 42-45 | humanoid | god, olympian | +6 | jealousy: curses you and sends monsters after you for the rest of the level | myth |
 | Zeus, King of the Gods | unique | 47-50 | humanoid, 2x2 | god, olympian | +8 | thunderbolts chain through water and metal; shapeshifts (bull, swan, eagle) | myth |
-| Atalanta | unique | 12-16 | humanoid | human, humanoid, hero | +4 | the fastest runner; golden apples distract her | myth |
+| Atalanta [in data] | unique | 12-16 | humanoid | human, humanoid, hero | +4 | the fastest runner; golden apples distract her | myth |
 | Jason | unique | 16-20 | humanoid | human, humanoid, hero | +5 | the Argonauts come with him; sows dragon's teeth into soldiers | myth |
-| Theseus | unique | 18-22 | humanoid | human, humanoid, hero | +6 | the Minotaur's killer; Ariadne's thread: never lost in a maze | myth |
+| Theseus [in data] | unique | 18-22 | humanoid | human, humanoid, hero | +6 | the Minotaur's killer; Ariadne's thread: never lost in a maze | myth |
 | Perseus | unique | 20-24 | humanoid | human, humanoid, hero | +7 | Medusa's head petrifies; mirror shield reflects gazes | myth |
-| Hippolyta | unique | 20-24 | humanoid | human, humanoid | +2 | Amazon queen; her girdle grants strength | myth |
+| Hippolyta [in data] | unique | 20-24 | humanoid | human, humanoid | +2 | Amazon queen; her girdle grants strength | myth |
 | Odysseus | unique | 22-26 | humanoid | human, humanoid, hero | +4 | cunning: traps, disguises, the "Nobody" trick | myth |
 | Heracles | unique | 26-30 | humanoid | human, god, hero | +8 | the Nemean lion's skin can't be cut; his twelve labours are quests | myth |
 
@@ -597,8 +608,8 @@ Uriel d61, Azriel d62 and Gabriel d64.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| playing-card soldier | regular | 10-18 | humanoid | construct, wonderland | +2 | flat: hard to hit side-on; shuffles places | Carroll |
-| bandersnatch | regular | 20-28 | quadruped, 2x1 | monstrous, wonderland | -6 | frumious: very fast, snaps | Carroll, Angband |
+| playing-card soldier [in data] | regular | 10-18 | humanoid | construct, wonderland | +2 | flat: hard to hit side-on; shuffles places | Carroll |
+| bandersnatch [in data] | regular | 20-28 | quadruped, 2x1 | monstrous, wonderland | -6 | frumious: very fast, snaps | Carroll, Angband |
 | jubjub bird | regular | 14-22 | avian | bird, wonderland | -4 | desperate: shrieks wake the level | Carroll |
 | borogove / mome rath (cut?) | regular | 4-8 | avian | wonderland | 0 | flavour only | Carroll |
 | tove | regular | 3-8 | quadruped | wonderland | 0 | gyres and gimbles: digs holes | Carroll |
@@ -640,9 +651,9 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Bluebeard [in data] | unique | 16-19 | humanoid | human | -10 | the locked room: open it and he knows | Perrault |
 | Puss in Boots | unique | 7-10 | quadruped | feline, fey | +2 | talks the ogre into turning into a mouse; counts as feline | Perrault |
 | The Ogre of the Castle | unique | 8-11 | humanoid, 2x1 | giant | -6 | shapeshifts on a dare | Perrault |
-| Jack's Giant (Blunderbore) | unique | 14-17 | humanoid, 3x3 | giant | -6 | "fee-fi-fo-fum": smells you through stealth | English folk |
+| Jack's Giant (Blunderbore) [in data] | unique | 14-17 | humanoid, 3x3 | giant | -6 | "fee-fi-fo-fum": smells you through stealth | English folk |
 | Hansel and Gretel | unique (two) | 3-6 | humanoid | human, hero | +5 | breadcrumb trail; push witches into ovens | Grimm |
-| The Huntsman | unique | 6-10 | humanoid | human, humanoid, hero | +4 | spares those who beg; cuts wolves open | Grimm |
+| The Huntsman [in data] | unique | 6-10 | humanoid | human, humanoid, hero | +4 | spares those who beg; cuts wolves open | Grimm |
 | The Brave Little Tailor | unique | 8-12 | humanoid | human, humanoid, hero | +3 | "seven at one blow": tricks giants into fighting each other | Grimm |
 | Jack the Giant Killer | unique | 12-16 | humanoid | human, humanoid, hero | +5 | cap of knowledge, coat of darkness, shoes of swiftness | English folk |
 
@@ -651,14 +662,14 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | vampire [in data] | tier (undead) | 24-31 | humanoid | undead, vampire | -12 | drains; turns to mist or bats; no reflection | Angband, Brogue, myth |
-| werewolf | regular | 14-22 | humanoid / quadruped | human, canine, cursed | -8 | silver hurts; bite passes on the curse | myth, NetHack |
+| werewolf [in data] | regular | 14-22 | humanoid / quadruped | human, canine, cursed | -8 | silver hurts; bite passes on the curse | myth, NetHack |
 | ghoul | tier (undead) | 8-16 | humanoid | undead | -8 | paralysing claws; eats corpses to heal | Angband, myth |
 | banshee | regular | 12-18 | incorporeal (new) | undead, fey | -6 | wail: drains HP from everyone who hears | myth (Irish), Angband |
-| flesh golem [in data] | regular | 10-16 | humanoid, 2x1 | construct | 0 | lightning heals it | myth, D&D |
-| Dracula, Lord of Vampires | unique | 36-39 | humanoid | undead, vampire | -16 | castle level; coffins must be found and sanctified or he returns | Stoker |
-| Vlad the Impaler | unique | 22-25 | humanoid | human | -10 | impales: leaves spikes on the floor | history, NetHack |
+| flesh golem [in data] | regular | 10-16 | humanoid | construct | 0 | lightning heals it | myth, D&D |
+| Dracula, Lord of Vampires [in data] | unique | 36-39 | humanoid | undead, vampire | -16 | castle level; coffins must be found and sanctified or he returns | Stoker |
+| Vlad the Impaler [in data] | unique | 22-25 | humanoid | human | -10 | impales: leaves spikes on the floor | history, NetHack |
 | Countess Bathory [in data] | unique | 19-22 | humanoid | human, cursed | -10 | bathes in blood to heal | history |
-| Frankenstein's Creature | unique | 18-21 | humanoid, 2x1 | construct | 0 | not evil unless attacked first; fire frightens him | Shelley |
+| Frankenstein's Creature [in data] | unique | 18-21 | humanoid, 2x1 | construct | 0 | not evil unless attacked first; fire frightens him | Shelley |
 | Mr. Hyde [in data] | unique | 13-16 | humanoid | human, cursed | -8 | turns back into Dr. Jekyll (harmless) at random | Stevenson |
 | Nostradamus, the Seer | unique | 20-23 | humanoid | human | 0 | sees the future: dodges the first blow each fight, warns of the next level | history |
 | Rasputin | unique | 18-21 | humanoid | human, cursed | -6 | survives poison, stabbing and drowning: four lives | history |
@@ -709,10 +720,10 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | kelpie | regular | 10-16 | quadruped | fey | -6 | a horse that drowns its rider; bridle it to tame it | myth (Scottish) |
 | sluagh | regular | 14-20 | swarm (new) | undead | -8 | flock of the restless dead; come from the west | myth (Irish) |
 | dullahan | regular | 20-28 | humanoid | undead, fey | -10 | headless rider; gold scares it | myth (Irish) |
-| fomorian | regular | 22-30 | humanoid, 2x1 | giant | -8 | one eye, one arm, one leg | myth (Irish) |
+| fomorian [in data] | regular | 22-30 | humanoid, 2x1 | giant | -8 | one eye, one arm, one leg | myth (Irish) |
 | Balor of the Evil Eye | unique | 34-37 | humanoid, 3x3 | giant | -12 | his eye opens slowly (telegraphed) and kills | myth (Irish) |
 | The Morrigan | unique | 31-34 | winged humanoid | god, bird | -4 | crow: appears before a death | myth (Irish) |
-| Cu Chulainn | unique | 24-27 | humanoid | human, holy | +4 | warp-spasm berserk; Gae Bolg spear | myth (Irish) |
+| Cu Chulainn [in data] | unique | 24-27 | humanoid | human, holy | +4 | warp-spasm berserk; Gae Bolg spear | myth (Irish) |
 | leshy | regular | 14-22 | tree (new) | fey, plant | 0 | leads you in circles (forest maze) | myth (Slavic) |
 | rusalka | regular | 10-16 | humanoid | undead, fey | -6 | drowned maiden; tickles to death | myth (Slavic) |
 | vodyanoy | regular | 12-18 | humanoid | fey | -6 | grandfather of the water; drowns the proud | myth (Slavic) |
@@ -720,40 +731,40 @@ Uriel d61, Azriel d62 and Gabriel d64.
 | Koschei the Deathless | unique | 33-36 | humanoid | undead | -14 | his death is in a needle in an egg in a duck in a hare | myth (Slavic) |
 | Zmey Gorynych | unique | 27-30 | many-headed (new), 3x3 | dragon | -10 | three heads, fire | myth (Slavic) |
 | Chernobog | unique | 38-41 | humanoid, 2x2 | god | -14 | the black god (Fantasia's mountain) | myth (Slavic) |
-| lamassu | regular | 22-30 | winged humanoid (bull), 2x2 | holy, construct | +8 | gate guardian: blocks a doorway | myth (Assyrian) |
-| scorpion man | regular | 18-26 | taur (new) | monstrous | -4 | guards the mountain gate | myth (Babylonian) |
+| lamassu [in data] | regular | 22-30 | winged humanoid (bull), 2x2 | holy, construct | +8 | gate guardian: blocks a doorway | myth (Assyrian) |
+| scorpion man [in data] | regular | 18-26 | taur (new) | monstrous | -4 | guards the mountain gate | myth (Babylonian) |
 | gallu demon | regular | 20-28 | humanoid | demon | -10 | drags people to the underworld | myth (Sumerian) |
 | Humbaba, Guardian of the Cedar Forest | unique | 21-24 | humanoid, 2x2 | giant, monstrous | 0 | seven auras: strip them one by one | myth (Gilgamesh) |
-| The Bull of Heaven | unique | 27-30 | quadruped, 3x3 | holy, monstrous | 0 | each snort opens a pit | myth (Gilgamesh) |
+| The Bull of Heaven [in data] | unique | 27-30 | quadruped, 3x3 | holy, monstrous | 0 | each snort opens a pit | myth (Gilgamesh) |
 | Pazuzu, Lord of the Wind Demons | unique | 40-43 | winged humanoid | demon | -14 | winds push you around | myth (Assyrian), Angband d82 |
 | Lamashtu | unique | 36-39 | winged humanoid | demon | -14 | Pazuzu's enemy: he fights her if both appear | myth (Mesopotamian) |
 | Ereshkigal, Queen of the Underworld | unique | 42-45 | humanoid | god, undead | -6 | seven gates: drop an item at each | myth (Sumerian) |
 | Kingu | unique | 38-41 | humanoid, 2x2 | god, monstrous | -12 | holds the Tablet of Destinies | myth (Babylonian) |
 | Anansi, the Spider | unique | 12-15 | arthropod | fey, spider | 0 | trickster: steals stories (your spells) | myth (Akan) |
-| Mokele-mbembe | unique | 26-29 | quadruped, 4x4 | animal | 0 | lives in the river; overturns boats | folklore (Congo) |
+| Mokele-mbembe [in data] | unique | 26-29 | quadruped, 4x4 | animal | 0 | lives in the river; overturns boats | folklore (Congo) |
 | impundulu | regular | 18-24 | avian | bird, undead | -8 | lightning bird; vampire | myth (Xhosa, Zulu) |
 | tokoloshe | regular | 6-12 | humanoid | fey | -6 | invisible after drinking water; raise your bed | myth (Zulu, Xhosa) |
 | ninki nanka | regular | 22-30 | dragon (new), 2x2 | dragon | -6 | seeing it makes you ill | myth (West Africa) |
 | Eshu | unique | 22-25 | humanoid | god | 0 | the crossroads: chooses which way you go | myth (Yoruba) |
-| djinni [in data] | regular | 20-27 | incorporeal (new) | fey | 0 | grants a wish if bound; otherwise fights | myth (Arabian), NetHack |
-| efreeti [in data] | regular | 22-29 | humanoid, 2x1 | demon, fire | -8 | fire; ally from Brogue's legendary altar | myth, Brogue |
-| roc | regular | 28-36 | avian, 3x3 | animal, bird | 0 | picks you up and drops you | myth (Arabian), Angband |
+| djinni [in data] | regular | 20-27 | humanoid without legs (incorporeal (new) later) | fey | 0 | grants a wish if bound; otherwise fights | myth (Arabian), NetHack |
+| efreeti [in data] | regular | 22-29 | humanoid | demon, elemental (no fire tag yet) | -8 | fire; ally from Brogue's legendary altar | myth, Brogue |
+| roc [in data] | regular | 28-36 | avian, 3x3 | animal, bird | 0 | picks you up and drops you | myth (Arabian), Angband |
 | ghul | regular | 14-20 | humanoid | demon, undead | -8 | shapeshifts; desert graves | myth (Arabian) |
 | Iblis | unique | 45-48 | humanoid | demon | -18 | refused to bow; whispers temptation | myth (Islamic) |
 | grue | regular | 10-30 | incorporeal (new) | monstrous | -6 | "It is pitch black. You are likely to be eaten by a grue.": only spawns and moves in darkness; light keeps it away | Zork (Infocom), NetHack |
 | Aladdin | unique | 8-12 | humanoid | human, hero | +3 | rubs the lamp: a djinn fights for him once | Arabian Nights |
 | Vasilisa the Wise | unique | 10-14 | humanoid | human, hero | +6 | a magic doll warns her; Baba Yaga's foe | myth (Slavic) |
-| Sinbad the Sailor | unique | 12-16 | humanoid | human, humanoid, hero | +4 | seven voyages: survives anything at sea | Arabian Nights |
-| Sir Gawain | unique | 22-26 | humanoid | human, humanoid, hero | +8 | his strength grows toward noon and fades after | Arthurian |
-| Ilya Muromets | unique | 20-24 | humanoid | human, humanoid, hero | +8 | sat still for 33 years, then rose unstoppable | myth (Russian) |
-| Enkidu | unique | 24-28 | humanoid | human, animal, hero | +4 | wild man: animals follow him | myth (Gilgamesh) |
-| Sundiata Keita | unique | 24-28 | humanoid | human, humanoid, hero | +8 | the Lion King of Mali; beats a sorcerer-king | epic (Mali) |
-| Dobrynya Nikitich | unique | 26-30 | humanoid | human, humanoid, hero | +8 | dragon slayer: Zmey Gorynych's foe | myth (Russian) |
-| Fionn mac Cumhaill | unique | 26-30 | humanoid | human, humanoid, hero | +7 | bites his thumb for knowledge: knows your weakness | myth (Irish) |
-| Sir Lancelot | unique | 28-32 | humanoid | human, humanoid, hero | +8 | the best knight alive: parries almost everything | Arthurian |
-| Sir Galahad | unique | 30-34 | humanoid | human, humanoid, hero | +14 | pure: evil magic fails against him | Arthurian |
+| Sinbad the Sailor [in data] | unique | 12-16 | humanoid | human, humanoid, hero | +4 | seven voyages: survives anything at sea | Arabian Nights |
+| Sir Gawain [in data] | unique | 22-26 | humanoid | human, humanoid, hero | +8 | his strength grows toward noon and fades after | Arthurian |
+| Ilya Muromets [in data] | unique | 20-24 | humanoid | human, humanoid, hero | +8 | sat still for 33 years, then rose unstoppable | myth (Russian) |
+| Enkidu [in data] | unique | 24-28 | humanoid | human, animal, hero | +4 | wild man: animals follow him | myth (Gilgamesh) |
+| Sundiata Keita [in data] | unique | 24-28 | humanoid | human, humanoid, hero | +8 | the Lion King of Mali; beats a sorcerer-king | epic (Mali) |
+| Dobrynya Nikitich [in data] | unique | 26-30 | humanoid | human, humanoid, hero | +8 | dragon slayer: Zmey Gorynych's foe | myth (Russian) |
+| Fionn mac Cumhaill [in data] | unique | 26-30 | humanoid | human, humanoid, hero | +7 | bites his thumb for knowledge: knows your weakness | myth (Irish) |
+| Sir Lancelot [in data] | unique | 28-32 | humanoid | human, humanoid, hero | +8 | the best knight alive: parries almost everything | Arthurian |
+| Sir Galahad [in data] | unique | 30-34 | humanoid | human, humanoid, hero | +14 | pure: evil magic fails against him | Arthurian |
 | Gilgamesh | unique | 30-34 | humanoid | human, god, hero | +6 | two-thirds god; carries a plant that heals | myth (Gilgamesh) |
-| King Arthur | unique | 34-38 | humanoid | human, humanoid, hero | +12 | Excalibur; its scabbard stops all bleeding | Arthurian |
+| King Arthur [in data] | unique | 34-38 | humanoid | human, humanoid, hero | +12 | Excalibur; its scabbard stops all bleeding | Arthurian |
 | Shango | unique | 36-40 | humanoid | god, hero | +6 | thunder axe; lightning | myth (Yoruba) |
 | Merlin | unique | 38-42 | humanoid | human, fey, hero | +6 | lives backwards in time; shapeshifts | Arthurian |
 | Marduk | unique | 46-49 | humanoid | god, hero | +12 | Tiamat's slayer: winds and a net | myth (Babylonian) |
@@ -771,15 +782,15 @@ King Arthur, Lancelot, Gawain, Galahad and Merlin are in the section above.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| The Black Knight | unique | 8-11 | humanoid | human, humanoid | -4 | guards a ford and makes you joust to cross | Arthurian |
-| Sir Bedivere | unique | 12-16 | humanoid | human, humanoid, hero | +8 | fights one-handed; returns Excalibur to the lake | Arthurian |
+| The Black Knight [in data] | unique | 8-11 | humanoid | human, humanoid | -4 | guards a ford and makes you joust to cross | Arthurian |
+| Sir Bedivere [in data] | unique | 12-16 | humanoid | human, humanoid, hero | +8 | fights one-handed; returns Excalibur to the lake | Arthurian |
 | The Questing Beast | unique | 14-18 | quadruped, 2x1 | monstrous | -2 | serpent's head, leopard's body; never caught: flees and comes back | Arthurian (Malory) |
-| Sir Percival | unique | 16-20 | humanoid | human, humanoid, hero | +10 | raised in the forest, too innocent for illusions to work on him | Arthurian |
+| Sir Percival [in data] | unique | 16-20 | humanoid | human, humanoid, hero | +10 | raised in the forest, too innocent for illusions to work on him | Arthurian |
 | The Green Knight | unique | 20-24 | humanoid, 1x2 | fey, giant | 0 | the beheading game: he picks his head back up, and a level later swings at yours | Sir Gawain and the Green Knight |
 | The Red and White Dragons | unique (two) | 26-30 | dragon (new), 2x2 | dragon | 0 | sleep under Vortigern's tower; wake them and they fight each other | Arthurian (Merlin) |
 | Nimue, the Lady of the Lake | unique | 28-32 | humanoid | fey, hero | +6 | gives or takes back a sword; seals Merlin in a tree | Arthurian |
 | Morgan le Fay | unique | 30-34 | humanoid | human, fey | -8 | steals Excalibur's scabbard; illusions of herself | Arthurian |
-| Mordred | unique | 36-40 | humanoid | human, humanoid | -12 | the traitor: if King Arthur is on the level, they kill each other | Arthurian |
+| Mordred [in data] | unique | 36-40 | humanoid | human, humanoid | -12 | the traitor: if King Arthur is on the level, they kill each other | Arthurian |
 
 ### Dante's Inferno
 
@@ -793,7 +804,7 @@ an honest man's face and a scorpion's tail.
 | The Malebranche | unique (band) | 28-32 | winged humanoid | demon | -10 | ten hook-wielding demons who keep sinners under the boiling pitch; they lie about the bridges | Dante |
 | Virgil, the Guide | unique | 30-34 | humanoid | human, undead, hero | +6 | shows you the way down (reveals the stairs) but can't go up into heaven | Dante |
 | Minos, Judge of the Damned | unique | 30-33 | humanoid, 2x2 | demon | -10 | coils his tail around himself: you are sent down that many levels | Dante |
-| Antaeus | unique | 33-36 | humanoid, 3x3 | giant | -6 | stronger while touching the ground: lift him (levitation) to beat him | Dante, Greek myth |
+| Antaeus [in data] | unique | 33-36 | humanoid, 3x3 | giant | -6 | stronger while touching the ground: lift him (levitation) to beat him | Dante, Greek myth |
 | Nimrod | unique | 34-37 | humanoid, 3x3 | giant | -8 | chained giant at the pit's edge who speaks only nonsense ("Raphel mai amech zabi almi") | Dante |
 | Count Ugolino | unique | 38-41 | humanoid | undead, human | -10 | frozen to the neck in the ice, gnawing a head | Dante |
 | Beatrice | unique | 46-49 | winged humanoid | holy, hero | +16 | met only on the way up (an ascent through Paradise) | Dante |
@@ -805,11 +816,11 @@ an honest man's face and a scorpion's tail.
 | div | regular | 18-26 | humanoid, 2x1 | demon, giant | -8 | demon-giants; some turn into wind | myth (Persian) |
 | Kaveh the Blacksmith | unique | 14-18 | humanoid | human, humanoid, hero | +8 | raises his leather apron as a banner: allies rally | Shahnameh |
 | Rakhsh | unique | 22-26 | quadruped, 2x1 | animal, hero | +6 | Rostam's horse: fights for you while you sleep | Shahnameh |
-| Rostam | unique | 26-30 | humanoid | human, humanoid, hero | +8 | rides Rakhsh; slew the White Demon | Shahnameh |
+| Rostam [in data] | unique | 26-30 | humanoid | human, humanoid, hero | +8 | rides Rakhsh; slew the White Demon | Shahnameh |
 | Div-e Sepid, the White Demon | unique | 27-30 | humanoid, 2x2 | demon, giant | -12 | blinds whole armies; his blood cures the blindness | Shahnameh |
-| Afrasiab | unique | 28-31 | humanoid | human | -10 | the Turanian king; hides in a cave under a lake | Shahnameh |
+| Afrasiab [in data] | unique | 28-31 | humanoid | human | -10 | the Turanian king; hides in a cave under a lake | Shahnameh |
 | Zahhak, the Serpent King | unique | 32-36 | humanoid | human, demon, snake | -14 | a snake grows from each shoulder and must be fed brains | Shahnameh |
-| Fereydun | unique | 34-38 | humanoid | human, humanoid, hero | +12 | ox-headed mace; binds Zahhak under Mount Damavand instead of killing him | Shahnameh |
+| Fereydun [in data] | unique | 34-38 | humanoid | human, humanoid, hero | +12 | ox-headed mace; binds Zahhak under Mount Damavand instead of killing him | Shahnameh |
 | The Simurgh | unique | 36-40 | avian, 3x3 | bird, holy, hero | +8 | burn one of her feathers and she comes to heal you | Shahnameh |
 | Azhi Dahaka | unique | 44-47 | many-headed (new), 3x3 | dragon, demon | -18 | three heads, six eyes; wound him and snakes and scorpions pour out | myth (Zoroastrian) |
 | Ahriman (Angra Mainyu) | unique | 47-49 | humanoid | god, demon | -20 | the destroyer; a final-boss candidate | myth (Zoroastrian) |
@@ -820,7 +831,7 @@ an honest man's face and a scorpion's tail.
 |---|---|---|---|---|---|---|---|
 | hiisi | regular | 10-16 | humanoid | fey, goblin | -6 | forest goblins of the sacred groves | Finnish folklore |
 | Joukahainen | unique | 12-15 | humanoid | human | -2 | challenges you to a singing duel; loses and sinks into the swamp | Kalevala |
-| Kullervo | unique | 18-22 | humanoid | human, cursed | -6 | cursed from birth: everything he does goes wrong; berserk | Kalevala |
+| Kullervo [in data] | unique | 18-22 | humanoid | human, cursed | -6 | cursed from birth: everything he does goes wrong; berserk | Kalevala |
 | Lemminkainen | unique | 20-24 | humanoid | human, hero | +2 | killed and sewn back together by his mother: returns once | Kalevala |
 | Ilmarinen | unique | 26-30 | humanoid | human, hero | +6 | the smith who forged the sky and the Sampo; mends your gear | Kalevala |
 | Iku-Turso | unique | 30-34 | tentacled (new), 3x3 | monstrous | -8 | rises from the sea with a thousand horns | Kalevala |
@@ -840,7 +851,7 @@ The djinn, ifrit, roc, ghul, Iblis, Aladdin and Sinbad are in the section above.
 | The Old Man of the Sea | unique | 14-17 | humanoid | fey | -6 | climbs on your back and won't let go (get him drunk) | Arabian Nights (Sinbad) |
 | The Maghrebi Sorcerer | unique | 18-21 | humanoid | human | -8 | "new lamps for old": swaps one of your items for a worse one | Arabian Nights (Aladdin) |
 | Scheherazade | unique | 20-24 | humanoid | human, hero | +8 | tells a story: monsters stop to listen | Arabian Nights |
-| marid [in data] | regular | 26-34 | humanoid, 2x2 | fey | -4 | the mightiest djinn; water | myth (Arabian) |
+| marid [in data] | regular | 26-34 | humanoid | fey | -4 | the mightiest djinn; water | myth (Arabian) |
 
 ### Russian byliny
 
@@ -852,7 +863,7 @@ Ilya Muromets, Dobrynya Nikitich, Baba Yaga, Koschei and Zmey Gorynych are in th
 | Sadko | unique | 14-18 | humanoid | human, hero | +4 | his gusli makes the Sea Tsar dance | bylina |
 | Alyosha Popovich | unique | 18-22 | humanoid | human, humanoid, hero | +5 | the cunning bogatyr: wins by tricks | bylina |
 | Tugarin Zmeyevich | unique | 24-27 | humanoid, 2x2 | dragon, human | -10 | serpent-knight on paper wings: rain ruins them | bylina (Alyosha Popovich) |
-| Idolishche Poganoye | unique | 28-31 | humanoid, 2x2 | giant | -8 | the gluttonous idol: eats a whole ox at a sitting | bylina |
+| Idolishche Poganoye [in data] | unique | 28-31 | humanoid, 2x2 | giant | -8 | the gluttonous idol: eats a whole ox at a sitting | bylina |
 | The Sea Tsar | unique | 32-35 | humanoid, 2x2 | god, fey | -2 | dances to music and raises storms | bylina (Sadko) |
 
 ### Polynesian
@@ -862,9 +873,9 @@ respectful.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| Nanaue, the Shark-Man | unique | 15-18 | humanoid | animal, cursed | -6 | a shark's mouth on his back, hidden under a cape | Hawaiian legend |
+| Nanaue, the Shark-Man [in data] | unique | 15-18 | humanoid | animal, cursed | -6 | a shark's mouth on his back, hidden under a cape | Hawaiian legend |
 | taniwha | regular | 16-24 | serpent | monstrous | 0 | guardian of a river: hostile to those who disrespect it | Maori |
-| mo'o | regular | 18-26 | serpent | monstrous | -4 | giant lizards that guard pools | Hawaiian |
+| mo'o [in data] | regular | 18-26 | serpent | monstrous | -4 | giant lizards that guard pools | Hawaiian |
 | Kamapua'a | unique | 20-23 | quadruped / humanoid | god, animal | 0 | the hog god; Pele's rival | Hawaiian |
 | Maui | unique | 22-26 | humanoid | fey, hero | +2 | trickster with a magic fishhook: hauls up land; snares the sun | Polynesian |
 | Kupe | unique | 22-26 | humanoid | human, hero | +6 | the navigator who chased the great octopus | Maori |
@@ -881,8 +892,8 @@ Aboriginal peoples, so they are left out.
 |---|---|---|---|---|---|---|---|
 | drop bear (cut?) | regular | 3-8 | quadruped | animal | 0 | a joke for tourists: drops from trees onto your head | Australian joke |
 | min min light | regular | 10-16 | incorporeal (new) | fey | 0 | a floating light that leads travellers astray | Australian folklore |
-| yowie | regular | 12-18 | humanoid, 1x2 | animal | 0 | Australia's Bigfoot | Australian folklore |
-| bunyip | regular | 14-22 | quadruped, 2x2 | monstrous | -4 | lurks in billabongs; booms at night | Australian folklore |
+| yowie [in data] | regular | 12-18 | humanoid, 1x2 | animal | 0 | Australia's Bigfoot | Australian folklore |
+| bunyip [in data] | regular | 14-22 | quadruped, 2x2 | monstrous | -4 | lurks in billabongs; booms at night | Australian folklore |
 
 ### South American
 
@@ -895,7 +906,7 @@ Aboriginal peoples, so they are left out.
 | El Silbon | unique | 16-19 | humanoid | undead | -10 | the Whistler: when his whistle sounds close, he is far; when far, he is near | Venezuelan folklore |
 | Iara | unique | 18-21 | humanoid | fey | -6 | river siren whose song lures you into deep water | Brazilian folklore |
 | boitata | regular | 18-24 | serpent | fire, monstrous | -4 | a fire serpent with huge eyes; blinds | Brazilian folklore |
-| mapinguari | regular | 20-28 | humanoid, 2x1 | monstrous | -6 | one eye and a mouth in its belly | Brazilian folklore |
+| mapinguari [in data] | regular | 20-28 | humanoid, 2x1 | monstrous | -6 | one eye and a mouth in its belly | Brazilian folklore |
 | Supay | unique | 38-41 | humanoid | god, demon | -10 | lord of the Inca underworld; miners leave him offerings | Inca |
 | Viracocha | unique | 44-47 | humanoid | god, hero | +8 | the creator, walking the land disguised as a beggar | Inca |
 
@@ -904,18 +915,18 @@ Aboriginal peoples, so they are left out.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | Puck (Robin Goodfellow) | unique | 8-12 | humanoid | fey | 0 | puts an ass's head on you (a curse) | A Midsummer Night's Dream |
-| Black Shuck | unique | 10-13 | quadruped | canine, undead | -6 | the black dog of East Anglia: seeing him is a death omen | English folklore |
-| Herne the Hunter [in data] | unique | 12-16 | humanoid | human, undead | -4 | antlered ghost of Windsor Forest; leads a hunt of hounds (escorts, later) | English folklore, The Merry Wives of Windsor |
+| Black Shuck [in data] | unique | 10-13 | quadruped | canine, undead | -6 | the black dog of East Anglia: seeing him is a death omen | English folklore |
+| Herne the Hunter [in data] | unique | 12-16 | humanoid with antlers (horns) | human, undead | -4 | antlered ghost of Windsor Forest; leads a hunt of hounds (escorts, later) | English folklore, The Merry Wives of Windsor |
 | Jenny Greenteeth [in data] | unique | 4-7 | humanoid | fey | -8 | lurks under duckweed and drags you into the pond | English folklore |
 | Black Annis [in data] | unique | 12-15 | humanoid | fey | -8 | blue-faced hag with iron claws; hangs skins outside her cave | Leicestershire folklore |
 | Caliban | unique | 12-15 | humanoid | fey, monstrous | -4 | knows every spring and fish-pool; serves whoever gives him drink | The Tempest |
 | Banquo's Ghost | unique | 14-17 | incorporeal (new) | undead | -2 | only you can see him; he sits in your place | Macbeth |
 | Iago | unique | 16-19 | humanoid | human | -12 | sows discord: monsters near him fight each other | Othello |
 | The Weird Sisters | unique (three) | 18-21 | humanoid | human, fey | -8 | prophecy: tell you the truth about the next level, misleadingly | Macbeth |
-| Richard III | unique | 20-23 | humanoid | human | -10 | "A horse! a horse! my kingdom for a horse!": trades anything to escape | Richard III |
+| Richard III [in data] | unique | 20-23 | humanoid | human | -10 | "A horse! a horse! my kingdom for a horse!": trades anything to escape | Richard III |
 | The Ghost of Hamlet's Father | unique | 22-25 | incorporeal (new) | undead, hero | +2 | asks you to avenge him (a quest) | Hamlet |
-| Macbeth | unique | 24-27 | humanoid | human | -10 | "none of woman born" can harm him; the forest moves against him | Macbeth |
-| Macduff | unique | 24-28 | humanoid | human, hero | +8 | "untimely ripped": the one man who can kill Macbeth | Macbeth |
+| Macbeth [in data] | unique | 24-27 | humanoid | human | -10 | "none of woman born" can harm him; the forest moves against him | Macbeth |
+| Macduff [in data] | unique | 24-28 | humanoid | human, hero | +8 | "untimely ripped": the one man who can kill Macbeth | Macbeth |
 | Ariel | unique | 24-28 | incorporeal (new) | fey, hero | +4 | invisible; flames along the masts | The Tempest |
 | Oberon and Titania | unique (two) | 26-30 | humanoid | fey | 0 | love potion: you are charmed by the next monster you see | A Midsummer Night's Dream |
 | Sycorax | unique | 30-33 | humanoid | human, fey | -12 | the witch who trapped Ariel in a pine | The Tempest |
@@ -925,14 +936,14 @@ Aboriginal peoples, so they are left out.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| pirate | regular | 10-18 | humanoid | human, humanoid | -4 | boarding parties with cutlasses | history |
-| Captain Kidd | unique | 10-13 | humanoid | human | -6 | buried treasure: the map is on him | history |
+| pirate [in data] | regular | 10-18 | humanoid | human, humanoid | -4 | boarding parties with cutlasses | history |
+| Captain Kidd [in data] | unique | 10-13 | humanoid | human | -6 | buried treasure: the map is on him | history |
 | Anne Bonny and Mary Read | unique (two) | 12-15 | humanoid | human | -6 | fight on when the rest of the crew is drunk | history |
-| Blackbeard | unique | 14-17 | humanoid | human | -10 | lit fuses in his beard: smoke all around him | history |
-| The Crocodile | unique | 14-18 | quadruped, 2x1 | animal | 0 | swallowed a clock: you hear it ticking as it comes | Barrie, Peter Pan |
+| Blackbeard [in data] | unique | 14-17 | humanoid | human | -10 | lit fuses in his beard: smoke all around him | history |
+| The Crocodile [in data] | unique | 14-18 | quadruped, 2x1 | animal | 0 | swallowed a clock: you hear it ticking as it comes | Barrie, Peter Pan |
 | Peter Pan | unique | 14-18 | humanoid | fey, hero | +4 | flies; crows when he wins | Barrie |
-| Long John Silver | unique | 15-18 | humanoid | human | -6 | one leg and a crutch; his parrot shrieks "Pieces of eight!" | Stevenson, Treasure Island |
-| Captain Hook | unique | 16-19 | humanoid | human | -8 | his left hand is an iron hook (can't be disarmed, like Azog's blade); terrified of the Crocodile | Barrie |
+| Long John Silver [in data] | unique | 15-18 | humanoid | human | -6 | one leg and a crutch; his parrot shrieks "Pieces of eight!" | Stevenson, Treasure Island |
+| Captain Hook [in data] | unique | 16-19 | humanoid | human | -8 | his left hand is an iron hook (can't be disarmed, like Azog's blade); terrified of the Crocodile | Barrie |
 | The Flying Dutchman | unique | 30-34 | incorporeal (new), 3x3 | undead | -8 | the ghost ship: seeing it is an omen of doom | legend |
 | Davy Jones | unique | 32-35 | humanoid | undead | -10 | everything drowned goes to his locker | sailors' folklore |
 
@@ -944,10 +955,10 @@ Recent real people (twentieth-century dictators and the like) are left out on pu
 |---|---|---|---|---|---|---|---|
 | Caligula | unique | 18-21 | humanoid | human | -10 | made his horse a consul: the horse fights too | history (Rome) |
 | Herod | unique | 20-23 | humanoid | human | -12 | orders the soldiers on the level to hunt the young | history, Bible |
-| Gilles de Rais | unique | 20-23 | humanoid | human, cursed | -12 | Joan of Arc's companion turned murderer; summons demons badly | history |
+| Gilles de Rais [in data] | unique | 20-23 | humanoid | human, cursed | -12 | Joan of Arc's companion turned murderer; summons demons badly | history |
 | Nero | unique | 22-25 | humanoid | human | -10 | plays the lyre while the level burns (sets fires) | history (Rome) |
-| Ivan the Terrible | unique | 26-29 | humanoid | human | -10 | his black-clad guards ride with dogs' heads on their saddles | history |
-| Attila the Hun | unique | 28-31 | humanoid | human | -10 | "the Scourge of God": where he rides, no grass grows | history |
+| Ivan the Terrible [in data] | unique | 26-29 | humanoid | human | -10 | his black-clad guards ride with dogs' heads on their saddles | history |
+| Attila the Hun [in data] | unique | 28-31 | humanoid | human | -10 | "the Scourge of God": where he rides, no grass grows | history |
 
 ### Alchemists and magicians
 
@@ -970,23 +981,23 @@ are in other sections.
 |---|---|---|---|---|---|---|---|
 | shed | regular | 12-20 | humanoid | demon | -6 | chicken's feet: ash on the floor shows its tracks | Jewish folklore |
 | dybbuk | regular | 16-24 | incorporeal (new) | undead | -8 | possesses a monster, or you | Jewish folklore |
-| The Golem of Prague | unique | 18-22 | humanoid, 1x2 | construct | 0 | erase the first letter of "emet" on his brow and it reads "met": dead | Jewish folklore |
+| The Golem of Prague [in data] | unique | 18-22 | humanoid, 1x2 | construct | 0 | erase the first letter of "emet" on his brow and it reads "met": dead | Jewish folklore |
 | Rabbi Loew | unique | 24-28 | humanoid | human, hero | +8 | made the golem, and can unmake it | Jewish folklore |
-| Og, King of Bashan | unique | 26-30 | humanoid, 3x3 | giant | -8 | rode out the Flood on the ark's roof; sleeps on an iron bed | Bible, Jewish legend |
+| Og, King of Bashan [in data] | unique | 26-30 | humanoid, 3x3 | giant | -8 | rode out the Flood on the ark's roof; sleeps on an iron bed | Bible, Jewish legend |
 | Agrat bat Mahlat | unique | 30-34 | winged humanoid | demon | -12 | queen of demons; rides out on Wednesday and Friday nights | Jewish folklore |
 
 ### Fantasy literature
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| Conan the Cimmerian | unique | 20-24 | humanoid | human, humanoid, hero | +2 | barbarian fury: lesser enemies flee | Howard |
-| gebbeth | regular | 24-30 | humanoid | undead | -10 | a shadow wearing a dead man's body | Le Guin, Earthsea |
+| Conan the Cimmerian [in data] | unique | 20-24 | humanoid | human, humanoid, hero | +2 | barbarian fury: lesser enemies flee | Howard |
+| gebbeth [in data] | regular | 24-30 | humanoid | undead | -10 | a shadow wearing a dead man's body | Le Guin, Earthsea |
 | Jadis, the White Witch | unique | 30-34 | humanoid | human, fey | -14 | always winter: the level freezes; her wand turns foes to stone | Lewis, Narnia |
 | Thulsa Doom | unique | 30-33 | humanoid | undead, human | -12 | skull-faced sorcerer that steel can't kill | Howard |
-| Elric of Melnibone | unique | 32-36 | humanoid | elf, cursed | -2 | Stormbringer drinks souls: kills heal him, and the sword may turn on his allies | Moorcock |
+| Elric of Melnibone [in data] | unique | 32-36 | humanoid | elf, cursed | -2 | Stormbringer drinks souls: kills heal him, and the sword may turn on his allies | Moorcock |
 | The Shadow | unique | 34-38 | incorporeal (new) | undead, aberration | -6 | your own shadow: name it to destroy it | Le Guin, Earthsea |
 | Ged (Sparrowhawk) | unique | 34-38 | humanoid | human, hero | +6 | true names: commands what he can name | Le Guin, Earthsea |
-| Aslan | unique | 44-48 | quadruped, 2x2 | holy, feline, hero | +18 | dies and comes back (like Gandalf); counts as a feline for the Cat King | Lewis, Narnia |
+| Aslan [in data] | unique | 44-48 | quadruped, 2x2 | holy, feline, hero | +18 | dies and comes back (like Gandalf); counts as a feline for the Cat King | Lewis, Narnia |
 | Lord Foul the Despiser | unique | 46-49 | humanoid | god, demon | -18 | hates everything; a final-boss candidate | Donaldson, Thomas Covenant |
 
 ### Video games
@@ -996,13 +1007,13 @@ Homages to the games Soulband grew from, Dark Souls above all.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | Bowser | unique | 20-24 | humanoid, 2x2 | dragon | -6 | breathes fire and throws hammers; the bridge under him can be cut | Super Mario Bros. |
-| Great Grey Wolf Sif | unique | 26-30 | quadruped, 3x3 | animal, canine | 0 | carries a greatsword in its mouth; limps when near death | Dark Souls |
+| Great Grey Wolf Sif [in data] | unique | 26-30 | quadruped, 3x3 | animal, canine | 0 | carries a greatsword in its mouth; limps when near death | Dark Souls |
 | Pyramid Head | unique | 28-32 | humanoid | aberration | -10 | drags a huge knife: you hear him coming | Silent Hill 2 |
 | Ornstein and Smough | unique (two) | 30-34 | humanoid (Smough 2x2) | holy | 0 | when one dies, the other takes its power | Dark Souls |
-| Link | unique | 30-34 | humanoid | elf, hero | +10 | the hero of time; a sacred sword | The Legend of Zelda |
-| Artorias the Abysswalker | unique | 34-38 | humanoid | human, cursed | -4 | corrupted by the Abyss; fights with a broken left arm | Dark Souls |
+| Link [in data] | unique | 30-34 | humanoid | elf, hero | +10 | the hero of time; a sacred sword | The Legend of Zelda |
+| Artorias the Abysswalker [in data] | unique | 34-38 | humanoid | human, cursed | -4 | corrupted by the Abyss; fights with a broken left arm | Dark Souls |
 | Ganon | unique | 40-44 | humanoid, 2x2 | demon | -16 | the boar demon: only a sacred sword finishes him | The Legend of Zelda |
-| Sephiroth | unique | 42-45 | winged humanoid | human, cursed | -14 | one-winged angel with a very long sword | Final Fantasy VII |
+| Sephiroth [in data] | unique | 42-45 | winged humanoid | human, cursed | -14 | one-winged angel with a very long sword | Final Fantasy VII |
 | Diablo | unique | 46-49 | humanoid, 2x2 | demon | -20 | the Lord of Terror; a final-boss candidate | Diablo |
 | Gwyn, Lord of Cinder | unique | 47-49 | humanoid | god, fire | 0 | the last lord to link the fire; a final-boss candidate | Dark Souls |
 
@@ -1017,7 +1028,7 @@ Greek section, and Friar Bacon's Brazen Head in the alchemists' one.
 | The Mechanical Turk [in data] | unique | 8-11 | humanoid | construct | 0 | challenges you to chess; a man hides inside | history (von Kempelen, 1770) |
 | Talus, the Iron Man [in data] | unique | 18-21 | humanoid | construct | 0 | threshes the wicked with an iron flail; never tires | Spenser, The Faerie Queene |
 | The False Maria [in data] | unique | 22-25 | humanoid | construct | -6 | wears a saint's face; monsters near her riot | Metropolis (1927) |
-| The Tin Woodman | unique | 14-18 | humanoid | construct, hero | +6 | axe; looking for a heart; rusts in the rain | Baum, The Wizard of Oz |
+| The Tin Woodman [in data] | unique | 14-18 | humanoid | construct, hero | +6 | axe; looking for a heart; rusts in the rain | Baum, The Wizard of Oz |
 | Hephaestus's Golden Maidens | unique (several) | 30-34 | humanoid | construct | +2 | serve the smith god; fight beside him | Homer, Iliad |
 
 ### Factorio
@@ -1075,9 +1086,9 @@ sections.
 |---|---|---|---|---|---|---|---|
 | The Dover Demon | unique | 6-9 | humanoid (tiny) | aberration | 0 | huge head and glowing eyes; it only stares | US folklore (1977) |
 | The Flatwoods Monster | unique | 12-15 | humanoid, 1x2 | aberration | -2 | spade-shaped hood; a hissing mist that makes you sick | US folklore (1952) |
-| The Beast of Gevaudan | unique | 16-19 | quadruped, 2x1 | animal, canine | -4 | killed dozens in France in 1764-67; only a silver ball stops it | history, legend |
+| The Beast of Gevaudan [in data] | unique | 16-19 | quadruped, 2x1 | animal, canine | -4 | killed dozens in France in 1764-67; only a silver ball stops it | history, legend |
 | Ogopogo | unique | 18-22 | serpent, 3x1 | animal | 0 | lake serpent of British Columbia | Canadian folklore |
-| The Yeti | unique | 20-24 | humanoid, 1x2 | animal | 0 | snow levels; footprints as long as your arm | Himalayan folklore |
+| The Yeti [in data] | unique | 20-24 | humanoid, 1x2 | animal | 0 | snow levels; footprints as long as your arm | Himalayan folklore |
 | The Loch Ness Monster | unique | 22-26 | serpent, 3x3 | animal | 0 | only in deep water, and never seen clearly | Scottish folklore |
 
 ## Forest, animals and outlaws (shallow levels)
@@ -1091,7 +1102,7 @@ monsters in total, and Angband's colour-swapped vermin are what to avoid.
 | jackal [in data] | tier (canines) | 1-4 | quadruped | animal, canine | 0 | packs of three | Angband, Brogue |
 | eel | regular | 2-12 | fish (new) | animal | 0 | hits from deep water and submerges (Brogue) | Brogue |
 | monkey | regular | 2-7 | quadruped | animal | 0 | steals and runs (Brogue) | Brogue |
-| giant centipede [in data] | regular | 2-6 | arthropod | animal, insect | 0 | weakness poison (Brogue) | Brogue, Angband |
+| giant centipede [in data] | regular | 2-6 | arthropod with 20 legs | animal, insect | 0 | weakness poison (Brogue) | Brogue, Angband |
 | giant frog (cut?) | regular | 2-6 | quadruped | animal | 0 | Angband has five colours of these | Angband |
 | floating eye | regular | 3-10 | eye (new) | aberration | 0 | hit it and you are paralysed | NetHack, Angband |
 | bloat | regular | 4-12 | avian (balloon) | aberration | 0 | pops into caustic gas (Brogue) | Brogue |
@@ -1099,7 +1110,7 @@ monsters in total, and Angband's colour-swapped vermin are what to avoid.
 | acid mound | tier (jellies) | 5-12 | ooze | ooze | 0 | corrodes weapons and armour (Brogue) | Brogue |
 | vampire bat | regular | 8-14 | avian | animal, bat | -2 | drains and flits (Brogue) | Brogue |
 | cave bear [in data] | tier (bears) | 6-11 | quadruped | animal | 0 | grabs and mauls | Angband |
-| giant scorpion | regular | 10-16 | arthropod | animal | 0 | poison buildup | Angband |
+| giant scorpion [in data] | regular | 10-16 | arthropod | animal | 0 | poison buildup | Angband |
 | wolf [in data] | tier (canines) | 3-7 | quadruped | animal, canine | 0 | packs surround you | Angband, Brogue |
 | carrion crow [in data] | tier (birds) | 1-4 | avian | animal, bird | 0 | goes for the eyes (blinds later) | Angband (crow) |
 | hawk [in data] | tier (birds) | 3-7 | avian | animal, bird | 0 | dives from above, then away | myth |
@@ -1109,8 +1120,8 @@ monsters in total, and Angband's colour-swapped vermin are what to avoid.
 | wild boar [in data] | regular | 2-6 | quadruped | animal | 0 | charges in a straight line | myth |
 | black bear [in data] | tier (bears) | 3-7 | quadruped | animal | 0 | leaves you alone unless cornered | Crawl |
 | tiger [in data] | tier (cats) | 5-9 | quadruped | animal, feline | 0 | stalks unseen, pounces; counts as feline | NetHack |
-| wolf spider [in data] | tier (spiders) | 2-5 | arthropod | animal, spider | 0 | runs you down, no web | myth |
-| giant forest spider [in data] | tier (spiders) | 5-9 | arthropod | animal, spider | 0 | webs across the path | Angband (wood spider) |
+| wolf spider [in data] | tier (spiders) | 2-5 | spider | animal, spider | 0 | runs you down, no web | myth |
+| giant forest spider [in data] | tier (spiders) | 5-9 | spider | animal, spider | 0 | webs across the path | Angband (wood spider) |
 | cutpurse [in data] | tier (bandits) | 1-4 | humanoid | human, humanoid | -3 | steals gold and runs | Angband |
 | bandit [in data] | tier (bandits) | 2-6 | humanoid | human, humanoid | -3 | comes in camps (`docs/biomes.md`) | Angband (ruffian), Crawl Bailey |
 | cutthroat [in data] | tier (bandits) | 4-8 | humanoid | human, humanoid | -3 | two daggers; backstabs | myth |
@@ -1144,9 +1155,10 @@ tables above (uruks, wargs, barrow-wights, olog-hai, angels, genies and so on) a
 | vampire spawn, wraith, mummy lord, vampire lord | greater undead | 5, 5, 15, - | 11-17, 16-24, 28-34, 32-39 | |
 | vrock, hezrou, glabrezu, nalfeshnee, marilith, balor, pit fiend | demons | 6, 8, 9, 13, 16, 19, 20 | 12-18 to 39-50 | |
 | power | angels | 16 (planetar) | 28-35 | |
-| young white, green, red dragon | dragons | 6, 8, 10 | 11-17, 14-21, 18-25 | 1x1 |
-| adult white, green, red dragon | dragons | 13, 15, 17 | 24-30, 30-36, 32-39 | 2x2 |
-| ancient green, red dragon | dragons | 22, 24 | 41-48, 45-50 | 3x3 |
+| young white, green, red dragon | dragons | 6, 8, 10 | 12-17, 14-19, 16-21 | 1x1; depths from the dragon ladder ("Family ladders"), not CR |
+| adult white, green, red dragon | dragons | 13, 15, 17 | 20-26, 22-28, 24-30 | 2x2; ladder depths, so mature dragons fit at 28-38 |
+| ancient green, red dragon | dragons | 22, 24 | 38-44, 40-46 | 3x3; ladder depths, leaving 44-50 for the great wyrms |
+| great white, green, red wyrm | dragons | - | 44-50, 45-50, 46-50 | 3x3; D&D 3e's oldest age (5e stops at ancient), the ladder's last rung |
 | dao | genies | - (D&D, not SRD) | 21-28 | earth genie |
 
 ## Angband: the full list
@@ -1195,20 +1207,20 @@ How the columns were filled, as first guesses to rework when a family moves into
 | Novice mage | regular | 1-6 | humanoid | human, humanoid | 0 | comes in packs; blinds; blinks; confuses | Angband 3.0-3.2 d6 |
 | Novice priest | regular | 1-6 | humanoid | human, humanoid | 0 | comes in packs; curses wounds; heals itself; frightens | Angband 3.0-3.2 d6 |
 | Novice rogue | regular | 1-6 | humanoid | human, humanoid | -4 | comes in packs; steals gold; picks up items | Angband 3.0-3.2 d6 |
-| Novice warrior | regular | 1-6 | humanoid | human, humanoid | 0 | comes in packs | Angband 3.0-3.2 d6 |
+| Novice warrior [in data] | regular | 1-6 | humanoid | human, humanoid | 0 | comes in packs | Angband 3.0-3.2 d6 |
 | Novice paladin | regular | 2-7 | humanoid | human, humanoid | 0 | comes in packs; curses wounds; frightens | Angband 3.0-3.2 d8 |
 | Novice ranger | regular | 2-7 | humanoid | human, humanoid | 0 | comes in packs | Angband 3.0-3.2 d8 |
-| Brodda, the Easterling | unique | 3-6 | humanoid | human, humanoid | 0 | - | Angband d9 |
+| Brodda, the Easterling [in data] | unique | 3-6 | humanoid | human, humanoid | 0 | - | Angband d9 |
 | druadan mage | regular | 4-9 | humanoid | human, humanoid | 0 | comes in packs; summons a monster; casts frost; blinks; darkens rooms | Angband d11 |
-| Easterling warrior | regular | 4-9 | humanoid | human, humanoid | 0 | comes in packs | Angband 3.5-4.1 d12 |
-| Swordsman | regular | 4-9 | humanoid | human, humanoid | 0 | - | Angband 3.0-3.4 d12 |
+| Easterling warrior [in data] | regular | 4-9 | humanoid | human, humanoid | 0 | comes in packs | Angband 3.5-4.1 d12 |
+| Swordsman [in data] | regular | 4-9 | humanoid | human, humanoid | 0 | - | Angband 3.0-3.4 d12 |
 | druid | regular | 4-9 | humanoid | human, humanoid | 0 | summons animals; casts fire, poison; blinds; confuses; hastes itself; paralyses; changes shape; slows you | Angband d13 |
 | illusionist | regular | 4-9 | humanoid | human, humanoid | -5 | comes in packs; blinds; blinks; confuses; darkens rooms; hastes itself; paralyses; slows you; teleports away | Angband d13 |
-| blackguard | regular | 7-12 | humanoid | human, humanoid | -6 | comes in packs; darkens rooms; frightens | Angband d18 |
+| blackguard [in data] | regular | 7-12 | humanoid | human, humanoid | -6 | comes in packs; darkens rooms; frightens | Angband d18 |
 | paladin | regular | 8-13 | humanoid | human, humanoid | 0 | comes in packs; heals itself; slows you; picks up items | Angband d20 |
 | brigand | regular | 10-15 | humanoid | human, humanoid | -6 | comes in packs; steals gold; steals items; picks up items | Angband d23 |
-| Easterling champion | regular | 10-15 | humanoid | human, humanoid | -6 | comes in packs; picks up items | Angband d23 |
-| Hardened warrior | regular | 10-15 | humanoid | human, humanoid | -6 | picks up items | Angband 3.0-3.4 d23 |
+| Easterling champion [in data] | regular | 10-15 | humanoid | human, humanoid | -6 | comes in packs; picks up items | Angband d23 |
+| Hardened warrior [in data] | regular | 10-15 | humanoid | human, humanoid | -6 | picks up items | Angband 3.0-3.4 d23 |
 | master rogue | regular | 10-15 | humanoid | human, humanoid | -6 | comes in packs; steals gold; picks up items | Angband 3.0-4.1 d23 |
 | Angamaite of Umbar | unique | 11-14 | humanoid | human, humanoid | -7 | comes in packs; confuses; slows you | Angband d24 |
 | Sangahyando of Umbar | unique | 11-14 | humanoid | human, humanoid | -7 | comes in packs; confuses; slows you | Angband d24 |
@@ -1228,7 +1240,7 @@ How the columns were filled, as first guesses to rework when a family moves into
 | patriarch | regular | 18-23 | humanoid | human, humanoid | 0 | comes in packs; summons its kin; casts lightning, holy fire, light; blinds; heals itself; mind blasts | Angband d40 |
 | ranger chieftain | regular | 18-23 | humanoid | human, humanoid | 0 | comes in packs; summons animals; casts frost; blinks; hastes itself; heals itself; invisible; picks up items | Angband d41 |
 | knight Templar | regular | 20-25 | humanoid | human, humanoid | 0 | comes in packs; blinds; curses wounds; hastes itself; heals itself; frightens; picks up items | Angband 3.0-4.1 d44 |
-| berserker | regular | 20-25 | humanoid | human, humanoid | 0 | comes in packs; hastes itself; frightens; eats weaker monsters | Angband d45 |
+| berserker [in data] | regular | 20-25 | humanoid | human, humanoid | 0 | comes in packs; hastes itself; frightens; eats weaker monsters | Angband d45 |
 | lord of Carn Dum | regular | 21-26 | humanoid | human, humanoid | -10 | comes in packs; summons a monster, undead; blinds; heals itself; paralyses; curses wounds | Angband d46 |
 | master mystic | regular | 23-28 | humanoid | human, humanoid | 0 | comes in packs; summons animals; heals itself; paralysing touch; invisible | Angband d50 |
 | Harowen the Black Hand | unique | 25-28 | humanoid | human, humanoid | 0 | blinds; blinks; darkens rooms; paralyses; teleports to you; pulls you to it; creates traps; blinding touch | Angband d51 |
@@ -1243,8 +1255,8 @@ How the columns were filled, as first guesses to rework when a family moves into
 | eastern dwarf | regular | 2-7 | humanoid | humanoid | -4 | confuses; darkens rooms | Angband d7 |
 | blacklock mage | regular | 3-8 | humanoid | humanoid | -4 | casts poison; blinds; confuses; darkens rooms | Angband d10 |
 | dark elven mage | regular | 3-8 | humanoid | humanoid | -4 | casts poison; blinds; confuses; darkens rooms; hurt by light | Angband 3.0-4.1 d10 |
-| dark elven warrior | regular | 3-8 | humanoid | humanoid | -4 | hurt by light | Angband 3.0-4.1 d10 |
-| stonefoot warrior | regular | 3-8 | humanoid | humanoid | -4 | - | Angband d10 |
+| dark elven warrior [in data] | regular | 3-8 | humanoid | humanoid | -4 | hurt by light | Angband 3.0-4.1 d10 |
+| stonefoot warrior [in data] | regular | 3-8 | humanoid | humanoid | -4 | - | Angband d10 |
 | gnome mage | regular | 4-9 | humanoid | humanoid | -4 | comes in packs; summons a monster; casts frost; blinks; darkens rooms | Angband 3.0-4.1 d11 |
 | dark elven priest | regular | 4-9 | humanoid | humanoid | -5 | blinds; curses wounds; confuses; darkens rooms; heals itself; hurt by light | Angband 3.0-4.1 d12 |
 | ironfist priest | regular | 4-9 | humanoid | humanoid | -5 | blinds; confuses; darkens rooms; heals itself; curses wounds | Angband d12 |
@@ -1256,17 +1268,17 @@ How the columns were filled, as first guesses to rework when a family moves into
 | dark elven sorcerer | regular | 18-23 | humanoid | humanoid | -9 | summons demons, a monster, undead; casts frost, fire, acid; blinds; blinks; curses wounds; confuses | Angband 3.0-4.1 d41 |
 | stiffbeard sorcerer | regular | 18-23 | humanoid | humanoid | -9 | summons demons, a monster, undead; casts frost, fire, acid; blinds; blinks; confuses; darkens rooms | Angband d41 |
 | Fundin Bluecloak | unique | 29-32 | humanoid | humanoid | 0 | summons animals, monsters; blinds; smashes your mind; confuses; heals itself; frightens; curses wounds | Angband d59 |
-| Feanorian raider | regular | 30-35 | humanoid | humanoid | 0 | - | Angband d65 |
+| Feanorian raider [in data] | regular | 30-35 | humanoid | humanoid | 0 | - | Angband d65 |
 | Maeglin, the Traitor of Gondolin | unique | 39-42 | humanoid | humanoid | -16 | summons animals, major demons, ancient dragons, greater undead, monsters, uniques; tunnels through rock | Angband d81 |
 
 ### Kobolds
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| small kobold | regular | 1-4 | humanoid | humanoid | -3 | - | Angband d1 |
+| small kobold [in data] | regular | 1-4 | humanoid | humanoid | -3 | - | Angband d1 |
 | kobold shaman | regular | 1-5 | humanoid | humanoid | -3 | comes in packs; confuses; heals itself; curses wounds | Angband d3 |
-| large kobold | regular | 1-5 | humanoid | humanoid | -3 | comes in packs | Angband d5 |
-| Mughash the Kobold Lord | unique | 3-6 | humanoid | humanoid | -4 | comes in packs | Angband d7 |
+| large kobold [in data] | regular | 1-5 | humanoid | humanoid | -3 | comes in packs | Angband d5 |
+| Mughash the Kobold Lord [in data] | unique | 3-6 | humanoid | humanoid | -4 | comes in packs | Angband d7 |
 
 ### Yeeks
 
@@ -1291,8 +1303,8 @@ How the columns were filled, as first guesses to rework when a family moves into
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| black ogre | regular | 6-11 | humanoid | giant, humanoid | -5 | comes in packs; moves erratically | Angband d15 |
-| cave ogre | regular | 11-16 | humanoid | giant, humanoid | -7 | comes in packs | Angband d26 |
+| black ogre [in data] | regular | 6-11 | humanoid | giant, humanoid | -5 | comes in packs; moves erratically | Angband d15 |
+| cave ogre [in data] | regular | 11-16 | humanoid | giant, humanoid | -7 | comes in packs | Angband d26 |
 | ogre shaman | regular | 12-17 | humanoid | giant, humanoid | -7 | summons a monster; casts fire; paralyses; frightens; teleports away; creates traps; curses wounds | Angband d27 |
 | ogre mage | regular | 14-19 | humanoid | giant, humanoid | -8 | summons a monster; casts frost; heals itself; paralyses; creates traps | Angband d32 |
 
@@ -1304,7 +1316,7 @@ How the columns were filled, as first guesses to rework when a family moves into
 | troll scavenger | regular | 12-17 | humanoid | troll, giant | -7 | comes in packs; poisons; hurt by light | Angband d27 |
 | ice troll | regular | 12-17 | humanoid | troll, giant | -7 | comes in packs; regenerates; hurt by light | Angband 3.0-4.1 d28 |
 | snow troll | regular | 12-17 | humanoid | troll, giant | -7 | comes in packs; hurt by light | Angband d28 |
-| Tom the Stone Troll | unique | 14-17 | humanoid | troll, giant | -8 | comes in packs; picks up items; hurt by light; hurt by stone to mud | Angband d30 |
+| Tom the Stone Troll [in data] | unique | 14-17 | humanoid | troll, giant | -8 | comes in packs; picks up items; hurt by light; hurt by stone to mud | Angband d30 |
 | half-troll | regular | 15-20 | humanoid | troll, giant | -8 | comes in packs; regenerates | Angband 3.0-4.1 d34 |
 | troll blackguard | regular | 15-20 | humanoid | troll, giant | -8 | comes in packs; darkens rooms; hastes itself; frightens; poisons | Angband d34 |
 | troll priest | regular | 15-20 | humanoid | troll, giant | -8 | blinks; darkens rooms; frightens; curses wounds; hurt by light | Angband d34 |
@@ -1443,10 +1455,10 @@ How the columns were filled, as first guesses to rework when a family moves into
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| 2-headed hydra | regular | 6-11 | many-headed (new) | monstrous | 0 | frightens | Angband d17 |
-| 3-headed hydra | regular | 8-13 | many-headed (new) | monstrous | 0 | frightens; poisons | Angband d20 |
-| 4-headed hydra | regular | 10-15 | many-headed (new) | monstrous | 0 | frightens; poisons | Angband d24 |
-| 5-headed hydra | regular | 12-17 | many-headed (new) | monstrous | 0 | frightens; acid touch; poisons | Angband d28 |
+| 2-headed hydra [in data] | regular | 6-11 | many-headed (new) | monstrous | 0 | frightens | Angband d17 |
+| 3-headed hydra [in data] | regular | 8-13 | many-headed (new) | monstrous | 0 | frightens; poisons | Angband d20 |
+| 4-headed hydra [in data] | regular | 10-15 | many-headed (new) | monstrous | 0 | frightens; poisons | Angband d24 |
+| 5-headed hydra [in data] | regular | 12-17 | many-headed (new) | monstrous | 0 | frightens; acid touch; poisons | Angband d28 |
 | 6-headed hydra | regular | 18-23 | many-headed (new) | monstrous | 0 | breathes poison; frightens; acid touch; blinding touch; poisons | Angband d39 |
 | 7-headed hydra | regular | 18-23 | many-headed (new) | monstrous | 0 | breathes fire, poison; frightens; acid touch; blinding touch; poisons | Angband d40 |
 | 11-headed hydra | regular | 20-25 | many-headed (new) | monstrous | 0 | breathes fire; casts fire, plasma; frightens | Angband 3.0-4.1 d44 |
@@ -1492,14 +1504,14 @@ and hordes spec could build.
 | white wolf | regular | 4-9 | quadruped | animal, canine | 0 | comes in packs; moves erratically | Angband d12 |
 | blink dog | regular | 7-12 | quadruped | animal, canine | 0 | comes in packs; blinks; pulls you to it; moves erratically | Angband d18 |
 | wolf chieftain | regular | 11-16 | quadruped | animal, canine | -7 | comes in packs; darkens rooms; terrifying touch | Angband d26 |
-| werewolf of Sauron | regular | 30-35 | quadruped | animal, canine | -13 | comes in packs; breathes darkness, nether; summons hounds; drains experience; poisons | Angband d63 |
+| werewolf of Sauron [in data] | regular | 30-35 | quadruped | animal, canine | -13 | comes in packs; breathes darkness, nether; summons hounds; drains experience; poisons | Angband d63 |
 
 ### Cats
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | scrawny cat | regular | town | quadruped | animal, feline | 0 | moves erratically | Angband d0 |
-| sabre-tooth tiger | regular | 8-13 | quadruped | animal, feline | 0 | - | Angband d20 |
+| sabre-tooth tiger [in data] | regular | 8-13 | quadruped | animal, feline | 0 | - | Angband d20 |
 | The Cat Lord | unique | 32-35 | quadruped | animal, feline | 0 | comes in packs; summons its kin; pulls you to it; blinding touch; drains dexterity; paralysing touch; invisible | Angband 3.0-4.1 d66 |
 
 ### Rodents
@@ -1517,9 +1529,9 @@ and hordes spec could build.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | grizzly bear | regular | 6-11 | quadruped | animal | 0 | - | Angband d16 |
-| werebear | regular | 10-15 | quadruped | animal | -7 | - | Angband d24 |
+| werebear [in data] | regular | 10-15 | quadruped | animal | -7 | - | Angband d24 |
 | catoblepas | regular | 12-17 | quadruped | animal | 0 | blinding touch; terrifying touch | Angband d29 |
-| mumak | regular | 16-21 | quadruped | animal | 0 | comes in packs | Angband d35 |
+| mumak [in data] | regular | 16-21 | quadruped | animal | 0 | comes in packs | Angband d35 |
 | night mare | regular | 18-23 | quadruped | animal, undead | -9 | drains experience | Angband d39 |
 
 ### Hybrid monsters
@@ -1528,8 +1540,8 @@ and hordes spec could build.
 |---|---|---|---|---|---|---|---|
 | white harpy | regular | 1-4 | quadruped | monstrous | -3 | moves erratically | Angband d2 |
 | black harpy | regular | 2-7 | quadruped | monstrous | -4 | moves erratically | Angband d9 |
-| hippogriff | regular | 4-9 | quadruped | monstrous | 0 | - | Angband d11 |
-| griffon | regular | 6-11 | quadruped | monstrous | 0 | - | Angband d15 |
+| hippogriff [in data] | regular | 4-9 | quadruped | monstrous | 0 | - | Angband d11 |
+| griffon [in data] | regular | 6-11 | quadruped | monstrous | 0 | - | Angband d15 |
 | chimaera | regular | 8-13 | quadruped | monstrous | 0 | breathes fire | Angband d20 |
 | gorgimaera | regular | 12-17 | quadruped | monstrous | 0 | breathes fire; paralysing touch | Angband d27 |
 | Baphomet the Minotaur Lord | unique | 28-31 | quadruped | monstrous | -12 | breathes force; casts lightning, mana, plasma; slows you | Angband d58 |
@@ -1542,7 +1554,7 @@ and hordes spec could build.
 | salamander | regular | 1-4 | quadruped | animal | 0 | moves erratically | Angband d2 |
 | cave lizard | regular | 1-5 | quadruped | animal | 0 | - | Angband d4 |
 | giant red frog | regular | 2-7 | quadruped | animal | 0 | drains strength; moves erratically | Angband d7 |
-| night lizard | regular | 2-7 | quadruped | animal | 0 | - | Angband d7 |
+| night lizard [in data] | regular | 2-7 | quadruped | animal | 0 | - | Angband d7 |
 | giant salamander | regular | 2-7 | quadruped | animal | 0 | breathes fire; moves erratically | Angband d8 |
 | basilisk | regular | 12-17 | quadruped | animal | 0 | breathes poison; paralysing touch | Angband d28 |
 | greater basilisk | regular | 20-25 | quadruped | animal | -10 | breathes darkness, nexus, poison; paralysing touch; poisons | Angband d45 |
@@ -1558,7 +1570,7 @@ and hordes spec could build.
 | copperhead snake | regular | 1-5 | serpent | animal, snake | 0 | poisons; moves erratically | Angband d5 |
 | rattlesnake | regular | 1-6 | serpent | animal, snake | 0 | poisons; moves erratically | Angband d6 |
 | king cobra | regular | 2-7 | serpent | animal, snake | 0 | blinding touch; poisons; moves erratically | Angband d9 |
-| black mamba | regular | 4-9 | serpent | animal, snake | 0 | poisons; moves erratically | Angband d12 |
+| black mamba [in data] | regular | 4-9 | serpent | animal, snake | 0 | poisons; moves erratically | Angband d12 |
 | serpent of the brownlands | regular | 14-19 | serpent | animal, snake | 0 | blinds; confuses; paralyses; acid touch; blinding touch; poisons; eats weaker monsters; moves erratically | Angband d32 |
 | nightcrawler | regular | 32-37 | serpent | animal, snake, undead | -14 | breathes nether; summons undead; casts nether, mana; blinds; smashes your mind; frightens; acid touch | Angband d69 |
 | Serpent-Sauron | unique | 49-50 | serpent | animal, snake | -19 | breathes acid, chaos, poison; summons dragons, major demons, greater undead; blinds; blinks; smashes your mind | Angband d99 |
@@ -1567,10 +1579,10 @@ and hordes spec could build.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| black naga | regular | 1-5 | serpent | monstrous | -3 | moves erratically | Angband d3 |
+| black naga [in data] | regular | 1-5 | serpent | monstrous | -3 | moves erratically | Angband d3 |
 | green naga | regular | 1-5 | serpent | monstrous | -3 | acid touch; picks up items; moves erratically | Angband d5 |
 | red naga | regular | 2-7 | serpent | monstrous | -4 | drains strength; picks up items; moves erratically | Angband d7 |
-| guardian naga | regular | 6-11 | serpent | monstrous | -5 | moves erratically | Angband d15 |
+| guardian naga [in data] | regular | 6-11 | serpent | monstrous | -5 | moves erratically | Angband d15 |
 | spirit naga | regular | 12-17 | serpent | monstrous | -7 | blinds; darkens rooms; heals itself; mind blasts; invisible | Angband d28 |
 
 ### Birds
@@ -1581,7 +1593,7 @@ and hordes spec could build.
 | crow of Durthang | regular | 2-7 | avian | animal, bird | 0 | curses wounds | Angband d7 |
 | nighthawk | regular | 2-7 | avian | animal, bird | 0 | - | Angband 3.0-4.1 d8 |
 | craban | regular | 6-11 | avian | animal, bird | 0 | comes in packs; shrieks to wake the level | Angband d16 |
-| blood falcon | regular | 8-13 | avian | animal, bird | 0 | - | Angband d20 |
+| blood falcon [in data] | regular | 8-13 | avian | animal, bird | 0 | - | Angband d20 |
 | giant roc | regular | 18-23 | avian | animal, bird | 0 | - | Angband d40 |
 | winged horror | regular | 22-27 | avian | animal, bird | 0 | breathes darkness, nether, poison; drains experience | Angband d48 |
 
@@ -1596,7 +1608,7 @@ and hordes spec could build.
 | red dragon bat | regular | 10-15 | avian | animal, bat | 0 | breathes fire; moves erratically | Angband d23 |
 | disenchanter bat | regular | 11-16 | avian | animal, bat | 0 | disenchants gear; moves erratically | Angband d26 |
 | bat of Gorgoroth | regular | 12-17 | avian | animal, bat | 0 | comes in packs; breathes darkness, poison; frightens; poisons; moves erratically | Angband d28 |
-| doombat | regular | 14-19 | avian | animal, bat | 0 | - | Angband d32 |
+| doombat [in data] | regular | 14-19 | avian | animal, bat | 0 | - | Angband d32 |
 
 ### Dragonflies
 
@@ -1623,7 +1635,7 @@ and hordes spec could build.
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| soldier ant | regular | 1-4 | arthropod | animal, insect | 0 | - | Angband d1 |
+| soldier ant [in data] | regular | 1-4 | arthropod | animal, insect | 0 | - | Angband d1 |
 | giant black ant | regular | 1-4 | arthropod | animal, insect | 0 | moves erratically | Angband d2 |
 | giant white ant | regular | 1-5 | arthropod | animal, insect | 0 | comes in packs | Angband d3 |
 | giant red ant | regular | 2-7 | arthropod | animal, insect | 0 | drains strength | Angband d9 |
@@ -1631,21 +1643,21 @@ and hordes spec could build.
 | giant grey ant | regular | 11-16 | arthropod | animal, insect | 0 | eats weaker monsters; moves erratically | Angband d26 |
 | giant army ant | regular | 13-18 | arthropod | animal, insect | 0 | comes in packs; eats weaker monsters; moves erratically | Angband d30 |
 | giant blue ant | regular | 13-18 | arthropod | animal, insect | 0 | comes in packs; moves erratically | Angband d30 |
-| giant fire ant | regular | 16-21 | arthropod | animal, insect | 0 | comes in packs; eats weaker monsters | Angband d35 |
+| giant fire ant [in data] | regular | 16-21 | arthropod | animal, insect | 0 | comes in packs; eats weaker monsters | Angband d35 |
 | The Queen Ant | unique | 20-23 | arthropod | animal, insect | 0 | comes in packs; summons its kin | Angband d42 |
 
 ### Killer beetles
 
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
-| killer brown beetle | regular | 4-9 | arthropod | animal, insect | 0 | - | Angband d13 |
-| killer stag beetle | regular | 9-14 | arthropod | animal, insect | 0 | moves erratically | Angband d22 |
+| killer brown beetle [in data] | regular | 4-9 | arthropod | animal, insect | 0 | - | Angband d13 |
+| killer stag beetle [in data] | regular | 9-14 | arthropod | animal, insect | 0 | moves erratically | Angband d22 |
 | killer red beetle | regular | 10-15 | arthropod | animal, insect | 0 | drains strength; moves erratically | Angband d25 |
 | killer fire beetle | regular | 12-17 | arthropod | animal, insect | 0 | - | Angband d27 |
-| killer slicer beetle | regular | 13-18 | arthropod | animal, insect | 0 | - | Angband d30 |
+| killer slicer beetle [in data] | regular | 13-18 | arthropod | animal, insect | 0 | - | Angband d30 |
 | death watch beetle | regular | 14-19 | arthropod | animal, insect | 0 | terrifying touch | Angband d31 |
 | killer iridescent beetle | regular | 16-21 | arthropod | animal, insect | 0 | paralysing touch | Angband d37 |
-| killer white beetle | regular | 20-25 | arthropod | animal, insect | 0 | - | Angband d45 |
+| killer white beetle [in data] | regular | 20-25 | arthropod | animal, insect | 0 | - | Angband d45 |
 
 ### Centipedes
 
@@ -1656,7 +1668,7 @@ and hordes spec could build.
 | metallic green centipede | regular | 1-4 | arthropod | animal, insect | 0 | acid touch; moves erratically | Angband d2 |
 | metallic blue centipede | regular | 1-5 | arthropod | animal, insect | 0 | moves erratically | Angband d3 |
 | metallic red centipede | regular | 1-5 | arthropod | animal, insect | 0 | moves erratically | Angband d3 |
-| stegocentipede | regular | 4-9 | arthropod | animal, insect | 0 | - | Angband d12 |
+| stegocentipede [in data] | regular | 4-9 | arthropod | animal, insect | 0 | - | Angband d12 |
 | giant clear centipede | regular | 6-11 | arthropod | animal, insect | 0 | invisible; camouflaged | Angband d15 |
 
 ### Spiders, scorpions and ticks
@@ -1828,11 +1840,11 @@ and hordes spec could build.
 | Name | Kind | Depth | Body | Tags | Align | Trick | Source |
 |---|---|---|---|---|---|---|---|
 | pukelman | regular | 10-15 | humanoid | construct | 0 | casts acid; confuses; slows you; hurt by stone to mud | Angband d25 |
-| mithril golem | regular | 13-18 | humanoid | construct | 0 | - | Angband d30 |
+| mithril golem [in data] | regular | 13-18 | humanoid | construct | 0 | - | Angband d30 |
 | Eog golem | regular | 15-20 | humanoid | construct | 0 | - | Angband d34 |
 | silent watcher | regular | 16-21 | humanoid | construct | -8 | summons a monster, monsters; confuses; drains your mana; paralyses; mind blasts; shrieks to wake the level | Angband d35 |
 | colbran | regular | 16-21 | humanoid | construct | 0 | casts lightning; teleports to you | Angband d36 |
-| colossus | regular | 16-21 | humanoid | construct | 0 | - | Angband d36 |
+| colossus [in data] | regular | 16-21 | humanoid | construct | 0 | - | Angband d36 |
 | drolem | regular | 25-30 | humanoid | construct, dragon | 0 | breathes poison; blinds; confuses; slows you; poisons | Angband d54 |
 | bone golem | regular | 32-37 | humanoid | construct, undead | 0 | summons undead; casts nether; smashes your mind; drains your mana; pulls you to it; curses wounds | Angband d68 |
 | bronze golem | regular | 36-41 | humanoid | construct, demon | 0 | breathes fire; summons demons; casts lightning, fire, plasma; pulls you to it | Angband d75 |
