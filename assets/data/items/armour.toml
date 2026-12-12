@@ -1,4 +1,4 @@
-# Armour, including shields (worn in the offhand). Armour fits one size of creature.
+# Armour, and shields (held in any hand). Armour and shields fit one size of creature.
 # Format and rules: docs/monsters.md and crates/soulband-core/src/data/mod.rs.
 # Tile ids are placeholders until monster and item tiles are chosen.
 
@@ -32,13 +32,12 @@ slot = "head"
 armour = 2
 size = "medium"
 
-[[armour]]
+[[shield]]
 id = "orcish_shield"
 name = "orcish shield"
 glyph = ")"
 color = "#6b4f2b"
 tile = 0
-slot = "offhand"
 armour = 2
 size = "medium"
 
@@ -52,13 +51,12 @@ slot = "head"
 armour = 1
 size = "medium"
 
-[[armour]]
+[[shield]]
 id = "buckler"
 name = "buckler"
 glyph = ")"
 color = "#8b6a3b"
 tile = 0
-slot = "offhand"
 armour = 1
 size = "medium"
 
@@ -84,23 +82,21 @@ slot = "head"
 armour = 3
 size = "large"
 
-[[armour]]
+[[shield]]
 id = "archangels_shield"
 name = "archangel's shield"
 glyph = ")"
 color = "#fff0c0"
 tile = 0
-slot = "offhand"
 armour = 6
 size = "huge"
 
-[[armour]]
+[[shield]]
 id = "black_shield"
 name = "great black shield"
 glyph = ")"
 color = "#202020"
 tile = 0
-slot = "offhand"
 armour = 10
 size = "giant"
 
@@ -156,13 +152,12 @@ slot = "body"
 armour = 7
 size = "medium"
 
-[[armour]]
+[[shield]]
 id = "kite_shield"
 name = "kite shield"
 glyph = ")"
 color = "#a08040"
 tile = 0
-slot = "offhand"
 armour = 4
 size = "medium"
 

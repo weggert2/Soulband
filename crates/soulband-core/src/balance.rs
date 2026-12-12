@@ -33,7 +33,7 @@
 //!                                           short of ordinary monsters and an out-of-depth pick
 //!                                           always finds one.
 
-use crate::body::{GearSlot, PartRef, Slot};
+use crate::body::{PartRef, Slot};
 use crate::data::{Bestiary, ItemCatalogue, ItemKind, Species, SpeciesId};
 use crate::depth::MAX_DEPTH;
 use crate::populate::regulars_at;
@@ -134,27 +134,19 @@ fn average_weapon_damage(one_of: &[crate::data::ItemId], items: &ItemCatalogue) 
 /// * `species` (`&Species`) - The species
 /// * `items` (`&ItemCatalogue`) - Item data
 pub fn expected_damage_per_turn(species: &Species, items: &ItemCatalogue) -> f64 {
-    // Chance that each hand's gear entry is filled, and what it adds when it is.
-    let slot_chance = |slot: GearSlot| -> f64 {
-        species
-            .gear
-            .iter()
-            .find(|g| g.slot == slot)
-            .map_or(0.0, |g| g.chance as f64 / 100.0)
-    };
     let mut total = 0.0;
     for gear in &species.gear {
-        if matches!(gear.slot, GearSlot::Weapon | GearSlot::Offhand) {
+        if gear.at.kind.is_hand() {
             total += gear.chance as f64 / 100.0 * average_weapon_damage(&gear.one_of, items);
         }
     }
-    // Share of monsters holding a weapon that needs both hands, which fills the offhand too.
-    // Validation rules out such a weapon together with an offhand entry, so the shares just
-    // add. With Titan's Grip no weapon needs two hands.
+    // Share of monsters holding a weapon that needs both hands, which fills the first offhand
+    // too. Validation rules out such a weapon together with an entry for that offhand, so the
+    // shares just add. With Titan's Grip no weapon needs two hands.
     let two_handed: f64 = species
         .gear
         .iter()
-        .filter(|g| g.slot == GearSlot::Weapon)
+        .filter(|g| g.at == Slot::WEAPON)
         .map(|g| {
             let count = g
                 .one_of
@@ -169,18 +161,20 @@ pub fn expected_damage_per_turn(species: &Species, items: &ItemCatalogue) -> f64
             g.chance as f64 / 100.0 * count as f64 / g.one_of.len() as f64
         })
         .sum();
-    let weapon_part = species.body.slot_part(Slot::WEAPON).map(PartRef::One);
     let offhand_part = species.body.slot_part(Slot::OFFHAND).map(PartRef::One);
     for attack in &species.attacks {
-        // A hand's own attack is only used while it holds nothing; other hands (a marilith's
-        // extra arms) never get gear, so their attacks always count.
-        let busy = if Some(attack.part) == weapon_part {
-            slot_chance(GearSlot::Weapon)
-        } else if Some(attack.part) == offhand_part {
-            slot_chance(GearSlot::Offhand) + two_handed
-        } else {
-            0.0
-        };
+        // A hand's own attack is only used while it holds nothing (a shield counts: it has no
+        // damage of its own yet). Each hand has at most one gear entry.
+        let mut busy: f64 = species
+            .gear
+            .iter()
+            .filter(|g| g.at.kind.is_hand())
+            .filter(|g| species.body.slot_part(g.at).map(PartRef::One) == Some(attack.part))
+            .map(|g| g.chance as f64 / 100.0)
+            .sum();
+        if Some(attack.part) == offhand_part {
+            busy += two_handed;
+        }
         total += (1.0 - busy) * attack.damage.average();
     }
     total
@@ -296,13 +290,12 @@ tile = 0
 damage = "1d7"
 two_handed = true
 
-[[armour]]
+[[shield]]
 id = "shield"
 name = "shield"
 glyph = ")"
 color = "#ffffff"
 tile = 0
-slot = "offhand"
 armour = 1
 size = "medium"
 "##;

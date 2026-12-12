@@ -155,8 +155,9 @@ or "explosive" variant of any monster) are a later idea.
 ## Bodies
 
 A body is a count of each kind of part (`body.rs`): heads, horns, eyes (eyes on their own, like a
-beholder's stalks; heads have eyes already), torso, arms, tentacles, wings, legs, forelegs, hind
-legs, fins, tails, coils (a serpent's body) and mass (an ooze). Data writes it three ways:
+beholder's stalks; heads have eyes already), torsos, arms, tentacles, wings, legs, forelegs, hind
+legs, fins, tails, coils (a serpent's body) and mass (an ooze). A body has at most one coils or
+mass, since either is the whole creature; any other kind can repeat. Data writes it three ways:
 
 ```toml
 body = "humanoid"                                     # a template from assets/data/bodies.toml
@@ -171,8 +172,9 @@ don't add to it. A table without a template changes the family's body (the wingl
 `{ wings = 0 }` in the winged demon family); a family's table is the whole body. Part changes
 (`parts.<name>.can_hold`) come after the counts, since part names depend on them. There are no
 fixed body plans, because they don't scale: some demons have wings and some don't, the glabrezu
-has four arms, the ettin two heads. Crawl's list of body shapes shows where fixed plans lead
-(`mon-enum.h`: `HUMANOID_WINGED_TAILED`, `QUADRUPED_WINGED`, ...).
+has four arms, the ettin two heads, and Greek Geryon (three men joined at the waist) three torsos.
+Crawl's list of body shapes shows where fixed plans lead (`mon-enum.h`: `HUMANOID_WINGED_TAILED`,
+`QUADRUPED_WINGED`, ...).
 
 Parts have names that follow how many of their kind the body has, so they read naturally:
 
@@ -209,23 +211,32 @@ attack depends on what that hand holds; name each arm instead (the marilith list
 to `arm_6`). Each head can have its own attack: the ettin's right head gores with its horns and
 its left head bites.
 
-### Parts that can't hold (Azog)
+### Parts that can't hold
 
-A tier or unique can stop an arm from holding with a `parts` table, written as a dotted key:
+Any species, regular or unique, can stop an arm from holding with a `parts` table in its own
+`[[tier]]` or `[[unique]]` entry, written as a dotted key:
 
 ```toml
 parts.right_arm.can_hold = false
 ```
 
 Only `can_hold = false` is allowed, and loading rejects a part the body doesn't have and a
-change that changes nothing (`parts.head.can_hold = false`: a head can't hold anyway). Azog's
-right arm ends in a blade. The arm can't hold, and the blade is a plain natural attack on it
-(`slashes`, 2d5, a long sword's damage in Angband), so his mace goes in his left hand. Because the
-arm can never hold, the slash is always used, and nothing he picks up later can go in that hand.
-Disarm (later) takes *held items*: it can knock the mace loose, but the blade is an attack, not an
-item, so only severing the arm takes it away. The blade itself is told in his description, not by
-a body note. The glabrezu does the same with its first two arms (crab pincers, `arm_1` and
-`arm_2`), so its weapon goes in its third hand.
+change that changes nothing (`parts.head.can_hold = false`: a head can't hold anyway). The
+glabrezu, a regular demon, has crab pincers for its first two arms (`arm_1` and `arm_2`): they
+can't hold and pinch as natural attacks, so its weapon goes in its third hand. Azog's right arm
+ends in a blade. The arm can't hold, and the blade is a plain natural attack on it (`slashes`,
+2d5, a long sword's damage in Angband), so his mace goes in his left hand. Because the arm can
+never hold, the slash is always used, and nothing he picks up later can go in that hand. Disarm
+(later) takes *held items*: it can knock the mace loose, but the blade is an attack, not an item,
+so only severing the arm takes it away. The blade itself is told in his description, not by a
+body note. A monster that just always carries a knife is different: that is gear
+(`chance = 100`), held in a hand that can hold, and disarm can take it.
+
+Families have no `parts` table. A tier that changes its family's counts gets its parts rebuilt
+and renamed (`right_arm` with two arms, `arm_1` with four), so a family's part change would be
+dropped or name a part the tier doesn't have. If a whole family ever needs one (every member with
+a blade arm), the family's changes can be re-applied after each tier's counts, with an error when
+the part is gone; until then each tier lists its own.
 
 None of the five reference games has per-limb holding (NetHack's `M1_NOHANDS` and Crawl's
 item-use level cover the whole species).
@@ -247,11 +258,12 @@ Monsters can have feats, the same list the player will earn from later
 
 A creature's slots come from its parts (`Body::slot_count`), so there is no fixed list:
 
-- a hand for each part that can hold. The first is the weapon hand, the second the offhand;
-  further hands (a marilith's) hold nothing for now, since gear names only the weapon and offhand;
+- a weapon hand for the first part that can hold, and an offhand for each other one (a marilith's
+  six arms give a weapon hand and five offhands);
 - a ring for each arm that can hold, and a pair of gloves for every two of them;
 - a helmet and an amulet for each head (an ettin wears two helmets);
-- body armour, a cloak, a belt and a light with a torso, and a launcher with a torso and a hand;
+- body armour, a cloak, a belt and a light for each torso, and one launcher with a torso and a
+  hand, however many torsos (a creature shoots one bow at a time);
 - a pair of boots for every two legs (not forelegs or hind legs).
 
 Gear entries name a slot: `weapon`, `offhand`, `launcher`, `ring`, `amulet`, `light`, `body`,
@@ -263,20 +275,25 @@ An entry can name the part it goes on, so an ettin's two heads wear different th
 gear = [{ slot = "head", part = "left_head", one_of = ["giants_helm"], chance = 75 }]
 ```
 
-Helmets and amulets go on heads and rings on arms that can hold. Entries that name a part are
-placed first; every other entry takes the first free slot of its kind. Examine says which part a
-worn item is on when the body has more than one ("dented giant's helm (left head)"). The reasons
-for the list are in "Loot & Equipment" in `docs/design.md`.
+Hand items, helmets, amulets and the torso's slots go on the parts behind their slots (heads for
+helmets and amulets, torsos for body armour, cloaks, belts and lights), and rings on arms that
+can hold. Gloves, boots and the launcher aren't on one part. Entries that name a part are placed
+first; every other entry takes the first free slot of its kind. Examine says which part a worn
+item is on when the body has more than one ("dented giant's helm (left head)", "plate armour
+(left torso)"). The reasons for the list are in "Loot & Equipment" in `docs/design.md`.
 
 - The weapon goes in the first hand (the right hand for humanoids; Azog's left hand, because his
-  right arm can't hold).
-- The offhand takes a shield or a one-handed weapon (the trade-off in `docs/design.md`: shield for
-  defence, second weapon for damage). It needs a second hand.
-- A two-handed weapon fills both hands, so there can't be anything in the offhand, unless the
-  monster has Titan's Grip.
-- Only weapons and `[[armour]]` items exist so far. Armour can be made for the offhand (shields),
-  body, cloak, belt, head, hands and feet; launchers, rings, amulets and lights will be their own
-  kinds of item, so their slots stay empty until then.
+  right arm can't hold), and offhand entries fill the other hands in order.
+- Any hand takes a weapon or a shield: a shield in the weapon hand is for bashing (shields have
+  no damage yet). The offhand trade-off in `docs/design.md` (shield for defence, second weapon for
+  damage) applies to every offhand.
+- A two-handed weapon fills the first offhand too, so nothing can go there, unless the monster has
+  Titan's Grip. A many-armed monster can still fill its further hands, with entries that name
+  their part (`part = "middle_arm"`).
+- Weapons, `[[shield]]` items and `[[armour]]` items exist so far. Armour can be made for body,
+  cloak, belt, head, hands and feet; shields are their own kind of item because they have no slot
+  of their own. Launchers, rings, amulets and lights will be their own kinds of item too, so their
+  slots stay empty until then.
 - Slots are what the body could wear; whether it wears anything at all is `uses_items`.
 - Equipped items are item entities referenced from the monster's `Equipment`; carried items are
   item entities listed in its `Inventory`. Neither has a `Position` until it is dropped.

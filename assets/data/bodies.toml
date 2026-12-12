@@ -1,6 +1,6 @@
 # Body templates: named tables of part counts that monster files use for `body`.
 #
-# Each table counts parts by kind: heads, horns, eyes, torso, arms, tentacles, wings, legs,
+# Each table counts parts by kind: heads, horns, eyes, torsos, arms, tentacles, wings, legs,
 # forelegs, hind_legs, fins, tails, coils, mass. A template can build on another with
 # `template = "..."`; its own counts then replace that template's (wings = 2 adds wings to a
 # humanoid, legs = 0 takes the legs away). Monster files can do the same in their `body` table.
@@ -8,7 +8,7 @@
 
 [humanoid]
 heads = 1
-torso = 1
+torsos = 1
 arms = 2
 legs = 2
 
@@ -20,7 +20,7 @@ wings = 2
 # Cats, dogs, bears, horses
 [quadruped]
 heads = 1
-torso = 1
+torsos = 1
 forelegs = 2
 hind_legs = 2
 tails = 1
@@ -43,20 +43,20 @@ coils = 1
 # Nagas, lamias and mariliths: a torso and arms on a serpent's coils
 [naga]
 template = "serpent"
-torso = 1
+torsos = 1
 arms = 2
 
 # Birds and bats
 [avian]
 heads = 1
-torso = 1
+torsos = 1
 wings = 2
 legs = 2
 
 # Insects and other many-legged things
 [arthropod]
 heads = 1
-torso = 1
+torsos = 1
 legs = 6
 
 # Spiders
@@ -67,7 +67,7 @@ legs = 8
 # Sharks, eels and other swimmers
 [fish]
 heads = 1
-torso = 1
+torsos = 1
 fins = 2
 tails = 1
 

@@ -279,14 +279,16 @@ Merge the deep dungeon exploration and mythology of Angband with the deliberate 
   - May have their own stat requirements and scaling
 - **Equipment determines build viability** - finding a great STR weapon early might push you toward a STR build
 
-**Equipment slots** (`SlotKind` and `GearSlot` in `crates/soulband-core/src/body.rs`): a
-creature's slots come from its body parts, so there is no fixed list. A humanoid gets Angband's
-twelve (`lib/gamedata/body.txt`) plus a belt, with the shield slot folded into the offhand; a
-marilith's six arms give six hands and six rings; growing or losing a part adds or removes its
-slots. The rules are in "Equipment" in `docs/monsters.md`. The kinds of slot:
+**Equipment slots** (`SlotKind` in `crates/soulband-core/src/body.rs`): a creature's slots come
+from its body parts, so there is no fixed list. A humanoid gets Angband's twelve
+(`lib/gamedata/body.txt`) plus a belt, with the shield slot folded into the offhand; a marilith's
+six arms give a weapon hand, five offhands and six rings; growing or losing a part adds or removes
+its slots. The rules are in "Equipment" in `docs/monsters.md`. The kinds of slot:
 
-- hands: the weapon hand and the offhand (a shield, a second one-handed weapon, or later a wand
-  or catalyst). A two-handed weapon fills both, unless the creature has Titan's Grip.
+- hands: the weapon hand, and an offhand for each other hand (a shield, a second one-handed
+  weapon, or later a wand or catalyst). Any hand can hold a shield, the weapon hand included, for
+  a shield bash. A two-handed weapon fills the first offhand too, unless the creature has Titan's
+  Grip.
 - launcher: bow, sling or crossbow. It has its own slot, as in Angband, so shooting doesn't need a
   weapon swap (Crawl and Umoria wield the launcher in the weapon slot instead).
 - rings (one per hand) and an amulet (one per head).
